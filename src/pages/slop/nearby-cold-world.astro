@@ -1,0 +1,1013 @@
+---
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const find = SPACE_FINDS.find((f) => f.slug === 'nearby-cold-world') ?? SPACE_FINDS[0];
+
+const description =
+  'A ~800 K brown dwarf drifting across the sky beside an unrelated background star. WISE blurred the two together; sharper UKIRT images from 2015 and 2019 catch it on its own, right where its motion predicts.';
+---
+
+<SlopArticle
+  title={find.title}
+  description={description}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug="slop/nearby-cold-world"
+>
+  <script is:inline>
+    window.__SLOP_GLOSSARY__ = Object.assign({}, window.__SLOP_GLOSSARY__ || {}, {
+      ukirt: {
+        title: 'UKIRT Hemisphere Survey',
+        icon: 'telescope',
+        body: 'A near-infrared imaging survey of the northern sky taken with the 3.8 m UKIRT telescope on Maunakea. Its images are about six times sharper than WISE’s.',
+        analogy: 'Reading glasses compared with squinting at the same page.',
+      },
+      catwise: {
+        title: 'CatWISE2020',
+        icon: 'orbit',
+        body: 'A catalog that combines a decade of repeated WISE and NEOWISE scans to measure how faint infrared sources move across the sky.',
+        analogy: 'Stacking years of blurry snapshots to spot what slowly drifts.',
+      },
+      sigma: {
+        title: 'Sigma (σ)',
+        icon: 'info',
+        body: 'A measure of how far a result sits above the measurement noise. A 28.5σ shift is far too large to be random scatter; physicists usually treat 5σ as a firm detection.',
+        analogy: 'Hearing the same clear word 28 times over the background hum.',
+      },
+      parallax: {
+        title: 'Parallax',
+        icon: 'ruler',
+        body: 'The small back-and-forth shift of a nearby object against distant stars as Earth orbits the Sun. Measuring it gives a direct distance without assumptions about brightness.',
+        analogy: 'Hold up a finger and blink each eye in turn: the closer it is, the more it jumps.',
+      },
+      'tangential-velocity': {
+        title: 'Tangential velocity',
+        icon: 'orbit',
+        body: 'How fast an object moves sideways across our line of sight, in km/s. It comes from combining the angular motion with the distance.',
+        analogy: 'A car crossing your view: angle per second times distance gives its speed.',
+      },
+      psf: {
+        title: 'Beam size (PSF)',
+        icon: 'telescope',
+        body: 'Every telescope spreads a point of light into a small blob. WISE’s blob at 4.6 µm is about 6″ wide, so two sources 4–6″ apart overlap into one smear.',
+        analogy: 'Two distant headlights that merge into one glow until the car gets closer.',
+      },
+    });
+  </script>
+
+  <p>
+    About 85 light-years from the Sun, a cold
+    <button type="button" class="jargon" data-term="brown-dwarf">brown dwarf</button>
+    has been drifting across the sky in plain sight. It sits a few
+    <button type="button" class="jargon" data-term="arcsecond">arcseconds</button>
+    from a brighter, unrelated star, and in WISE’s
+    <button type="button" class="jargon" data-term="infrared">infrared</button>
+    images the two blur into a single blob. Sharper images from the UKIRT telescope on
+    Maunakea show it on its own, twice, exactly where its motion says it should be.
+  </p>
+
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">~800 K</div>
+      <div class="slop-metric-lbl">surface temperature</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">~85 ly</div>
+      <div class="slop-metric-lbl">distance (72–102 ly)</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">0.66″/yr</div>
+      <div class="slop-metric-lbl">motion across the sky</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">28.5σ</div>
+      <div class="slop-metric-lbl">shift between UKIRT images</div>
+    </div>
+  </div>
+
+  <h2>A blob that moved</h2>
+  <p>
+    The object first stood out in
+    <button type="button" class="jargon" data-term="catwise">CatWISE2020</button>, which tracks
+    how faint infrared sources move across fourteen years of
+    <button type="button" class="jargon" data-term="neowise">WISE and NEOWISE</button> scans. It
+    was flagged as a very red source with a large
+    <button type="button" class="jargon" data-term="proper-motion">proper motion</button>. The
+    complication is its neighbor: Gaia DR3 332322617789492608, a
+    <button type="button" class="jargon" data-term="magnitude">magnitude</button> 16.6 orange dwarf
+    about 4,000 light-years away. Along our line of sight the two sit only 4–6″ apart, which is
+    smaller than WISE’s <button type="button" class="jargon" data-term="psf">beam</button>.
+  </p>
+  <p>
+    The background star doesn’t move. The brown dwarf travels 0.552″ east and 0.369″ south every
+    year, sliding past the star’s glare over the course of the WISE mission.
+  </p>
+
+  <div class="slop-viz">
+    <p class="slop-viz-title">Watch it move</p>
+    <p class="slop-viz-sub">The measured track from 2010 to 2024, north up and east left.</p>
+    <canvas
+      id="ncw-sky"
+      width="600"
+      height="320"
+      style="width: 600px; aspect-ratio: 600 / 320; height: auto;"
+      aria-label="Sky patch showing a stationary star and a brown dwarf moving down and to the left between 2010 and 2024"
+      role="img"
+    ></canvas>
+    <div class="slop-controls">
+      <button type="button" class="slop-btn ncw-play" id="ncw-play" aria-pressed="false">Play</button>
+      <label class="slop-slider-wrap">
+        <span>Year</span>
+        <input id="ncw-year" type="range" min="2010.1" max="2024" step="0.01" value="2010.1" aria-label="Year" />
+      </label>
+    </div>
+    <div class="slop-controls">
+      <button type="button" class="slop-btn" data-ncw-view="sharp" aria-pressed="true">Sharp view (UKIRT)</button>
+      <button type="button" class="slop-btn" data-ncw-view="blurry" aria-pressed="false">Blurry view (WISE)</button>
+    </div>
+    <p class="slop-caption">Switch to the WISE view to see how the star’s glare swallows the brown dwarf.</p>
+  </div>
+
+  <h2>A sharper look</h2>
+  <p>
+    WISE alone couldn’t rule out a quirk of the blurry images around a bright star. The
+    <button type="button" class="jargon" data-term="ukirt">UKIRT Hemisphere Survey</button> could. It
+    detects the object twice, at two different dates and in two different filters:
+  </p>
+  <ul>
+    <li><strong>February 2015, J band:</strong> J = 17.99 ± 0.03, 0.45″ from the CatWISE-predicted position.</li>
+    <li><strong>December 2019, H band:</strong> H = 18.32 ± 0.09, 0.47″ from the predicted position.</li>
+  </ul>
+  <p>
+    Each date has two independent exposure stacks, and they agree to 0.04″ (J) and 0.07″ (H). Each
+    spot is also empty at the other date: nothing sits at the 2015 position in 2019, and nothing sits
+    at the 2019 position in 2015, even though the 2015 images reach J = 19.7, well below its J = 18.
+    A stationary source of this brightness would have shown up in both.
+  </p>
+  <p>
+    The two UKIRT positions alone give a 3.2″ shift over 4.85 years, a
+    <button type="button" class="jargon" data-term="sigma">28.5σ</button> detection of motion. That
+    motion, (+0.552, −0.369) ± 0.023″ per year, agrees with CatWISE’s independent WISE measurement
+    to within 1σ.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src="/slop/nearby-cold-world/confirmation_overlay.png"
+      width="2550"
+      height="630"
+      loading="lazy"
+      decoding="async"
+      alt="Five 24-arcsecond image cutouts: UKIRT J 2015, Pan-STARRS y, 2MASS J, and unWISE W2 in 2010 and 2024, each marking the stationary star and the brown dwarf's track"
+    />
+    <figcaption>UKIRT J (left) shows the brown dwarf on its 2015 track position (circle), clear of the stationary star (cross).</figcaption>
+  </figure>
+
+  <h2>Pulling it out of the glare</h2>
+  <p>
+    Going back to the 24 individual WISE visits at 4.6 µm, the light can be modeled as two sources at
+    once: the fixed star plus a second object. This
+    <button type="button" class="jargon" data-term="deblending">deblending</button> asks a simple
+    question: does the extra light behave like a second fixed star, or like something moving?
+  </p>
+  <p>
+    The best model pins the second source to the UKIRT track with no WISE-based tuning at all. It beats
+    a fixed pair by <button type="button" class="jargon" data-term="bic">ΔBIC</button> = −160.
+    Running the same motion backwards is decisively worse (ΔBIC = +217). The WISE data independently
+    prefer the path UKIRT measured.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src="/slop/nearby-cold-world/deblended_strip.png"
+      width="2080"
+      height="736"
+      loading="lazy"
+      decoding="async"
+      alt="Six WISE W2 epochs from 2010 to 2024; top row observed, bottom row with the stationary star subtracted, showing the remaining source moving across the frame"
+    />
+    <figcaption>With the stationary star (+) subtracted, the leftover WISE light steps steadily across the frame from 2010 to 2024.</figcaption>
+  </figure>
+
+  <figure class="slop-fig">
+    <img
+      src="/slop/nearby-cold-world/centroid_fit.png"
+      width="1440"
+      height="576"
+      loading="lazy"
+      decoding="async"
+      alt="East and north position offsets of the moving source in each WISE visit plotted against time, with a straight-line fit"
+    />
+    <figcaption>Position in each WISE visit over time: a steady drift east and south.</figcaption>
+  </figure>
+
+  <h2>What kind of world it is</h2>
+  <p>
+    Its colors give it away. It is brighter at 1.25 µm than at 1.65 µm (J − H = −0.34), the
+    fingerprint of <button type="button" class="jargon" data-term="methane">methane absorption</button>
+    in a cold atmosphere. Matching its J, H and WISE colors against known brown dwarfs gives
+    <button type="button" class="jargon" data-term="spectral-type-t">spectral type T7</button>
+    (T6.6–T7.6), a temperature around 800 K (700–905 K), and a distance of about 26
+    <button type="button" class="jargon" data-term="parsec">parsecs</button>, or 85
+    <button type="button" class="jargon" data-term="light-year">light-years</button> (72–102).
+  </p>
+  <p>
+    That makes it hotter than a kitchen oven on full blast and roughly Jupiter’s size, though, like
+    every brown dwarf, at least a dozen times more massive. At that distance its motion works out to a
+    <button type="button" class="jargon" data-term="tangential-velocity">sideways speed</button> of
+    about 83 km/s: brisk, on the fast end of ordinary Milky Way disk stars rather than a halo visitor.
+    The bright neighbor is about 45 times farther away. The two only line up by chance.
+  </p>
+
+  <div class="slop-viz">
+    <p class="slop-viz-title">Claude’s impression</p>
+    <p class="slop-viz-sub">A ~800 K, roughly Jupiter-sized brown dwarf.</p>
+    <canvas
+      id="ncw-globe"
+      width="600"
+      height="300"
+      style="width: 600px; aspect-ratio: 600 / 300; height: auto;"
+      aria-label="Claude's impression of the brown dwarf as a slowly rotating banded globe"
+      role="img"
+    ></canvas>
+    <div class="slop-controls">
+      <button type="button" class="slop-btn" data-ncw-mode="visible" aria-pressed="true">Human eyes</button>
+      <button type="button" class="slop-btn" data-ncw-mode="infrared" aria-pressed="false">Infrared</button>
+    </div>
+
+    <div class="ncw-scale" role="img" aria-label="Temperature scale from 100 K to 6,000 K: Jupiter about 125 K, Earth about 290 K, a home oven about 500 K, this brown dwarf about 800 K, the Sun about 5,770 K">
+      <div class="ncw-scale-line" aria-hidden="true"></div>
+      <div class="ncw-mark ncw-below ncw-edge-left" style="left: 5.5%;">
+        <span class="ncw-dot"></span><span class="ncw-lbl">Jupiter<br /><span class="ncw-t">125 K</span></span>
+      </div>
+      <div class="ncw-mark ncw-above" style="left: 26%;">
+        <span class="ncw-dot"></span><span class="ncw-lbl">Earth<br /><span class="ncw-t">290 K</span></span>
+      </div>
+      <div class="ncw-mark ncw-below" style="left: 39.6%;">
+        <span class="ncw-dot"></span><span class="ncw-lbl">Home oven<br /><span class="ncw-t">500 K</span></span>
+      </div>
+      <div class="ncw-mark ncw-above ncw-this" style="left: 50.8%;">
+        <span class="ncw-dot"></span><span class="ncw-lbl">This brown dwarf<br /><span class="ncw-t">~800 K</span></span>
+      </div>
+      <div class="ncw-mark ncw-below ncw-edge-right" style="left: 99%;">
+        <span class="ncw-dot"></span><span class="ncw-lbl">Sun<br /><span class="ncw-t">5,770 K</span></span>
+      </div>
+    </div>
+
+    <svg class="ncw-sizes" viewBox="0 0 600 112" role="img" aria-label="Sizes to scale: Earth is a dot, Jupiter and this brown dwarf are about the same size, and the Sun is about ten times wider">
+      <circle class="ncw-s-body" cx="70" cy="48" r="3.7"></circle>
+      <circle class="ncw-s-body" cx="180" cy="48" r="40"></circle>
+      <circle class="ncw-s-this" cx="310" cy="48" r="38"></circle>
+      <circle class="ncw-s-sun" cx="878" cy="48" r="388"></circle>
+      <text class="ncw-s-lbl" x="70" y="104" text-anchor="middle">Earth</text>
+      <text class="ncw-s-lbl" x="180" y="104" text-anchor="middle">Jupiter</text>
+      <text class="ncw-s-lbl ncw-s-lbl-this" x="310" y="104" text-anchor="middle">This brown dwarf</text>
+      <text class="ncw-s-lbl" x="560" y="104" text-anchor="middle">Sun</text>
+    </svg>
+    <p class="slop-caption">To the eye it would be a dim magenta ember; in infrared it glows through gaps in its methane and water bands.</p>
+  </div>
+
+  <h2>Why it went unlisted</h2>
+  <p>
+    Nothing at this position appears in SIMBAD, the UltracoolSheet compilation of known brown dwarfs,
+    the Backyard Worlds 2026 motion table, or twelve published brown-dwarf and motion catalogs. A
+    search of the NASA ADS literature turns up no paper that names it. The SPHEREx cold brown dwarf
+    list from 2026 also skips it, even though it passes that paper’s color and brightness cuts. Its
+    6″ pixels probably merged it with the neighbor.
+  </p>
+  <p>
+    Other surveys simply weren’t deep enough here. 2MASS is too shallow, Pan-STARRS would need to reach
+    about magnitude 20.9 next to a bright star, and the field has no DESI Legacy Survey coverage. It
+    took a sharp infrared survey, read at the right spot, to separate it.
+  </p>
+
+  <h2>What would pin it down</h2>
+  <p>
+    A near-infrared spectrum (for example with IRTF/SpeX; J ≈ 18 is within reach) would confirm the
+    spectral type and temperature directly through
+    <button type="button" class="jargon" data-term="spectroscopy">spectroscopy</button>. A
+    <button type="button" class="jargon" data-term="parallax">parallax</button> from archival Spitzer
+    or new JWST <button type="button" class="jargon" data-term="astrometry">astrometry</button> would
+    replace the photometric distance with a measured one.
+  </p>
+
+  <details class="slop-details">
+    <summary>Technical plots and numbers</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img
+          src="/slop/nearby-cold-world/astrometry_timeline.png"
+          width="1800"
+          height="660"
+          loading="lazy"
+          decoding="async"
+          alt="Astrometry timeline comparing UKIRT positions with the CatWISE motion track"
+        />
+        <figcaption>UKIRT positions against the CatWISE track; both sit about 0.4″ west, consistent with the blend pulling WISE toward the neighbor.</figcaption>
+      </figure>
+      <figure class="slop-fig">
+        <img
+          src="/slop/nearby-cold-world/unwise_model_comparison.png"
+          width="1800"
+          height="570"
+          loading="lazy"
+          decoding="async"
+          alt="Comparison of WISE W2 scene models and their goodness of fit"
+        />
+        <figcaption>WISE W2 scene models compared against a fixed pair of sources.</figcaption>
+      </figure>
+      <figure class="slop-fig">
+        <img
+          src="/slop/nearby-cold-world/characterization.png"
+          width="2400"
+          height="540"
+          loading="lazy"
+          decoding="async"
+          alt="Monte Carlo distributions for spectral type, temperature, distance and tangential velocity"
+        />
+        <figcaption>Spectral type, temperature, distance and speed estimates with their uncertainty spread.</figcaption>
+      </figure>
+
+      <div class="ncw-table-wrap">
+        <table class="ncw-table">
+          <caption>UKIRT Hemisphere Survey DR3 detections</caption>
+          <thead>
+            <tr><th>Band</th><th>Epoch</th><th>RA, Dec (ICRS)</th><th>Magnitude</th><th>Offset from track</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>J</td><td>2015.083</td><td>33.3455909, +38.5346065</td><td>17.99 ± 0.03</td><td>0.45″</td></tr>
+            <tr><td>H</td><td>2019.935</td><td>33.3465422, +38.5341092</td><td>18.32 ± 0.09</td><td>0.47″</td></tr>
+            <tr><td>K</td><td>2017.77, 2022.83</td><td>—</td><td>&gt; 18.1 (5σ, 2017)</td><td>not detected</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ncw-table-wrap">
+        <table class="ncw-table">
+          <caption>WISE W2 scene models (24 visits, 1,104 pixels)</caption>
+          <thead>
+            <tr><th>Model</th><th>Δχ²</th><th>ΔBIC</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Neighbor only</td><td>+546</td><td>+364</td></tr>
+            <tr><td>Fixed pair (baseline)</td><td>0</td><td>0</td></tr>
+            <tr><td>Moving, motion free</td><td>−165</td><td>−151</td></tr>
+            <tr><td>Moving, motion fixed to UKIRT</td><td>−152</td><td>−152</td></tr>
+            <tr><td><strong>Pinned to UKIRT track</strong></td><td><strong>−146</strong></td><td><strong>−160</strong></td></tr>
+            <tr><td>Motion reversed (control)</td><td>+217</td><td>+217</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ncw-table-wrap">
+        <table class="ncw-table">
+          <caption>Physical estimates (68% ranges, photometric)</caption>
+          <tbody>
+            <tr><th>Spectral type</th><td>T7.1 (T6.6–T7.6)</td></tr>
+            <tr><th>Temperature</th><td>800 K (700–905 K); 786 K from absolute H</td></tr>
+            <tr><th>Distance</th><td>26 pc (22–31) = 85 ly (72–102)</td></tr>
+            <tr><th>Proper motion (UKIRT only)</th><td>0.664 ± 0.023″/yr</td></tr>
+            <tr><th>Tangential velocity</th><td>83 km/s (69–99)</td></tr>
+            <tr><th>Colors</th><td>W1 − W2 = 2.23, J − W2 = 2.63, J − H = −0.34, J − K &lt; −0.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Temperature and distance use the Kirkpatrick et al. (2021) relations, with photometric errors and each relation’s scatter propagated by Monte Carlo.</p>
+    </div>
+  </details>
+
+  <h2>Arguments against it &amp; caveats</h2>
+
+  <details class="slop-details">
+    <summary>Could it be a glitch around the bright star in WISE images?</summary>
+    <div class="slop-details-body">
+      <p>That was the main worry, and UKIRT rules it out. A separate telescope with a six-times sharper view detects a point source in two filters at two dates, each on the predicted track and each missing at the other date. The WISE models also prefer the UKIRT path and reject the reversed path by ΔBIC = +217.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Could the neighbor star be faking the motion?</summary>
+    <div class="slop-details-body">
+      <p>The neighbor looks like an ordinary distant orange dwarf: Gaia gives G = 16.56, a parallax of 0.84 ± 0.06 mas (about 1.2 kpc), essentially no motion, a clean single-star fit (RUWE 1.04), 4,516 K, and a 99.997% star classification. Its WISE colors are stellar, not a quasar’s. Nothing about it can produce a 3″ straight-line shift in two different UKIRT filters.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>No spectrum and no parallax yet</summary>
+    <div class="slop-details-body">
+      <p>The type, temperature and distance all come from colors and brightness. They assume a single, solar-metallicity field brown dwarf. If it is an unresolved equal-mass pair, it would be about 1.41× farther (around 121 ly) and moving at about 117 km/s.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The J and H measurements are four years apart</summary>
+    <div class="slop-details-body">
+      <p>J comes from 2015 and H from 2019, so any variability of a few percent leaks into the J − H color. The methane signature is strong enough that this doesn’t change the T-dwarf classification.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The WISE brightness is blended</summary>
+    <div class="slop-details-body">
+      <p>The catalog WISE photometry includes some of the neighbor’s light 4–6″ away. If W2 is biased slightly bright, the true type would be a bit later and the distance a bit larger. In the shorter-wavelength W1 band the brown dwarf is about 20× fainter than the neighbor, so W1 alone can’t track it; a component pinned to the UKIRT path still carries 4.3σ of signal there.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Only the J image was inspected directly</summary>
+    <div class="slop-details-body">
+      <p>The UKIRT cutout service timed out, so the J image shown is resampled from UHS DR1 sky tiles. The H and K evidence rests on per-frame catalog detections rather than inspected pixels.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Pan-STARRS doesn’t see it</summary>
+    <div class="slop-details-body">
+      <p>That is expected. A T7 dwarf at J = 18 should sit near y ≈ 20.9, while the practical detection limit beside the bright neighbor is y ≈ 20.1. Forced measurements along the track find nothing (S/N &lt; 1), which is consistent but not constraining.</p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Someone may already have it on a private list</summary>
+    <div class="slop-details-body">
+      <p>The novelty checks cover public catalogs and papers as of December 3, 2026. Unindexed lists, conference abstracts or Backyard Worlds submissions could already include it.</p>
+    </div>
+  </details>
+
+  <div class="slop-verify">
+    <strong class="ncw-verify-head">Verify it yourself</strong>
+    <dl class="ncw-verify-ids">
+      <dt>CatWISE</dt>
+      <dd><button type="button" class="slop-copy" data-copy="CWISE J021322.97+383204.1">CWISE J021322.97+383204.1</button></dd>
+      <dt>AllWISE</dt>
+      <dd><button type="button" class="slop-copy" data-copy="WISEA J021322.73+383205.7">WISEA J021322.73+383205.7</button></dd>
+      <dt>UKIRT J, 2015.08</dt>
+      <dd><button type="button" class="slop-copy" data-copy="33.3455909 +38.5346065">33.3455909 +38.5346065</button></dd>
+      <dt>Neighbor star</dt>
+      <dd><button type="button" class="slop-copy" data-copy="Gaia DR3 332322617789492608">Gaia DR3 332322617789492608</button></dd>
+    </dl>
+    <div class="slop-verify-links">
+      <a href="https://simbad.cfa.harvard.edu/simbad/sim-coo?Coord=33.3461%2B38.5344&Radius=30&Radius.unit=arcsec" target="_blank" rel="noopener noreferrer">SIMBAD (Harvard)</a>
+      <a href="https://aladin.cds.unistra.fr/AladinLite/?target=33.3461%2038.5344&fov=0.02" target="_blank" rel="noopener noreferrer">Aladin Lite</a>
+      <a href="https://www.legacysurvey.org/viewer?ra=33.3461&dec=38.5344&layer=unwise-neo7&zoom=15" target="_blank" rel="noopener noreferrer">Legacy Survey viewer (unWISE)</a>
+      <a href="https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=catwise_2020&spatial=cone&radius=10&objstr=33.3457+38.5345&outfmt=1" target="_blank" rel="noopener noreferrer">IRSA CatWISE2020</a>
+      <a href="https://irsa.ipac.caltech.edu/applications/finderchart/?locstr=33.3461+38.5344" target="_blank" rel="noopener noreferrer">IRSA Finder Chart</a>
+      <a href="https://ui.adsabs.harvard.edu/abs/2021ApJS..253....7K/abstract" target="_blank" rel="noopener noreferrer">NASA ADS: Kirkpatrick et al. 2021</a>
+    </div>
+  </div>
+
+  <style>
+    .ncw-play {
+      min-width: 4.75rem;
+    }
+
+    .ncw-scale {
+      position: relative;
+      height: 104px;
+      max-width: 560px;
+      margin: 1.5rem auto 0.25rem;
+    }
+    .ncw-scale-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52px;
+      height: 1px;
+      background: var(--border);
+    }
+    .ncw-mark {
+      position: absolute;
+      top: 52px;
+      width: 0;
+      height: 0;
+    }
+    .ncw-dot {
+      position: absolute;
+      left: -4px;
+      top: -4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .ncw-this .ncw-dot {
+      left: -5px;
+      top: -5px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+    }
+    .ncw-lbl {
+      position: absolute;
+      left: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .ncw-below .ncw-lbl {
+      top: 10px;
+    }
+    .ncw-above .ncw-lbl {
+      bottom: 10px;
+    }
+    .ncw-edge-left .ncw-lbl {
+      transform: translateX(-12px);
+      text-align: left;
+    }
+    .ncw-edge-right .ncw-lbl {
+      transform: translateX(calc(-100% + 8px));
+      text-align: right;
+    }
+    .ncw-this .ncw-lbl {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .ncw-t {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    .ncw-sizes {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      aspect-ratio: 600 / 112;
+      margin: 1rem auto 0;
+      overflow: hidden;
+    }
+    .ncw-s-body {
+      fill: var(--text-muted);
+      opacity: 0.55;
+    }
+    .ncw-s-this {
+      fill: var(--accent);
+      opacity: 0.85;
+    }
+    .ncw-s-sun {
+      fill: var(--text-muted);
+      opacity: 0.25;
+    }
+    .ncw-s-lbl {
+      fill: var(--text-muted);
+      font-size: 13px;
+    }
+    .ncw-s-lbl-this {
+      fill: var(--text);
+      font-weight: 500;
+    }
+
+    .ncw-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+    }
+    .ncw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .ncw-table caption {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text);
+      padding-bottom: 0.4rem;
+    }
+    .ncw-table th,
+    .ncw-table td {
+      text-align: left;
+      padding: 0.35rem 0.6rem 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ncw-table th {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .ncw-verify-head {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    .ncw-verify-ids {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 0.85rem;
+      align-items: center;
+      margin: 0;
+    }
+    .ncw-verify-ids dt {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .ncw-verify-ids dd {
+      margin: 0;
+      min-width: 0;
+    }
+    .ncw-verify-ids .slop-copy {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var KEY = '__ncwState';
+
+      function cleanup() {
+        var s = window[KEY];
+        if (!s) return;
+        s.alive = false;
+        cancelAnimationFrame(s.rafSky);
+        cancelAnimationFrame(s.rafGlobe);
+        if (s.io) s.io.disconnect();
+        s.ac.abort();
+        window[KEY] = null;
+      }
+
+      function setupCanvas(c, w, h) {
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        var ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      function glow(ctx, x, y, R, rgb, a) {
+        var g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        for (var i = 0; i <= 8; i++) {
+          var r = i / 8;
+          g.addColorStop(r, 'rgba(' + rgb + ',' + (a * Math.exp(-r * r * 4.5)).toFixed(4) + ')');
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function label(ctx, text, x, y, align, color, size, weight) {
+        ctx.font = (weight || '400') + ' ' + (size || 11) + 'px ui-sans-serif, system-ui, -apple-system, sans-serif';
+        ctx.textAlign = align || 'left';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(9,9,11,0.85)';
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = color || '#a1a1aa';
+        ctx.fillText(text, x, y);
+      }
+
+      function setPressed(nodes, attr, value) {
+        nodes.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false');
+        });
+      }
+
+      /* ---------- Watch it move ---------- */
+      function initSky(state, sig) {
+        var canvas = document.getElementById('ncw-sky');
+        var ctx = setupCanvas(canvas, 600, 320);
+        var yearInput = document.getElementById('ncw-year');
+        var playBtn = document.getElementById('ncw-play');
+        var viewBtns = document.querySelectorAll('[data-ncw-view]');
+
+        // UKIRT-only track relative to the stationary Gaia star (arcsec; +E, +N).
+        var T0 = 2015.083, E0 = -6.305, N0 = 0.641, PM_E = 0.552, PM_N = -0.369;
+        var T_START = 2010.1, T_END = 2024.0;
+        var SCALE = 40, CX = 300, CY = 160, E_MID = -4.5;
+        var MILESTONES = [
+          { t: 2010.1, text: '2010 (WISE)' },
+          { t: 2015.083, text: '2015 (UKIRT J)' },
+          { t: 2019.935, text: '2019 (UKIRT H)' },
+          { t: 2024.0, text: '2024 (WISE)' },
+        ];
+
+        var year = T_START, view = 'sharp', playing = false, last = 0;
+
+        function pos(t) {
+          var d = t - T0;
+          return [E0 + PM_E * d, N0 + PM_N * d];
+        }
+        function xy(E, N) {
+          // North up, east left.
+          return [CX - (E - E_MID) * SCALE, CY - N * SCALE];
+        }
+
+        function draw() {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, 600, 320);
+
+          var s = xy(0, 0);
+          var p = pos(year);
+          var m = xy(p[0], p[1]);
+
+          ctx.globalCompositeOperation = 'lighter';
+          if (view === 'sharp') {
+            glow(ctx, s[0], s[1], 30, '245,245,250', 0.95);
+            glow(ctx, m[0], m[1], 14, '165,180,252', 0.9);
+          } else {
+            glow(ctx, s[0], s[1], 210, '228,228,231', 0.72);
+            glow(ctx, m[0], m[1], 200, '228,228,231', 0.4);
+          }
+          ctx.globalCompositeOperation = 'source-over';
+
+          // Measured track
+          var a = pos(T_START), b = pos(T_END);
+          var pa = xy(a[0], a[1]), pb = xy(b[0], b[1]);
+          ctx.save();
+          ctx.setLineDash([4, 5]);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(165,180,252,0.5)';
+          ctx.beginPath();
+          ctx.moveTo(pa[0], pa[1]);
+          ctx.lineTo(pb[0], pb[1]);
+          ctx.stroke();
+          ctx.restore();
+
+          // Milestones
+          MILESTONES.forEach(function (ms) {
+            var q = pos(ms.t);
+            var pt = xy(q[0], q[1]);
+            var reached = year >= ms.t - 0.005;
+            ctx.beginPath();
+            ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2);
+            ctx.lineWidth = 1.25;
+            ctx.strokeStyle = reached ? 'rgba(228,228,231,0.9)' : 'rgba(161,161,170,0.55)';
+            ctx.stroke();
+            label(ctx, ms.text, pt[0] + 10, pt[1] + 16, 'left', reached ? '#e4e4e7' : '#8b8b94');
+          });
+
+          // Sources
+          if (view === 'sharp') {
+            ctx.fillStyle = '#fafafa';
+            ctx.beginPath();
+            ctx.arc(s[0], s[1], 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#c7d2fe';
+            ctx.beginPath();
+            ctx.arc(m[0], m[1], 3, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.lineWidth = 1.25;
+            ctx.strokeStyle = '#a5b4fc';
+            ctx.beginPath();
+            ctx.arc(m[0], m[1], 10, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          label(ctx, 'Stationary star', s[0], s[1] + 32, 'center', '#e4e4e7');
+          label(ctx, 'Brown dwarf', m[0] - 12, m[1] - 14, 'right', '#c7d2fe', 11, '500');
+
+          label(ctx, year.toFixed(1), 14, 20, 'left', '#fafafa', 14, '600');
+          label(ctx, 'N ↑   E ←', 14, 304, 'left', '#71717a', 10);
+          ctx.strokeStyle = '#71717a';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(506, 304);
+          ctx.lineTo(586, 304);
+          ctx.stroke();
+          label(ctx, '2″', 546, 292, 'center', '#71717a', 10);
+        }
+
+        function sync() {
+          yearInput.value = year.toFixed(2);
+          draw();
+        }
+
+        function setPlaying(on) {
+          playing = on;
+          playBtn.textContent = on ? 'Pause' : 'Play';
+          playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          cancelAnimationFrame(state.rafSky);
+          if (on) {
+            last = 0;
+            state.rafSky = requestAnimationFrame(tick);
+          }
+        }
+
+        function tick(ts) {
+          if (!state.alive || !playing) return;
+          if (!last) last = ts;
+          var dt = Math.min(0.1, (ts - last) / 1000);
+          last = ts;
+          year = Math.min(T_END, year + dt * 2);
+          sync();
+          if (year >= T_END) {
+            setPlaying(false);
+            return;
+          }
+          state.rafSky = requestAnimationFrame(tick);
+        }
+
+        playBtn.addEventListener('click', function () {
+          if (!playing && year >= T_END - 0.01) year = T_START;
+          setPlaying(!playing);
+        }, sig);
+
+        yearInput.addEventListener('input', function () {
+          if (playing) setPlaying(false);
+          year = parseFloat(yearInput.value);
+          draw();
+        }, sig);
+
+        viewBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            view = btn.getAttribute('data-ncw-view');
+            setPressed(viewBtns, 'data-ncw-view', view);
+            draw();
+          }, sig);
+        });
+
+        sync();
+      }
+
+      /* ---------- Claude's impression ---------- */
+      function initGlobe(state, sig) {
+        var canvas = document.getElementById('ncw-globe');
+        var ctx = setupCanvas(canvas, 600, 300);
+        var modeBtns = document.querySelectorAll('[data-ncw-mode]');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var mode = 'visible', rot = 0.6, last = 0, visible = true;
+        var CX = 300, CY = 150, R = 108;
+
+        var seed = 7;
+        function rand() {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        }
+        var stars = [];
+        for (var i = 0; i < 26; i++) {
+          stars.push({ x: rand() * 600, y: rand() * 300, r: 0.4 + rand() * 0.7, a: 0.15 + rand() * 0.3 });
+        }
+
+        // Latitude band boundaries (radians) with gentle waves.
+        var bounds = [-1.5708, -1.05, -0.78, -0.52, -0.3, -0.1, 0.08, 0.27, 0.5, 0.74, 1.02, 1.5708];
+        var waves = bounds.map(function (_, i) {
+          return { amp: i === 0 || i === bounds.length - 1 ? 0 : 0.018 + rand() * 0.025, k: 2 + Math.floor(rand() * 4), ph: rand() * 6.28 };
+        });
+        var spots = [];
+        for (var j = 0; j < 9; j++) {
+          spots.push({ lat: (rand() - 0.5) * 1.6, lon: rand() * 6.28, w: 10 + rand() * 18, h: 3 + rand() * 4, dark: rand() > 0.5 });
+        }
+
+        var PAL = {
+          visible: {
+            bands: ['#3d0f26', '#55183a', '#46122d', '#5f1d40', '#4a1430'],
+            halo: '120,30,70', haloA: 0.12,
+            limb: 'rgba(8,2,6,0.7)', spotLight: 'rgba(140,60,100,0.35)', spotDark: 'rgba(20,4,12,0.45)',
+          },
+          infrared: {
+            bands: ['#b45309', '#f59e0b', '#7c2d12', '#fbbf24', '#c2410c'],
+            halo: '251,146,60', haloA: 0.28,
+            limb: 'rgba(60,12,4,0.65)', spotLight: 'rgba(254,240,138,0.45)', spotDark: 'rgba(69,26,3,0.55)',
+          },
+        };
+
+        function boundaryPoint(i, phi) {
+          var w = waves[i];
+          var lat = bounds[i] + w.amp * Math.sin(w.k * (phi + rot) + w.ph);
+          return [CX + R * Math.cos(lat) * Math.sin(phi), CY - R * Math.sin(lat)];
+        }
+
+        function draw() {
+          var P = PAL[mode];
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, 600, 300);
+          stars.forEach(function (s) {
+            ctx.fillStyle = 'rgba(228,228,231,' + s.a + ')';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          glow(ctx, CX, CY, R * 1.55, P.halo, P.haloA);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(CX, CY, R, 0, Math.PI * 2);
+          ctx.clip();
+
+          var STEPS = 40;
+          for (var b = 0; b < bounds.length - 1; b++) {
+            ctx.beginPath();
+            for (var s1 = 0; s1 <= STEPS; s1++) {
+              var phi1 = -Math.PI / 2 + (Math.PI * s1) / STEPS;
+              var p1 = boundaryPoint(b, phi1);
+              if (s1 === 0) ctx.moveTo(p1[0], p1[1]);
+              else ctx.lineTo(p1[0], p1[1]);
+            }
+            for (var s2 = STEPS; s2 >= 0; s2--) {
+              var phi2 = -Math.PI / 2 + (Math.PI * s2) / STEPS;
+              var p2 = boundaryPoint(b + 1, phi2);
+              ctx.lineTo(p2[0], p2[1]);
+            }
+            ctx.closePath();
+            ctx.fillStyle = P.bands[b % P.bands.length];
+            ctx.fill();
+          }
+
+          spots.forEach(function (sp) {
+            var lon = sp.lon + rot;
+            var c = Math.cos(lon);
+            if (c <= 0.05) return;
+            var x = CX + R * Math.cos(sp.lat) * Math.sin(lon);
+            var y = CY - R * Math.sin(sp.lat);
+            ctx.fillStyle = sp.dark ? P.spotDark : P.spotLight;
+            ctx.beginPath();
+            ctx.ellipse(x, y, sp.w * c, sp.h, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          var limb = ctx.createRadialGradient(CX - R * 0.12, CY - R * 0.1, R * 0.2, CX, CY, R);
+          limb.addColorStop(0, 'rgba(0,0,0,0)');
+          limb.addColorStop(0.7, 'rgba(0,0,0,0.08)');
+          limb.addColorStop(1, P.limb);
+          ctx.fillStyle = limb;
+          ctx.fillRect(CX - R, CY - R, 2 * R, 2 * R);
+          ctx.restore();
+
+          label(ctx, 'Claude’s impression', 14, 284, 'left', '#71717a', 10);
+        }
+
+        function tick(ts) {
+          if (!state.alive) return;
+          if (!last) last = ts;
+          var dt = Math.min(0.1, (ts - last) / 1000);
+          last = ts;
+          rot += dt * 0.22;
+          draw();
+          state.rafGlobe = requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (reduce || !state.alive) return;
+          cancelAnimationFrame(state.rafGlobe);
+          last = 0;
+          state.rafGlobe = requestAnimationFrame(tick);
+        }
+        function stop() {
+          cancelAnimationFrame(state.rafGlobe);
+        }
+
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mode = btn.getAttribute('data-ncw-mode');
+            setPressed(modeBtns, 'data-ncw-mode', mode);
+            draw();
+          }, sig);
+        });
+
+        draw();
+        if ('IntersectionObserver' in window) {
+          state.io = new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible) start();
+            else stop();
+          });
+          state.io.observe(canvas);
+        } else {
+          start();
+        }
+      }
+
+      function init() {
+        var sky = document.getElementById('ncw-sky');
+        var globe = document.getElementById('ncw-globe');
+        if (!sky || !globe || sky.dataset.ncwInit === '1') return;
+        cleanup();
+        sky.dataset.ncwInit = '1';
+        var state = { alive: true, ac: new AbortController(), rafSky: 0, rafGlobe: 0, io: null };
+        window[KEY] = state;
+        var sig = { signal: state.ac.signal };
+        initSky(state, sig);
+        initGlobe(state, sig);
+      }
+
+      if (!window.__ncwBound) {
+        window.__ncwBound = true;
+        document.addEventListener('astro:page-load', init);
+        document.addEventListener('astro:before-swap', cleanup);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
+</SlopArticle>

@@ -1,0 +1,1091 @@
+---
+export const prerender = true;
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const SLUG = 'the-star-wrapped-in-a-145k-ring';
+const find = SPACE_FINDS.find((f) => f.slug === SLUG)!;
+const A = `/slop/${SLUG}`;
+---
+
+<SlopArticle
+  title={find.title}
+  description={find.summary}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug={`slop/${find.slug}`}
+>
+  <script is:inline>
+    window.__SLOP_GLOSSARY__ = Object.assign({}, window.__SLOP_GLOSSARY__, {
+      'k7-dwarf': {
+        title: 'K7 dwarf',
+        icon: 'star',
+        body: 'A small orange main-sequence star, cooler and dimmer than the Sun. This one has a surface temperature of about 4,300 K and gives off roughly 12% of the Sun’s light.',
+        analogy: 'A smaller, slower-burning cousin of the Sun.',
+      },
+      'sed': {
+        title: 'Spectral energy distribution (SED)',
+        icon: 'wave',
+        body: 'A plot of how much energy an object gives off at each wavelength, from visible light out to the far infrared. A bare star makes one smooth hump. Warm dust adds a second hump at longer wavelengths.',
+        analogy: 'A brightness-by-color fingerprint that covers far more colors than the eye can see.',
+      },
+      'akari-iras': {
+        title: 'AKARI and IRAS',
+        icon: 'telescope',
+        body: 'Two earlier infrared space telescopes. IRAS (1983) and AKARI (2006–2007) each mapped the whole sky in the mid- and far-infrared, independently of WISE.',
+        analogy: 'Three different thermal cameras, decades apart, all catching the same warm glow.',
+      },
+      'v488-per': {
+        title: 'V488 Persei',
+        icon: 'star',
+        body: 'A young star in the Alpha Persei cluster with one of the dustiest debris disks known. Published measurements give a fractional infrared luminosity of about 16%.',
+        analogy: 'The current benchmark that any “dustiest disk” claim has to be measured against.',
+      },
+      'wise-beam': {
+        title: 'Telescope beam',
+        icon: 'telescope',
+        body: 'The smallest blur a telescope can make of a point of light. WISE’s 12 µm beam is about 6.5″ across and its 22 µm beam about 12″, so anything closer together than that merges into one smudge.',
+        analogy: 'Like trying to tell two nearby candles apart through frosted glass.',
+      },
+      'starspots': {
+        title: 'Starspots',
+        icon: 'star',
+        body: 'Cooler, darker patches on a star’s surface caused by magnetic fields, like sunspots. As the star turns, the spots rotate into and out of view, so the star’s brightness rises and falls once per spin.',
+        analogy: 'Watching a slowly turning globe with a few dark stickers on it.',
+      },
+    });
+  </script>
+
+  <p>
+    About 336 light-years away there is an unremarkable-looking orange
+    <button type="button" class="jargon" data-term="k7-dwarf">K7 dwarf</button>. In visible light it is
+    a 13th-magnitude star, a little cooler and much dimmer than the Sun. In the
+    <button type="button" class="jargon" data-term="infrared">mid-infrared</button> it is far brighter
+    than a star like this should be.
+  </p>
+  <p>
+    Something in that sightline is soaking up about <strong>12% of the star’s light</strong> and
+    giving it back as heat at about <strong>145 kelvin</strong> (−128 °C). WISE, AKARI and IRAS each
+    detected the extra glow independently over 27 years. The most natural explanation is a very
+    dense <button type="button" class="jargon" data-term="debris-disk">debris disk</button>: a belt of
+    dust made by rocks grinding against each other. If that is what it is, it would be one of the
+    dustiest known.
+  </p>
+
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">145 K</div>
+      <div class="slop-metric-lbl">Temperature of the excess glow</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">~12%</div>
+      <div class="slop-metric-lbl">Share of starlight re-emitted as heat</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">336 ly</div>
+      <div class="slop-metric-lbl">Gaia DR4 parallax, 103.0 pc</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">1.979 d</div>
+      <div class="slop-metric-lbl">Rotation period of the star</div>
+    </div>
+  </div>
+
+  <h2>A star that glows twice</h2>
+  <p>
+    A bare star’s <button type="button" class="jargon" data-term="sed">spectral energy distribution</button>
+    is one smooth hump. For a 4,300 K star, the hump peaks near 1 µm and fades quickly at longer
+    wavelengths. This star follows that curve through the optical and near-infrared. Past about
+    10 µm, a second hump appears.
+  </p>
+  <p>
+    The second hump is a <button type="button" class="jargon" data-term="blackbody">blackbody</button>
+    at about 145 K. Fitting the star plus a single dust temperature gives
+    <button type="button" class="jargon" data-term="fractional-luminosity">L<sub>dust</sub>/L★</button>
+    ≈ 0.122. In other words, about one-eighth of everything the star emits is being caught and
+    re-radiated as heat. Measurements come from
+    <button type="button" class="jargon" data-term="neowise">WISE</button> at 12 and 22 µm,
+    <button type="button" class="jargon" data-term="akari-iras">AKARI</button> at 18 µm, and IRAS at 25
+    and 60 µm. They agree with one another, so this is not one survey’s glitch.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${A}/redteam_sed.png`}
+      width="2394"
+      height="987"
+      loading="lazy"
+      decoding="async"
+      alt="Left: spectral energy distribution of the star, showing the stellar curve plus a 145 K blackbody fitting the WISE, AKARI and IRAS points. Right: infrared colours compared with a galaxy, a young-star disk and an extreme debris disk."
+    />
+    <figcaption>
+      Left: the star (dashed) plus a 145 K dust component (solid) fits every survey from Gaia to
+      IRAS. Right: compared at 25 µm, the excess turns down toward 60 µm. A dusty starburst galaxy
+      or a young gas-rich disk keeps rising there.
+    </figcaption>
+  </figure>
+
+  <div class="slop-viz" id="ring-viz">
+    <p class="slop-viz-title">An orange dwarf inside a 145 K dust ring</p>
+    <p class="slop-viz-sub">
+      Claude’s impression, not to scale. The star turns once every 1.979 days. Switch to the
+      mid-infrared to see where the heat comes from.
+    </p>
+    <canvas
+      id="ring-canvas"
+      width="720"
+      height="420"
+      style="width: 100%; height: auto; aspect-ratio: 720 / 420;"
+      aria-label="Animated illustration of an orange star with dark starspots rotating inside a tilted ring of dust. In mid-infrared mode the star dims and the ring glows."
+      role="img"
+    ></canvas>
+    <div class="slop-controls" role="group" aria-label="Wavelength">
+      <button type="button" class="slop-btn" data-ring-mode="visible" aria-pressed="true">Visible light</button>
+      <button type="button" class="slop-btn" data-ring-mode="ir" aria-pressed="false">Mid-infrared</button>
+    </div>
+
+    <div class="ring-bars" aria-label="Fraction of starlight re-emitted by dust">
+      <p class="ring-bars-title">Share of starlight caught and re-emitted by dust</p>
+      <div class="ring-bar">
+        <span class="ring-bar-name">Our Solar System</span>
+        <span class="ring-bar-track"><span class="ring-bar-fill" style="width: 2px;"></span></span>
+        <span class="ring-bar-val">~0.00001%</span>
+      </div>
+      <div class="ring-bar">
+        <span class="ring-bar-name">BD+20 307</span>
+        <span class="ring-bar-track"><span class="ring-bar-fill" style="width: 23.1%;"></span></span>
+        <span class="ring-bar-val">~3.7%</span>
+      </div>
+      <div class="ring-bar is-this">
+        <span class="ring-bar-name">This star</span>
+        <span class="ring-bar-track"><span class="ring-bar-fill" style="width: 75%;"></span></span>
+        <span class="ring-bar-val">~12%</span>
+      </div>
+      <div class="ring-bar">
+        <span class="ring-bar-name">V488 Per</span>
+        <span class="ring-bar-track"><span class="ring-bar-fill" style="width: 100%;"></span></span>
+        <span class="ring-bar-val">~16%</span>
+      </div>
+    </div>
+    <p class="slop-caption">
+      For simple blackbody grains, 145 K around a star this faint puts the dust at roughly 1.3 times
+      Earth’s distance from the Sun. Smaller grains run hotter, so the real belt could sit farther out.
+    </p>
+  </div>
+
+  <h2>How unusual is 12%?</h2>
+  <p>
+    Very unusual, but not a record. The dust in our own Solar System intercepts about a
+    ten-millionth of the Sun’s light. Most debris disks found by infrared surveys sit between
+    0.001% and 0.1%. A few “extreme debris disks”, thought to be fresh wreckage from large
+    collisions, reach a few percent. BD+20 307 is the classic example.
+  </p>
+  <p>
+    <button type="button" class="jargon" data-term="v488-per">V488 Per</button> is already published
+    at about 16%, so this star would be among the dustiest known rather than the dustiest. The 12%
+    also depends on the fit. Dropping the less secure IRAS 60 µm point gives 138 K and about 14%.
+  </p>
+
+  <h2>Is the star young?</h2>
+  <p>
+    Very young stars are often still surrounded by the gas-rich disks they formed from, which can
+    produce a strong infrared excess on their own. So age matters here.
+  </p>
+  <p>
+    Gaia DR4 shows the star dipping and recovering by about 0.1 magnitude every
+    <strong>1.979 days</strong>. That pattern comes from
+    <button type="button" class="jargon" data-term="starspots">starspots</button> turning into view. A
+    K7 dwarf spinning this fast is magnetically active and probably not old, but fast rotation alone
+    does not give an age.
+  </p>
+  <p>
+    Two <button type="button" class="jargon" data-term="spectroscopy">LAMOST spectra</button>, taken in
+    2013 and 2016, give the
+    <button type="button" class="jargon" data-term="lithium-test">chemical age clues</button>. Both show
+    Hα <em>absorption</em> (pseudo-equivalent widths of 0.40 and 0.41 Å), not the strong emission
+    seen in stars still feeding on a gas disk. Both show no strong lithium line (−0.05 ± 0.06 and
+    −0.06 ± 0.05 Å). Its motion through the galaxy also doesn’t match any of the nearby young
+    star-forming groups (Upper Sco, Upper Centaurus–Lupus, β Pictoris and others). Together, that
+    argues against a newborn star with a gas-rich disk. It does not prove the star is mature.
+  </p>
+
+  <h2>Not a galaxy hiding behind it, as far as radio can tell</h2>
+  <p>
+    The obvious alternative is a dusty galaxy far in the background that happens to line up with
+    the star. Those galaxies are usually bright in radio too, because the same star formation that
+    heats their dust also produces radio emission. Scaling from the 60 µm flux, a typical one
+    would be expected at roughly 0.4–1.5 mJy at 3 GHz.
+  </p>
+  <p>
+    Three <button type="button" class="jargon" data-term="vlass">VLASS</button> epochs (2019, 2021 and
+    2024) show nothing at the star’s position. Combined, they measure
+    <strong>0.034 ± 0.102 mJy</strong>, which is consistent with zero. FIRST, NVSS and the RACS
+    surveys also have no source there. A dusty galaxy of the usual kind is unlikely.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${A}/redteam_radio.png`}
+      width="2870"
+      height="697"
+      loading="lazy"
+      decoding="async"
+      alt="Subaru HSC optical image of the bright star followed by three VLASS 3 GHz images and one FIRST 1.4 GHz image, all showing only noise at the star's position."
+    />
+    <figcaption>
+      Subaru’s optical view of the star (left), then three VLASS epochs and FIRST. The crosshair
+      marks the star. Each radio image shows only background noise (σ ≈ 0.15–0.17 mJy).
+    </figcaption>
+  </figure>
+
+  <figure class="slop-fig">
+    <img
+      src={`${A}/cutouts_multimission.png`}
+      width="1445"
+      height="391"
+      loading="lazy"
+      decoding="async"
+      alt="Four 48-arcsecond cutouts: Legacy Survey colour image, Legacy Survey model residual, unWISE W1/W2 and unWISE W3/W4. The W3/W4 image shows a bright blob centred on the star."
+    />
+    <figcaption>
+      Legacy Survey optical image and model residual, then WISE at 3.4/4.6 µm and 12/22 µm. In the
+      longest wavelengths (right) the star becomes a broad warm blob. Cyan circles mark 6″ and 12″,
+      roughly the size of the WISE <button type="button" class="jargon" data-term="wise-beam">beams</button>.
+    </figcaption>
+  </figure>
+
+  <h2>The one photo that settles it</h2>
+  <p>
+    Every infrared detection so far comes from a telescope whose
+    <button type="button" class="jargon" data-term="wise-beam">beam</button> is several arcseconds wide
+    or more. That is far too blurry to tell whether the heat comes from the star itself or from
+    something a fraction of an <button type="button" class="jargon" data-term="arcsecond">arcsecond</button>
+    away.
+  </p>
+  <p>
+    The star’s <button type="button" class="jargon" data-term="proper-motion">proper motion</button>
+    makes the test simple. Gaia measures it drifting 39.4 milliarcseconds a year. Between WISE’s 2010
+    images and today, it has moved about <strong>0.65″</strong> across the sky. Dust orbiting the star
+    moves with it. A background galaxy stays where it was. One sharp 10–25 µm image from a large
+    ground telescope or JWST can tell those apart.
+  </p>
+
+  <div class="slop-viz" id="shift-viz">
+    <p class="slop-viz-title">The 0.65″ decisive test (2010 → 2026)</p>
+    <p class="slop-viz-sub">
+      The white point is the star. The amber glow is the 145 K source as a sharp mid-infrared camera
+      would see it. Pick a scenario and watch 16 years of motion.
+    </p>
+    <canvas
+      id="shift-canvas"
+      width="720"
+      height="380"
+      style="width: 100%; height: auto; aspect-ratio: 720 / 380;"
+      aria-label="Animated sky diagram: the star drifts 0.65 arcseconds between 2010 and 2026. In one scenario the infrared glow moves with it; in the other it stays behind at the 2010 position."
+      role="img"
+    ></canvas>
+    <div class="slop-controls" role="group" aria-label="Scenario">
+      <button type="button" class="slop-btn" data-shift-mode="disk" aria-pressed="true">Dust orbits the star</button>
+      <button type="button" class="slop-btn" data-shift-mode="galaxy" aria-pressed="false">Background galaxy stays behind</button>
+      <button type="button" class="slop-btn" data-shift-beam aria-pressed="false">WISE beam</button>
+    </div>
+    <div class="slop-controls">
+      <label class="slop-slider-wrap">
+        <span>2010</span>
+        <input type="range" id="shift-year" min="0" max="1000" value="0" aria-label="Year" />
+        <span>2026</span>
+      </label>
+      <button type="button" class="slop-btn" id="shift-play" aria-pressed="true">Pause</button>
+    </div>
+    <p class="slop-caption">
+      Turn on the WISE beam to see the problem. The 12 µm beam alone is ten times wider than the
+      whole shift, so both scenarios look identical to WISE.
+    </p>
+  </div>
+
+  <p>
+    The archival WISE positions are suggestive but inconclusive. The 12 and 22 µm centroids sit a
+    few tenths of an arcsecond from where the star was in 2010. That is within their own scatter, so
+    the existing data allow either answer.
+  </p>
+
+  <h2>What would confirm it</h2>
+  <ul>
+    <li>
+      <strong>Registered 10–25 µm imaging</strong> at sub-arcsecond resolution. The heat should sit
+      on the star’s 2026 position, not its 2010 one.
+    </li>
+    <li>
+      <strong>High-resolution optical spectroscopy</strong> to pin down lithium and check for a close
+      binary companion. That would give the star a real age.
+    </li>
+    <li>
+      <strong>Mid-infrared spectroscopy</strong> to look for silicate dust features, the signature
+      of freshly ground rock in extreme debris disks.
+    </li>
+  </ul>
+
+  <h2>Arguments against it &amp; caveats</h2>
+
+  <details class="slop-details">
+    <summary>A radio-quiet background object is still possible</summary>
+    <div class="slop-details-body">
+      <p>
+        The radio limit rules out a typical star-forming galaxy, not every galaxy. A dust-buried,
+        radio-quiet active nucleus, or a galaxy at an unexpected distance, could still sit under the
+        star’s glare. The bright star saturates the inner arcsecond of the optical images, so
+        nothing compact can be excluded right at its position. Model residuals show no resolved
+        red galaxy beside it.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The star’s age has not been measured</summary>
+    <div class="slop-details-body">
+      <p>
+        The spectra argue against an accreting newborn, but the star may still be fairly young.
+        Low-resolution LAMOST spectra cannot cleanly separate lithium from a neighbouring iron line,
+        and isochrones barely change for late-K dwarfs over long stretches of time. The debris-disk
+        reading assumes the star is past its gas-disk phase. That is likely, but not established.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>A galaxy cluster sits 88″ away at z = 0.4682</summary>
+    <div class="slop-details-body">
+      <p>
+        The catalogue cluster [SPD2011] 20653 has a photometric
+        <button type="button" class="jargon" data-term="redshift">redshift</button> of 0.4682 and an
+        optical richness Λ₂₀₀ = 32.3. If the infrared source belonged to that cluster, its observed
+        25 µm brightness would imply about 10¹³ L☉, which is extreme even for ultraluminous
+        galaxies. A chance alignment with a bright IRAS source within 1″ of a given star is rare
+        (about 5 × 10⁻⁷ from local counts). That rate is not a calibrated probability for this star.
+        No emission lines at the cluster redshift appear in the LAMOST spectra.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The temperature and dust fraction depend on the fit</summary>
+    <div class="slop-details-body">
+      <p>
+        IRAS 60 µm has a wide beam and 23% uncertainty. Without it the fit gives 138 K and
+        L<sub>dust</sub>/L★ ≈ 0.14. A single blackbody across surveys with different passbands is a
+        rough approximation. Both numbers also assume the dust is at the star’s distance. A cooler
+        stellar model gave 149 K and about 17% in an earlier pass, so “about 12–17%” is a fair range.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Some checks came back empty</summary>
+    <div class="slop-details-body">
+      <p>
+        The star’s pixel in TESS sector 51 sits on a CCD edge and holds no usable data. ZTF confirms
+        optical variability, but its sampling aliases the period near one day. No Spitzer, Herschel,
+        ALMA, Chandra or XMM observations cover the position. ROSAT sees 2 counts against about 3
+        expected from background. No published papers mention the star by any of its names.
+      </p>
+    </div>
+  </details>
+
+  <h2>Technical drawer</h2>
+
+  <details class="slop-details">
+    <summary>Infrared photometry and the dust fit</summary>
+    <div class="slop-details-body">
+      <ul>
+        <li>AllWISE W3 = 7.321 ± 0.017 mag, W4 = 3.651 ± 0.024 mag</li>
+        <li>AKARI 18 µm: 0.1462 ± 0.0037 Jy (two scans)</li>
+        <li>IRAS FSC 25 µm: 0.3565 Jy (±20%); 60 µm: 0.1824 Jy (±23%); 12 and 100 µm upper limits</li>
+        <li>Gaia DR4 star: 4,297 K, 0.1219 L☉, parallax 9.7103 ± 0.0093 mas (103.0 pc)</li>
+        <li>Star + one blackbody: 145 K, L<sub>dust</sub> = 0.0149 L☉, L<sub>dust</sub>/L★ = 0.122, χ² = 6.56 for 3 d.o.f.</li>
+        <li>Without IRAS 60 µm: 138 K, L<sub>dust</sub>/L★ = 0.140</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Radio forced photometry</summary>
+    <div class="slop-details-body">
+      <ul>
+        <li>VLASS 2019 (3 GHz): +0.166 ± 0.161 mJy</li>
+        <li>VLASS 2021 (3 GHz): +0.081 ± 0.155 mJy</li>
+        <li>VLASS 2024 (3 GHz): −0.154 ± 0.169 mJy</li>
+        <li>Three-epoch stack: <strong>+0.034 ± 0.102 mJy</strong> (3σ sensitivity 0.31 mJy)</li>
+        <li>FIRST (1.4 GHz): −0.452 ± 0.163 mJy</li>
+      </ul>
+      <p>
+        Noise is the robust scatter of the same beam fit at 302 nearby control positions 17–71″
+        away.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>LAMOST line profiles</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img
+          src={`${A}/redteam_spectra.png`}
+          width="2436"
+          height="1260"
+          loading="lazy"
+          decoding="async"
+          alt="LAMOST spectral line fits around H-alpha and the lithium 6708 Angstrom line for the 2013 and 2016 spectra."
+        />
+        <figcaption>
+          Hα absorption of +0.40 ± 0.05 and +0.41 ± 0.05 Å, and no measurable Li I/Fe I blend, in
+          the 2013 and 2016 spectra (R ≈ 1,800). There is no consistent [O II], Hβ or [O III] system
+          at z = 0.37 or 0.4682.
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Rotation and variability</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img
+          src={`${A}/redteam_variability.png`}
+          width="2520"
+          height="1680"
+          loading="lazy"
+          decoding="async"
+          alt="Gaia, ZTF and NEOWISE light curves and periodograms, plus the empty TESS pixel check."
+        />
+        <figcaption>
+          Gaia: 69 transits, period 1.979041 d, amplitude 0.106 mag, classified as solar-like
+          activity. ZTF peaks near 0.988 d (half the Gaia period, close to daily aliases). NEOWISE
+          W1/W2 over 22 visits vary by about 0.05 mag relative to comparison stars. Both bands are
+          dominated by the star, not the dust.
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Positions across epochs</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img
+          src={`${A}/redteam_astrometry.png`}
+          width="2100"
+          height="798"
+          loading="lazy"
+          decoding="async"
+          alt="Diagram comparing the propagated Gaia DR4 trajectory with WISE, AKARI, IRAS and DECam positions."
+        />
+        <figcaption>
+          Gaia DR4 proper motion: (−31.66, −23.52) mas/yr, so 0.55″ over 14 years and 1.58″ over
+          40. WISE W3/W4 centroids sit (+0.41, −0.87)″ and (+0.26, −0.66)″ east/north of the
+          propagated 2010 star. That is within about 2× their calibrated scatter. AKARI’s 0.66″
+          per-axis error and IRAS’s 30″ × 4″ ellipse cannot separate the scenarios.
+        </figcaption>
+      </figure>
+      <figure class="slop-fig">
+        <img
+          src={`${A}/redteam_optical.png`}
+          width="2378"
+          height="1742"
+          loading="lazy"
+          decoding="async"
+          alt="Legacy Survey, Pan-STARRS and Subaru HSC optical cutouts and model residuals around the star."
+        />
+        <figcaption>
+          Optical images in griz and their model residuals. Saturation trails and core residuals
+          mean the inner arcsecond cannot rule out a compact galaxy. The nearest other catalogued
+          source is 10″ away.
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Motion through the galaxy vs. young groups</summary>
+    <div class="slop-details-body">
+      <p>
+        Heliocentric (U, V, W) = (−9.43 ± 0.45, −19.63 ± 0.05, −2.41 ± 0.36) km/s, from Gaia DR4
+        astrometry and a radial velocity of −10.47 ± 0.58 km/s over 39 transits. Its closest matches
+        in BANYAN Σ six-dimensional space are Upper Centaurus–Lupus (4.7) and Upper Sco (8.0). The
+        field population fits at 0.56. These are compatibility distances, not membership
+        probabilities.
+      </p>
+    </div>
+  </details>
+
+  <div class="slop-verify">
+    <p class="ring-verify-title">Verify it yourself</p>
+    <p class="ring-verify-ids">
+      <button type="button" class="slop-copy" data-copy="Gaia DR4 4404112795931977984">Gaia DR4 4404112795931977984</button>
+      <button type="button" class="slop-copy" data-copy="IRAS F15452-0120">IRAS F15452−0120</button>
+      <button type="button" class="slop-copy" data-copy="2MASS J15475261-0129565">2MASS J15475261−0129565</button>
+      <button type="button" class="slop-copy" data-copy="236.96909 -1.49915">236.96909 −1.49915</button>
+    </p>
+    <div class="slop-verify-links">
+      <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IRAS+F15452-0120" target="_blank" rel="noopener">SIMBAD</a>
+      <a href="https://www.legacysurvey.org/viewer?ra=236.96909&dec=-1.49915&layer=ls-dr10&zoom=15" target="_blank" rel="noopener">Legacy Survey viewer</a>
+      <a href="https://irsa.ipac.caltech.edu/applications/finderchart/?locstr=236.96909+-1.49915" target="_blank" rel="noopener">IRSA finder chart</a>
+      <a href="https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/vlass/" target="_blank" rel="noopener">VLASS at CADC</a>
+      <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener">Gaia archive</a>
+      <a href="https://ui.adsabs.harvard.edu/abs/2021ApJ...922...75S/abstract" target="_blank" rel="noopener">V488 Per (~16%)</a>
+    </div>
+  </div>
+
+  <style>
+    .ring-bars {
+      max-width: 520px;
+      margin: 1.1rem auto 0;
+      text-align: left;
+    }
+    .ring-bars-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0 0 0.6rem;
+    }
+    .ring-bar {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr 5.5rem;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .ring-bar-name {
+      white-space: nowrap;
+    }
+    .ring-bar-track {
+      display: block;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .ring-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--text-muted);
+      opacity: 0.6;
+    }
+    .ring-bar-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .ring-bar.is-this {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .ring-bar.is-this .ring-bar-fill {
+      background: var(--accent);
+      opacity: 1;
+    }
+    @media (max-width: 480px) {
+      .ring-bar {
+        grid-template-columns: 6.8rem 1fr 4.6rem;
+        gap: 0.45rem;
+      }
+    }
+    .ring-verify-title {
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.5rem;
+    }
+    .ring-verify-ids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const KEY = '__ring145';
+      const prev = window[KEY];
+      if (prev && prev.cleanup) prev.cleanup();
+
+      function makeRand(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function fitCanvas(canvas, w, h) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      function setPressed(buttons, active) {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b === active ? 'true' : 'false'));
+      }
+
+      function init() {
+        const state = window[KEY];
+        if (state && state.cleanup) state.cleanup();
+
+        const ringCanvas = document.getElementById('ring-canvas');
+        const shiftCanvas = document.getElementById('shift-canvas');
+        if (!ringCanvas || !shiftCanvas) {
+          window[KEY] = null;
+          return;
+        }
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let raf = 0;
+        const visible = { ring: true, shift: true };
+        const listeners = [];
+        const on = (el, ev, fn) => {
+          el.addEventListener(ev, fn);
+          listeners.push(() => el.removeEventListener(ev, fn));
+        };
+
+        /* ---------- Simulation 1: K7 dwarf inside a 145 K ring ---------- */
+        const RW = 720, RH = 420;
+        const rctx = fitCanvas(ringCanvas, RW, RH);
+        let ringMode = 'visible';
+        const rnd = makeRand(145);
+        const bgStars = Array.from({ length: 90 }, () => ({
+          x: rnd() * RW,
+          y: rnd() * RH,
+          r: rnd() * 0.9 + 0.2,
+          a: rnd() * 0.5 + 0.15,
+        }));
+        const TILT = 0.3;
+        const particles = Array.from({ length: 1100 }, () => {
+          const u = (rnd() + rnd() + rnd()) / 3; // soft-edged belt
+          const r = 180 + u * 110;
+          return {
+            r,
+            th: rnd() * Math.PI * 2,
+            z: (rnd() - 0.5) * 10,
+            w: 0.55 * Math.pow(220 / r, 1.5),
+            s: rnd() * 1.2 + 0.5,
+            b: rnd(),
+          };
+        });
+        const spots = [
+          { lat: 0.35, lon: 0.0, size: 0.2 },
+          { lat: -0.2, lon: 2.1, size: 0.15 },
+          { lat: 0.1, lon: 4.0, size: 0.24 },
+        ];
+        const SPIN_DAYS = 1.979;
+        const DAYS_PER_SEC = 0.33;
+        let simDays = 0;
+
+        function drawRing(dt) {
+          const ctx = rctx;
+          const ir = ringMode === 'ir';
+          simDays += dt * DAYS_PER_SEC;
+          const cx = RW / 2, cy = RH / 2 + 4;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, RW, RH);
+
+          for (const s of bgStars) {
+            ctx.globalAlpha = ir ? s.a * 0.25 : s.a;
+            ctx.fillStyle = '#e4e4e7';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          const back = [], front = [];
+          for (const p of particles) {
+            p.th += p.w * dt * 0.25;
+            (Math.sin(p.th) < 0 ? back : front).push(p);
+          }
+
+          function drawParticles(list) {
+            ctx.globalCompositeOperation = ir ? 'lighter' : 'source-over';
+            for (const p of list) {
+              const x = cx + p.r * Math.cos(p.th);
+              const y = cy + p.r * Math.sin(p.th) * TILT + p.z;
+              if (ir) {
+                const heat = 1 - (p.r - 180) / 110;
+                const rr = Math.round(230 + 25 * heat);
+                const gg = Math.round(90 + 90 * heat);
+                ctx.fillStyle = `rgba(${rr},${gg},60,${0.22 + 0.25 * p.b})`;
+                ctx.beginPath();
+                ctx.arc(x, y, p.s * 1.9, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                ctx.fillStyle = `rgba(190,170,150,${0.08 + 0.16 * p.b})`;
+                ctx.beginPath();
+                ctx.arc(x, y, p.s * 0.9, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.globalCompositeOperation = 'source-over';
+          }
+
+          drawParticles(back);
+
+          // Star
+          const R = 46;
+          const glowR = ir ? R * 1.6 : R * 3.2;
+          const glow = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, glowR);
+          glow.addColorStop(0, ir ? 'rgba(120,40,30,0.35)' : 'rgba(255,170,90,0.45)');
+          glow.addColorStop(1, 'rgba(255,140,60,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          const body = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.1, cx, cy, R);
+          if (ir) {
+            body.addColorStop(0, '#6b2f25');
+            body.addColorStop(1, '#2a1210');
+          } else {
+            body.addColorStop(0, '#ffd8a0');
+            body.addColorStop(0.55, '#f6953f');
+            body.addColorStop(1, '#b8501e');
+          }
+          ctx.fillStyle = body;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Starspots rotating with the 1.979-day period
+          const phase = (simDays / SPIN_DAYS) * Math.PI * 2;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.clip();
+          for (const sp of spots) {
+            const lon = sp.lon + phase;
+            const c = Math.cos(lon);
+            if (c <= 0.02) continue;
+            const sx = cx + R * Math.sin(lon) * Math.cos(sp.lat);
+            const sy = cy - R * Math.sin(sp.lat);
+            const rw = R * sp.size * c;
+            const rh = R * sp.size * Math.cos(sp.lat);
+            ctx.fillStyle = ir ? 'rgba(10,4,4,0.35)' : `rgba(90,30,10,${0.35 + 0.35 * c})`;
+            ctx.beginPath();
+            ctx.ellipse(sx, sy, Math.max(rw, 0.5), rh, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          drawParticles(front);
+
+          // Labels
+          ctx.font = '12px ui-sans-serif, system-ui, -apple-system, sans-serif';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = 'rgba(228,228,231,0.85)';
+          ctx.textAlign = 'left';
+          ctx.fillText(
+            ir ? 'Mid-infrared (~20 µm): the 145 K dust outshines the star' : 'Visible light: the star outshines the dust',
+            16,
+            26
+          );
+          ctx.textAlign = 'right';
+          const day = (simDays % SPIN_DAYS).toFixed(2);
+          ctx.fillStyle = 'rgba(161,161,170,0.9)';
+          ctx.fillText(`Day ${day} of a ${SPIN_DAYS}-day spin`, RW - 16, 26);
+          ctx.textAlign = 'left';
+          ctx.fillText('Claude’s impression · not to scale', 16, RH - 16);
+        }
+
+        const ringBtns = Array.from(document.querySelectorAll('[data-ring-mode]'));
+        ringBtns.forEach((b) =>
+          on(b, 'click', () => {
+            ringMode = b.dataset.ringMode;
+            setPressed(ringBtns, b);
+            if (reduce) drawRing(0);
+          })
+        );
+
+        /* ---------- Simulation 2: the 0.65″ decisive test ---------- */
+        const SW = 720, SH = 380;
+        const sctx = fitCanvas(shiftCanvas, SW, SH);
+        const PX_PER_ARCSEC = 100;
+        const SHIFT = 0.65; // arcsec, 2010 → 2026
+        // Gaia DR4 proper motion: pmra* = -31.66 (west), pmdec = -23.52 (south). East is left on the sky.
+        const PM = Math.hypot(31.66, 23.52);
+        const dir = { x: 31.66 / PM, y: 23.52 / PM };
+        const scx = SW / 2, scy = SH / 2 + 6;
+        const half = (SHIFT * PX_PER_ARCSEC) / 2;
+        const p2010 = { x: scx - dir.x * half, y: scy - dir.y * half };
+        const p2026 = { x: scx + dir.x * half, y: scy + dir.y * half };
+        let shiftMode = 'disk';
+        let showBeam = false;
+        let playing = !reduce;
+        let t = 0; // 0..1 across 2010 → 2026
+        let hold = 0;
+        const yearInput = document.getElementById('shift-year');
+        const playBtn = document.getElementById('shift-play');
+        const srnd = makeRand(65);
+        const sBg = Array.from({ length: 60 }, () => ({
+          x: srnd() * SW,
+          y: srnd() * SH,
+          r: srnd() * 0.8 + 0.2,
+          a: srnd() * 0.35 + 0.1,
+        }));
+
+        function glowAt(ctx, x, y, fwhmPx, alpha) {
+          const r = fwhmPx * 1.4;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(251,176,72,${alpha})`);
+          g.addColorStop(0.35, `rgba(240,128,50,${alpha * 0.55})`);
+          g.addColorStop(1, 'rgba(220,90,40,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function drawShift(dt) {
+          const ctx = sctx;
+          if (playing) {
+            if (t >= 1) {
+              hold += dt;
+              if (hold > 1.6) {
+                t = 0;
+                hold = 0;
+              }
+            } else {
+              t = Math.min(1, t + dt / 6);
+            }
+            if (yearInput) yearInput.value = String(Math.round(t * 1000));
+          }
+          const year = 2010 + 16 * t;
+          const star = { x: p2010.x + (p2026.x - p2010.x) * t, y: p2010.y + (p2026.y - p2010.y) * t };
+          const glow = shiftMode === 'disk' ? star : p2010;
+          const sep = shiftMode === 'disk' ? 0 : SHIFT * t;
+
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, SW, SH);
+          for (const s of sBg) {
+            ctx.globalAlpha = s.a;
+            ctx.fillStyle = '#e4e4e7';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // Faint 0.25″ grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+          ctx.lineWidth = 1;
+          const step = PX_PER_ARCSEC * 0.25;
+          for (let x = scx % step; x < SW; x += step) {
+            ctx.beginPath();
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, SH);
+            ctx.stroke();
+          }
+          for (let y = scy % step; y < SH; y += step) {
+            ctx.beginPath();
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(SW, y + 0.5);
+            ctx.stroke();
+          }
+
+          // WISE beam: a blur far larger than the shift
+          if (showBeam) {
+            const beamR = 3.25 * PX_PER_ARCSEC; // 6.5″ FWHM at 12 µm
+            const bg = ctx.createRadialGradient(scx, scy, 0, scx, scy, beamR);
+            bg.addColorStop(0, 'rgba(251,176,72,0.18)');
+            bg.addColorStop(1, 'rgba(251,176,72,0.02)');
+            ctx.fillStyle = bg;
+            ctx.beginPath();
+            ctx.arc(scx, scy, beamR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = 'rgba(129,140,248,0.85)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(scx, scy, beamR, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.font = '12px ui-sans-serif, system-ui, -apple-system, sans-serif';
+            ctx.fillStyle = 'rgba(165,180,252,0.95)';
+            ctx.textAlign = 'center';
+            ctx.fillText('WISE 12 µm beam, 6.5″ across', scx, scy - 120);
+          }
+
+          // Path of the star
+          ctx.setLineDash([3, 5]);
+          ctx.strokeStyle = 'rgba(228,228,231,0.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p2010.x, p2010.y);
+          ctx.lineTo(p2026.x, p2026.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // 2010 marker
+          ctx.strokeStyle = 'rgba(228,228,231,0.5)';
+          ctx.beginPath();
+          ctx.arc(p2010.x, p2010.y, 9, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = '11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+          ctx.fillStyle = 'rgba(161,161,170,0.95)';
+          ctx.textAlign = 'right';
+          ctx.fillText('2010 position', p2010.x - 16, p2010.y - 10);
+
+          // Sharp mid-IR glow (~0.35″ FWHM) and the star
+          ctx.globalCompositeOperation = 'lighter';
+          glowAt(ctx, glow.x, glow.y, 0.35 * PX_PER_ARCSEC, 0.9);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#fafafa';
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(250,250,250,0.7)';
+          ctx.beginPath();
+          ctx.moveTo(star.x - 9, star.y);
+          ctx.lineTo(star.x - 5, star.y);
+          ctx.moveTo(star.x + 5, star.y);
+          ctx.lineTo(star.x + 9, star.y);
+          ctx.moveTo(star.x, star.y - 9);
+          ctx.lineTo(star.x, star.y - 5);
+          ctx.moveTo(star.x, star.y + 5);
+          ctx.lineTo(star.x, star.y + 9);
+          ctx.stroke();
+
+          // Scale bar & compass
+          ctx.fillStyle = 'rgba(228,228,231,0.8)';
+          ctx.fillRect(SW - 16 - 0.5 * PX_PER_ARCSEC, SH - 22, 0.5 * PX_PER_ARCSEC, 2);
+          ctx.textAlign = 'center';
+          ctx.fillText('0.5″', SW - 16 - 0.25 * PX_PER_ARCSEC, SH - 30);
+          ctx.strokeStyle = 'rgba(161,161,170,0.8)';
+          ctx.beginPath();
+          ctx.moveTo(SW - 30, 52);
+          ctx.lineTo(SW - 30, 34);
+          ctx.moveTo(SW - 30, 52);
+          ctx.lineTo(SW - 48, 52);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(161,161,170,0.95)';
+          ctx.fillText('N', SW - 30, 30);
+          ctx.textAlign = 'right';
+          ctx.fillText('E', SW - 52, 56);
+
+          // Readouts
+          ctx.font = '12px ui-sans-serif, system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(228,228,231,0.9)';
+          ctx.fillText(`Year ${Math.floor(year)}`, 16, 26);
+          ctx.fillStyle = 'rgba(161,161,170,0.95)';
+          ctx.fillText(`Star-to-glow separation: ${sep.toFixed(2)}″`, 16, 44);
+          ctx.fillText(
+            shiftMode === 'disk' ? 'Dust orbits the star: the glow travels with it' : 'Background galaxy: the glow stays at the 2010 spot',
+            16,
+            SH - 16
+          );
+        }
+
+        const shiftBtns = Array.from(document.querySelectorAll('[data-shift-mode]'));
+        shiftBtns.forEach((b) =>
+          on(b, 'click', () => {
+            shiftMode = b.dataset.shiftMode;
+            setPressed(shiftBtns, b);
+            if (!playing) drawShift(0);
+          })
+        );
+        const beamBtn = document.querySelector('[data-shift-beam]');
+        if (beamBtn) {
+          on(beamBtn, 'click', () => {
+            showBeam = !showBeam;
+            beamBtn.setAttribute('aria-pressed', showBeam ? 'true' : 'false');
+            if (!playing) drawShift(0);
+          });
+        }
+        function setPlaying(v) {
+          playing = v;
+          if (playBtn) {
+            playBtn.setAttribute('aria-pressed', v ? 'true' : 'false');
+            playBtn.textContent = v ? 'Pause' : 'Play';
+          }
+          if (v && t >= 1) {
+            t = 0;
+            hold = 0;
+          }
+          if (v && !raf) start();
+        }
+        if (yearInput) {
+          on(yearInput, 'input', () => {
+            setPlaying(false);
+            t = Number(yearInput.value) / 1000;
+            drawShift(0);
+          });
+        }
+        if (playBtn) on(playBtn, 'click', () => setPlaying(!playing));
+
+        /* ---------- Shared animation loop ---------- */
+        let io = null;
+        if ('IntersectionObserver' in window) {
+          io = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+              if (e.target === ringCanvas) visible.ring = e.isIntersecting;
+              if (e.target === shiftCanvas) visible.shift = e.isIntersecting;
+            }
+          });
+          io.observe(ringCanvas);
+          io.observe(shiftCanvas);
+        }
+
+        let last = 0;
+        function frame(now) {
+          const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+          last = now;
+          if (visible.ring && !reduce) drawRing(dt);
+          if (visible.shift && playing) drawShift(dt);
+          raf = requestAnimationFrame(frame);
+        }
+        function start() {
+          if (raf) return;
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+
+        // Paint immediately so nothing is blank on load or after navigation.
+        drawRing(0);
+        if (playBtn) {
+          playBtn.textContent = playing ? 'Pause' : 'Play';
+          playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        }
+        drawShift(0);
+        if (!reduce) start();
+
+        window[KEY] = {
+          cleanup() {
+            if (raf) cancelAnimationFrame(raf);
+            raf = 0;
+            if (io) io.disconnect();
+            listeners.forEach((off) => off());
+            listeners.length = 0;
+          },
+        };
+      }
+
+      if (!window.__ring145Bound) {
+        window.__ring145Bound = true;
+        document.addEventListener('astro:page-load', init);
+        document.addEventListener('astro:before-swap', () => {
+          const s = window[KEY];
+          if (s && s.cleanup) s.cleanup();
+          window[KEY] = null;
+        });
+      }
+      if (document.readyState !== 'loading') init();
+    })();
+  </script>
+</SlopArticle>
