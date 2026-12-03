@@ -1,0 +1,1131 @@
+---
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const find = SPACE_FINDS.find((f) => f.slug === 'jwst-photobomb-failed-star')!;
+const A = '/slop/jwst-photobomb-failed-star';
+
+const FILTERS = [
+  { id: 'opt', label: 'Visible (Subaru)', in: `${A}/bd_opt.png`, wide: `${A}/bd_opt_wide.png` },
+  { id: 'rgb', label: 'JWST 3-Color', in: `${A}/bd_jwst_rgb.png`, wide: `${A}/bd_jwst_wide_rgb.png` },
+  { id: 'f115', label: '1.15 µm', in: `${A}/bd_f115.png`, wide: `${A}/bd_jwst_wide_f115.png` },
+  { id: 'f277', label: '2.77 µm (vanishes!)', in: `${A}/bd_f277.png`, wide: `${A}/bd_jwst_wide_f277.png` },
+  { id: 'f444', label: '4.44 µm (glows!)', in: `${A}/bd_f444.png`, wide: `${A}/bd_jwst_wide_f444.png` },
+];
+---
+
+<SlopArticle
+  title={find.title}
+  description={find.summary}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug={`slop/${find.slug}`}
+>
+  <p>
+    In May 2025, the James Webb Space Telescope pointed its spectrograph at a faint red dot in the
+    <button type="button" class="jargon" data-term="cosmos-field">COSMOS field</button>. JWST program 5545, a survey of
+    massive galaxies in the early universe, listed it as source 16203 with an input
+    <button type="button" class="jargon" data-term="redshift">redshift</button> of <strong>z = 7.39</strong>. Taken at face
+    value, that is a young galaxy whose light left it about <strong>13.1 billion years ago</strong>.
+  </p>
+  <p>
+    The spectrum says otherwise. The dot is a cold <button type="button" class="jargon" data-term="brown-dwarf">brown dwarf</button>,
+    a failed star at roughly <strong>850 K</strong>, about <strong>2,740 light-years</strong> away inside our own Milky Way and
+    about <strong>1,840 light-years above its disk</strong>. Fifteen years of Hubble and JWST images show it sliding across the
+    background galaxies, a 12σ detection of motion that no distant galaxy could produce.
+  </p>
+
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">~2,740 ly</div>
+      <div class="slop-metric-lbl">actual distance (840 pc)</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">13.1 billion ly</div>
+      <div class="slop-metric-lbl">what z = 7.39 implied</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">~850 K</div>
+      <div class="slop-metric-lbl">temperature (about 1,070 °F)</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">27.3 mas/yr</div>
+      <div class="slop-metric-lbl">motion across the sky, 12σ</div>
+    </div>
+  </div>
+
+  <h2>Where is it?</h2>
+  <p>
+    Both answers point in the same direction on the sky. They differ only in how far along that line the object sits, by a
+    factor of almost five million.
+  </p>
+
+  <figure class="slop-viz" id="bd-where-fig" data-bd-page>
+    <p class="slop-viz-title">Where it is, and where the target list put it</p>
+    <p class="slop-viz-sub">The Milky Way side is drawn to scale. The jump to the right is not: it would need a page about 4.8 million times wider.</p>
+    <canvas id="bd-where" class="bd-canvas" style="aspect-ratio: 620 / 250;" width="620" height="250" role="img"
+      aria-label="Edge-on Milky Way disk with Earth in the disk and this brown dwarf 2,740 light-years away, 1,840 light-years above the disk. A broken arrow leaps 4.8 million times farther to where JWST's target list placed it, z = 7.39, 13.1 billion light-years."></canvas>
+    <figcaption class="slop-caption">
+      13.1 billion ly is the light-travel distance for z = 7.39 (Planck 2018 cosmology). The 2,740 ly comes from brown-dwarf
+      model fits to the spectrum and photometry, assuming a single object (16th–84th percentile range 2,700–3,030 ly). The
+      height is measured from the plane through the Sun.
+    </figcaption>
+  </figure>
+
+  <h2>Why a cold star can pass for a baby galaxy</h2>
+  <p>
+    A very distant galaxy has a tell-tale signature in photos. Hydrogen gas between us and the galaxy absorbs everything bluer
+    than a sharp cutoff called the <button type="button" class="jargon" data-term="lyman-break">Lyman break</button>. For
+    z = 7.39 that cutoff lands at about <strong>1.02 µm</strong>, so the galaxy vanishes in visible and very-near-infrared
+    filters and appears only in redder ones.
+  </p>
+  <p>
+    A cold brown dwarf does something similar for a completely different reason. At ~850 K it emits almost no visible light,
+    so it is dark below 1 µm and bright in the <button type="button" class="jargon" data-term="infrared">infrared</button>.
+    Through a handful of camera filters, the two can look alike. A
+    <button type="button" class="jargon" data-term="spectroscopy">spectrum</button> tells them apart immediately.
+  </p>
+
+  <h2>Look at it yourself</h2>
+  <p>
+    The COSMOS field is one of the most photographed patches of sky, so we can look at this exact spot through very different
+    filters. In visible light, nothing is there. At 1.15 µm it appears. At 2.77 µm, inside the
+    <button type="button" class="jargon" data-term="methane">methane</button> band, it almost disappears while the galaxy next
+    to it stays bright. At 4.44 µm it glows. Galaxies don't do that. Cold brown dwarfs do.
+  </p>
+
+  <figure class="slop-viz" id="bd-peek">
+    <p class="slop-viz-title">Peek-a-boo: real telescope images of this spot</p>
+    <p class="slop-viz-sub">Archive pixels, unsmoothed. Switch filters, then zoom out to the full JWST field to see how small the dot is among distant galaxies.</p>
+
+    <div class="bd-frame is-in" id="bd-frame">
+      {FILTERS.map((f) => (
+        <>
+          <img src={f.in} alt={`${f.label}, 5 arcsecond cutout centered on COSMOS2025 665004`} data-f={f.id} data-z="in"
+            class:list={['bd-img', 'bd-img-in', { 'is-on': f.id === 'rgb' }]} width="360" height="360" decoding="async" />
+          <img src={f.wide} alt={`${f.label}, 30 arcsecond field around COSMOS2025 665004`} data-f={f.id} data-z="wide"
+            class="bd-img bd-img-wide" width="360" height="360" loading="lazy" decoding="async" />
+        </>
+      ))}
+      <svg class="bd-cross" id="bd-cross" viewBox="0 0 100 100" aria-hidden="true">
+        <g class="bd-cross-in">
+          <line x1="50" y1="26" x2="50" y2="40" /><line x1="50" y1="60" x2="50" y2="74" />
+          <line x1="26" y1="50" x2="40" y2="50" /><line x1="60" y1="50" x2="74" y2="50" />
+        </g>
+        <g class="bd-cross-wide">
+          <line x1="50" y1="40" x2="50" y2="46.5" /><line x1="50" y1="53.5" x2="50" y2="60" />
+          <line x1="40" y1="50" x2="46.5" y2="50" /><line x1="53.5" y1="50" x2="60" y2="50" />
+        </g>
+      </svg>
+      <div class="bd-scale" id="bd-scale" aria-hidden="true"><span class="bd-scale-bar"></span><span class="bd-scale-lbl" id="bd-scale-lbl">1″</span></div>
+      <div class="bd-tag" id="bd-tag" aria-hidden="true">JWST 3-Color · 5″</div>
+    </div>
+
+    <div class="slop-controls" role="group" aria-label="Filter">
+      {FILTERS.map((f) => (
+        <button type="button" class="slop-btn" data-filter={f.id} aria-pressed={f.id === 'rgb' ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+    <div class="slop-controls" role="group" aria-label="Zoom">
+      <button type="button" class="slop-btn" data-zoom="in" aria-pressed="true">Zoomed in (5″)</button>
+      <button type="button" class="slop-btn" data-zoom="wide" aria-pressed="false">Full JWST field (30″)</button>
+      <span class="bd-sep" aria-hidden="true"></span>
+      <button type="button" class="slop-btn" id="bd-cross-btn" aria-pressed="true">Crosshair</button>
+    </div>
+    <p class="slop-caption bd-fixcap" id="bd-peek-cap" aria-live="polite">
+      JWST NIRCam composite (blue 1.15 µm, green 2.77 µm, red 4.44 µm). The brown dwarf is the small ruby point at the center:
+      nearly all of its light lands in the red 4.44 µm channel.
+    </p>
+  </figure>
+
+  <h2>The spectrum gives it away</h2>
+  <p>
+    JWST's <button type="button" class="jargon" data-term="nirspec">NIRSpec prism</button> spread the dot's light into
+    <strong>362 usable channels</strong> from 0.7 to 5.2 µm over a 5,427-second exposure. The result is the textbook shape of
+    a <button type="button" class="jargon" data-term="spectral-type-t">late-T dwarf</button>: narrow bright windows between
+    <button type="button" class="jargon" data-term="water-vapor">water</button> bands, a deep methane trough, and a broad glow
+    near 4 µm where heat escapes from deeper, hotter layers.
+  </p>
+  <p>
+    A <button type="button" class="jargon" data-term="model-atmosphere">Sonora Bobcat model atmosphere</button> at 850 K
+    matches it with χ² = 526 over 358 degrees of freedom. The brightest part of the spectrum peaks near 241 ± 7
+    <button type="button" class="jargon" data-term="nanojansky">nJy</button> at 4.0–4.2 µm.
+  </p>
+
+  <figure class="slop-viz" id="bd-spec-fig">
+    <p class="slop-viz-title">The real JWST spectrum of jw05545-o003_s000016203</p>
+    <p class="slop-viz-sub">Hover or drag across the chart to read values. The shaded bands mark where water and methane absorb, and where heat escapes.</p>
+    <canvas id="bd-spec" class="bd-canvas bd-spec-canvas" style="aspect-ratio: 620 / 320;" width="620" height="320" role="img"
+      aria-label="JWST NIRSpec prism spectrum with Sonora Bobcat 850 K model overlay, showing water and methane absorption and a bright 4.1 micron peak."></canvas>
+    <p class="bd-readout" id="bd-readout" aria-live="polite">Hover or drag across the spectrum to read values.</p>
+    <div class="slop-controls" role="group" aria-label="Series">
+      <button type="button" class="slop-btn bd-legend" data-series="data" aria-pressed="true" disabled><span class="bd-sw" style="background:#e4e4e7"></span>JWST data ±1σ</button>
+      <button type="button" class="slop-btn bd-legend" data-series="b" aria-pressed="true"><span class="bd-sw" style="background:#818cf8"></span>Bobcat 850 K model</button>
+      <button type="button" class="slop-btn bd-legend" data-series="t" aria-pressed="false"><span class="bd-sw" style="background:#f59e0b"></span>Known T8 dwarf</button>
+    </div>
+    <figcaption class="slop-caption">
+      MAST level-3 x1d product, keeping 362 channels with clean quality flags, positive errors and finite values (0.706–5.194 µm).
+      Bobcat: [M/H] = −0.5, log g = 5.25, convolved to NIRSpec's resolution. The comparison is the JWST prism spectrum of the known
+      T8 dwarf ULAS J1029+0935, scaled to fit. The dashed line marks where a real z = 7.39 galaxy would go dark.
+    </figcaption>
+  </figure>
+
+  <p>
+    Two smaller details point the same way. The small bump near 2.1 µm is squashed to 20.6 ± 3.7 nJy, about 0.39× what a typical
+    T8 dwarf shows, and the 4.3–4.7 µm region is 1.38× brighter than that template. Both fit an atmosphere with fewer heavy
+    elements than the Sun, which matters below.
+  </p>
+
+  <figure class="slop-fig">
+    <img src={`${A}/jwst_2d_spectrum.png`} alt="Raw 2D NIRSpec spectrograph image of the brown dwarf" width="1912" height="426" loading="lazy" decoding="async" />
+    <figcaption>
+      The raw spectrograph pixels. The dwarf's light runs left to right from 0.6 to 5.3 µm: three bright beads at 1.07, 1.27 and
+      1.58 µm, a dark methane gap, then a strong heat streak from 4 to 5 µm. The wavelength axis is not linear because the prism
+      spreads red light less.
+    </figcaption>
+  </figure>
+
+  <h2>It moves</h2>
+  <p>
+    Distant galaxies are effectively frozen on the sky. Nearby objects drift, which astronomers call
+    <button type="button" class="jargon" data-term="proper-motion">proper motion</button>. This spot has been imaged by Hubble
+    since 2011 and by JWST since 2023. Measured against 8–15 surrounding galaxies in each image, the dot moves steadily
+    southwest at <strong>27.3 ± 2.3 <button type="button" class="jargon" data-term="milliarcsecond">milliarcseconds</button> per year</strong>
+    (μα* = −22.8 ± 2.3, μδ = −15.1 ± 2.3). That is a <button type="button" class="jargon" data-term="sigma">12σ</button>
+    detection, and about 0.4″ of travel since 2011.
+  </p>
+  <p>
+    JWST alone sees the motion at about 6σ. Its track also predicts where the dot should have been in the 2011–12 Hubble images,
+    and a faint source sits there, <strong>0.058″</strong> from the prediction. In the deep JWST 4.44 µm image the dot is as sharp
+    as nearby stars (core width 0.159″ vs 0.163″), while the galaxy beside it is visibly wider (0.214″).
+  </p>
+
+  <figure class="slop-fig">
+    <img src={`${A}/proper_motion.png`} alt="Hubble and JWST east and north offsets of the brown dwarf from 2011 to 2026, with a straight-line fit, and the 2011–12 Hubble stack" width="2400" height="740" loading="lazy" decoding="async" />
+    <figcaption>
+      East and north positions from 2011 to 2026 fall on straight lines. Right: in the stacked 2011–12 Hubble images, the faint
+      peak (yellow) sits where the JWST-only track extrapolates (red cross).
+    </figcaption>
+  </figure>
+
+  <h2>What it would look like up close</h2>
+
+  <figure class="slop-viz" id="bd-look-fig">
+    <p class="slop-viz-title">Claude's impression of COSMOS2025 665004</p>
+    <p class="slop-viz-sub">Built from the fitted temperature, radius and mass. No telescope can resolve its disk.</p>
+    <canvas id="bd-look" class="bd-canvas" style="aspect-ratio: 620 / 270;" width="620" height="270" role="img"
+      aria-label="Claude's impression of an 850 kelvin brown dwarf, optionally next to Jupiter for scale."></canvas>
+    <div class="slop-controls" role="group" aria-label="View">
+      <button type="button" class="slop-btn" data-look="eye" aria-pressed="true">Human eyes</button>
+      <button type="button" class="slop-btn" data-look="ir" aria-pressed="false">Infrared</button>
+      <span class="bd-sep" aria-hidden="true"></span>
+      <button type="button" class="slop-btn" data-scale="alone" aria-pressed="true">Alone</button>
+      <button type="button" class="slop-btn" data-scale="jup" aria-pressed="false">vs Jupiter</button>
+    </div>
+    <p class="slop-caption bd-fixcap" id="bd-look-cap" aria-live="polite"></p>
+    <p class="slop-caption bd-stats">~850 K · 0.82 Jupiter radii · ~48 Jupiter masses · ~4.7 billion years old</p>
+  </figure>
+
+  <p>
+    Radius, mass and age come from Sonora Bobcat evolution tracks at the best-fit temperature and gravity, assuming a single
+    object. It is slightly smaller than Jupiter but about 48 times as massive, roughly 4.6% of the Sun's mass, well short of the
+    ~8% needed to ignite hydrogen fusion.
+  </p>
+
+  <h2>How far, and how fast</h2>
+  <p>
+    A brown dwarf's brightness depends on its size and temperature, and models predict both. Comparing that predicted brightness
+    with what JWST measured gives a reference distance of <strong>840 <button type="button" class="jargon" data-term="parsec">parsecs</button>,
+    about 2,740 light-years</strong>. This patch of sky lies 42° above the galactic plane, which puts the dwarf about
+    <strong>1,840 light-years above the disk</strong>.
+  </p>
+  <p>
+    Combined with its proper motion, it is moving sideways at about <strong>109 km/s</strong> (roughly 244,000 mph). That is fast
+    for a neighbor. Most stars near the Sun ride in the thin disk; something this high and this quick fits the older, puffier
+    <button type="button" class="jargon" data-term="thick-disk">thick disk</button>. The model fits also prefer a
+    <button type="button" class="jargon" data-term="metallicity">metallicity</button> of −0.5, about a third of the Sun's share of
+    heavy elements, which suits an old object. Neither point is airtight; see below.
+  </p>
+
+  <h2>More evidence</h2>
+  <details class="slop-details">
+    <summary>Atmosphere fits across model families</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img src={`${A}/atmosphere.png`} alt="Model atmosphere fits to the JWST spectrum and metallicity comparison" width="2100" height="1680" loading="lazy" decoding="async" />
+        <figcaption>Bobcat 850 K (χ² 526.1) and Elf Owl 800 K (χ² 524.7) match the spectrum within the noise. Four model families settle on [M/H] = −0.5.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="slop-details">
+    <summary>Point-like, not a fuzzy galaxy</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img src={`${A}/morphology.png`} alt="Profile comparison of the brown dwarf, Gaia stars and a neighboring galaxy" width="1800" height="800" loading="lazy" decoding="async" />
+        <figcaption>Core width 0.159″, matching twenty nearby Gaia stars (0.163″, 16th–84th percentile 0.158–0.166″). Neighboring galaxy 665002 is 0.214″.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="slop-details">
+    <summary>One clean trace in the slit</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img src={`${A}/slit.png`} alt="NIRSpec slit image and cross-dispersion profiles" width="1900" height="1320" loading="lazy" decoding="async" />
+        <figcaption>One positive trace with the expected negative nod copies. No second positive source exceeds 3σ in five wavelength slices.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="slop-details">
+    <summary>Photos and spectrum agree</summary>
+    <div class="slop-details-body">
+      <figure class="slop-fig">
+        <img src={`${A}/sed.png`} alt="NIRCam photometry compared with fluxes synthesized from the spectrum" width="1995" height="966" loading="lazy" decoding="async" />
+        <figcaption>Independent NIRCam photometry follows the spectrum across 16 filters. At 4.44 µm: 203.6 ± 4.9 nJy in imaging vs 183.5 nJy from the spectrum.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <h2>Arguments against it &amp; caveats</h2>
+  <ul>
+    <li>
+      <strong>Priority is not proven.</strong> The object was already cataloged as COSMOS2025 665004 and deliberately given a slit.
+      No earlier brown-dwarf classification turned up: the nearest entries in the COSMOS-Web brown-dwarf samples of Festin et al.
+      2026 and Chen et al. 2025 are 250.6″ and 374.4″ away, and SIMBAD's nearest entry is a galaxy 1.94″ away. Unindexed catalogs or
+      unpublished work could still predate this, so "first spectroscopic identification" is plausible, not certain.
+    </li>
+    <li>
+      <strong>The metal-poor hint is modest.</strong> The best fits sit at [M/H] = −0.5, which is the edge of several model grids.
+      The preference for going below −0.5 versus solar is only about <strong>2.2σ</strong> (1.8–2.5σ depending on how correlated
+      noise is modeled), so the thick-disk story is suggestive, not measured.
+    </li>
+    <li>
+      <strong>The distance is model-based.</strong> It assumes one object with a Bobcat radius of 0.82 Jupiter radii. Other in-model
+      solutions span 2,450–3,330 ly. If it is an unresolved equal-mass pair, distance and speed both grow by √2. There is no
+      parallax or radial velocity yet, so thick disk versus halo is unresolved.
+    </li>
+    <li>
+      <strong>The earliest Hubble detection is faint.</strong> Its local signal-to-noise is 5.1 before any correction for searching
+      an area. JWST alone still detects the motion at about 6σ.
+    </li>
+    <li>
+      <strong>Calibration and blends.</strong> The pipeline extracted the spectrum with extended-source settings, so the absolute flux
+      scale comes from NIRCam imaging. A nearby Spitzer source belongs mainly to galaxy 665002, 1.83″ away, not to the dwarf.
+    </li>
+    <li>
+      <strong>Temperature is a range.</strong> Elf Owl at 800 K fits marginally better than Bobcat at 850 K, with its gravity on the
+      grid boundary. Resampling places Bobcat at 850–900 K.
+    </li>
+  </ul>
+
+  <div class="slop-verify">
+    <p style="margin:0;color:var(--text);font-weight:600;">Verify it yourself</p>
+    <p style="margin:0.4rem 0 0;">
+      RA/Dec (ICRS) <button type="button" class="slop-copy" data-copy="150.1093097 +2.2278738">150.1093097 +2.2278738</button>
+      · COSMOS2025 ID 665004 · JWST program 5545, observation 3, source 16203
+    </p>
+    <div class="slop-verify-links">
+      <a href="https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw05545-o003_s000016203_nirspec_clear-prism_x1d.fits" target="_blank" rel="noopener">MAST spectrum (x1d FITS)</a>
+      <a href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=150.1093097%202.2278738" target="_blank" rel="noopener">MAST portal</a>
+      <a href="https://grizli-cutout.herokuapp.com/thumb?ra=150.1093097&dec=2.2278738&size=2.5&rgb=1&filters=f115w-clear,f277w-clear,f444w-clear&scl=2.5" target="_blank" rel="noopener">DAWN JWST cutout</a>
+      <a href="https://simbad.cfa.harvard.edu/simbad/sim-coo?Coord=150.1093097+2.2278738&Radius=5&Radius.unit=arcsec" target="_blank" rel="noopener">SIMBAD (Harvard mirror)</a>
+      <a href="https://ned.ipac.caltech.edu/conesearch?search_type=Near%20Position%20Search&in_csys=Equatorial&in_equinox=J2000&ra=150.1093097&dec=2.2278738&radius=0.1" target="_blank" rel="noopener">NED</a>
+      <a href="https://ui.adsabs.harvard.edu/abs/2026PASP..138h4402F/abstract" target="_blank" rel="noopener">ADS: Festin et al. 2026</a>
+      <a href="https://ui.adsabs.harvard.edu/abs/2025ApJS..281...49T/abstract" target="_blank" rel="noopener">ADS: Tu et al. 2025</a>
+      <a href="https://www.stsci.edu/jwst-program-info/program/?program=5545" target="_blank" rel="noopener">JWST program 5545</a>
+      <a href="https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A%2bA/704/A339/phot" target="_blank" rel="noopener">COSMOS2025 (VizieR)</a>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="bd-spec-data">{"w":[0.7057,0.7127,0.7198,0.7272,0.7347,0.7425,0.7504,0.7586,0.7669,0.7756,0.7844,0.7935,0.8028,0.8124,0.8223,0.8325,0.8429,0.8543,0.8653,0.8767,0.8883,0.9003,0.9127,0.9253,0.9383,0.9517,0.9654,0.9794,0.9938,1.0086,1.0237,1.0392,1.055,1.0712,1.0877,1.1046,1.1218,1.1393,1.1571,1.1752,1.1937,1.2123,1.2313,1.2504,1.2698,1.2895,1.3093,1.3304,1.3505,1.3708,1.3912,1.4117,1.4323,1.4529,1.4736,1.4944,1.5152,1.5359,1.5567,1.5775,1.5983,1.619,1.6397,1.6604,1.681,1.7015,1.722,1.7424,1.7627,1.7829,1.8031,1.8232,1.8431,1.863,1.8827,1.9024,1.922,1.9414,1.9608,1.98,1.9992,2.0182,2.0371,2.0559,2.0746,2.0932,2.1117,2.1301,2.1483,2.1665,2.1846,2.2025,2.2203,2.2381,2.2557,2.2733,2.2907,2.308,2.3252,2.3424,2.3594,2.3763,2.3932,2.4099,2.4266,2.4431,2.4596,2.4759,2.4922,2.5084,2.5245,2.5415,2.5574,2.5732,2.589,2.6047,2.6203,2.6358,2.6512,2.6666,2.6818,2.697,2.7121,2.7272,2.7422,2.7571,2.7719,2.7866,2.8013,2.8159,2.8305,2.845,2.8594,2.8737,2.888,2.9022,2.9163,2.9304,2.9444,2.9584,2.9731,2.9869,3.0007,3.0144,3.028,3.0416,3.0551,3.0686,3.082,3.0954,3.1087,3.1219,3.1351,3.1483,3.1614,3.1744,3.1874,3.2003,3.2132,3.226,3.2388,3.2516,3.2643,3.2769,3.2895,3.302,3.3145,3.327,3.3394,3.3517,3.364,3.3763,3.3885,3.4007,3.4129,3.4249,3.437,3.449,3.461,3.4729,3.4848,3.4966,3.5084,3.5202,3.5319,3.5436,3.5553,3.5669,3.5784,3.59,3.6015,3.6129,3.6244,3.6357,3.6471,3.6584,3.6697,3.6809,3.6921,3.7033,3.7151,3.7262,3.7372,3.7483,3.7593,3.7703,3.7812,3.7921,3.803,3.8138,3.8246,3.8354,3.8461,3.8568,3.8675,3.8782,3.8888,3.8994,3.91,3.9205,3.931,3.9415,3.9519,3.9623,3.9727,3.9831,3.9934,4.0037,4.0146,4.0248,4.0351,4.0453,4.0554,4.0656,4.0757,4.0858,4.0958,4.1059,4.1159,4.1259,4.1358,4.1458,4.1557,4.1656,4.1754,4.1853,4.1951,4.2049,4.2146,4.2244,4.2341,4.2438,4.2534,4.2631,4.2727,4.2823,4.2919,4.3014,4.311,4.3205,4.33,4.3394,4.3489,4.3583,4.3677,4.3771,4.3864,4.3958,4.4051,4.4144,4.4236,4.4329,4.4421,4.4513,4.4605,4.4697,4.4788,4.488,4.4971,4.5062,4.5152,4.5243,4.5333,4.5423,4.5518,4.5608,4.5697,4.5787,4.5876,4.5965,4.6054,4.6142,4.6231,4.6319,4.6407,4.6495,4.6583,4.667,4.6757,4.6845,4.6932,4.7018,4.7105,4.7192,4.7278,4.7364,4.745,4.7536,4.7621,4.7707,4.7792,4.7882,4.7967,4.8052,4.8136,4.8221,4.8305,4.8389,4.8473,4.8557,4.864,4.8724,4.8807,4.889,4.8974,4.9056,4.9139,4.9222,4.9304,4.9386,4.9468,4.955,4.9632,4.9714,4.9795,4.9877,4.9958,5.0039,5.012,5.0201,5.0281,5.0362,5.0442,5.0522,5.0603,5.0683,5.0762,5.0842,5.0921,5.1001,5.108,5.1159,5.1238,5.1317,5.1396,5.1474,5.1553,5.1631,5.1709,5.1787,5.1865,5.1943],"f":[-2.74,2.33,3.61,-18.3,-9.41,-14.39,-13.17,-1.34,-9.6,9.9,3.24,3.67,5.92,7.95,-2.59,-3.93,1.98,20.26,-1.05,-9.5,4.24,5.3,14.12,-2.9,0.39,17.99,23.36,6.7,31.91,32.95,26.47,23.54,57.82,76.68,65.77,45.07,25.44,25.36,13.04,28.44,28.29,38.12,89.65,113.9,136.03,153.97,114.47,64.79,30.38,-0.84,-5.05,-9.77,10.46,26.28,9.55,6.65,33.45,40.2,85.0,97.1,80.78,71.93,37.38,30.73,29.04,19.97,33.91,0.29,20.54,14.18,15.47,1.18,-2.23,-7.7,30.17,19.96,26.43,9.26,17.01,13.82,5.92,25.36,30.62,21.73,13.26,2.6,10.1,17.01,25.22,47.67,17.81,18.94,4.51,4.69,14.34,-6.81,-16.07,2.41,15.77,-4.34,24.3,10.74,6.05,5.13,-21.91,-10.5,6.03,18.04,17.45,20.5,8.91,25.31,11.5,2.73,35.34,14.56,17.68,35.11,23.0,5.56,4.11,11.28,-4.42,18.43,21.97,16.51,19.8,27.5,-1.98,7.2,33.79,10.99,25.36,30.87,19.35,20.54,20.87,6.79,-5.32,16.11,21.46,19.91,40.19,40.11,6.07,19.53,40.74,53.44,46.86,13.2,14.35,3.8,-15.87,-6.22,0.24,-0.12,26.31,9.84,-11.35,13.37,-40.21,32.12,48.2,30.48,-13.49,15.46,1.08,-2.81,14.88,-8.89,19.26,34.61,37.02,17.23,40.71,27.12,2.37,-8.95,-14.51,18.73,-13.85,-3.75,33.44,16.49,-20.6,-2.17,-11.03,-3.44,47.42,-9.22,-11.28,19.26,59.55,58.19,69.53,40.7,69.51,110.16,94.03,112.57,75.24,59.96,75.17,145.48,126.48,162.01,118.37,114.76,142.58,123.44,145.65,177.19,161.99,171.02,210.74,179.12,161.25,201.8,147.34,126.59,181.0,187.52,157.43,250.98,241.19,242.15,231.38,256.51,223.41,252.42,205.75,174.14,214.44,261.66,330.58,304.37,259.01,190.05,252.49,215.78,222.95,274.93,255.8,196.73,238.44,286.69,219.87,145.66,232.17,200.63,212.89,223.18,202.77,162.67,217.1,228.23,227.0,232.11,206.88,200.05,280.62,190.52,235.24,184.8,199.46,206.27,180.43,106.99,164.08,167.74,188.72,104.88,119.89,264.96,230.22,175.89,185.55,199.5,140.88,178.93,106.32,124.27,80.14,90.28,211.66,152.86,159.77,238.18,194.02,157.1,124.41,89.96,70.61,117.72,143.96,156.22,143.34,228.32,184.08,118.51,168.19,143.17,48.28,36.52,123.83,161.82,177.23,134.11,180.37,125.89,125.6,165.49,129.67,161.57,183.51,120.16,152.96,205.44,35.01,27.07,176.23,192.69,113.22,118.56,143.27,229.54,178.16,91.3,122.9,125.21,180.41,55.87,174.3,151.59,224.27,145.9,124.18,46.32,69.65,53.48,37.61,95.38,89.85,60.79,175.81,356.22,222.22,123.82,108.44,52.6,82.27,110.39,175.7,97.8,35.15,82.01,-92.22,240.6,39.28,-67.68,28.48,77.89],"e":[13.49,12.0,11.78,11.08,11.24,11.31,10.9,10.03,9.99,10.58,10.24,10.01,10.29,10.31,10.69,10.73,10.14,9.96,10.02,10.21,10.19,10.29,10.07,9.76,9.85,10.17,9.36,9.65,10.25,9.37,8.87,8.85,9.05,8.74,8.59,8.78,8.63,8.64,8.45,8.12,8.34,8.29,8.61,8.46,8.73,9.18,9.16,8.69,8.8,9.04,9.45,9.09,9.51,9.42,9.32,10.27,10.11,10.04,10.38,10.63,15.32,10.74,10.21,10.32,10.36,10.49,10.84,10.33,10.54,10.75,10.36,11.08,11.22,11.05,10.67,11.84,11.47,11.45,12.29,11.43,9.75,10.85,12.33,11.61,11.24,11.61,10.95,11.21,11.18,12.48,12.83,11.71,11.93,11.92,11.52,11.28,11.43,12.07,13.45,11.46,11.37,13.12,12.58,13.29,13.5,12.26,12.86,11.43,11.95,12.38,11.61,11.87,13.34,12.52,13.03,13.2,13.44,14.76,12.19,12.25,14.24,12.55,14.38,14.78,14.46,14.04,12.71,14.19,14.78,15.19,14.28,15.1,14.2,14.87,15.56,14.78,13.92,14.28,15.37,14.44,14.15,15.86,16.01,18.58,16.07,14.83,14.45,16.27,14.96,16.94,15.24,14.99,14.63,15.88,16.0,17.85,17.42,16.76,16.73,17.08,21.7,18.34,15.88,17.3,17.45,15.17,21.23,19.95,18.38,17.59,15.85,16.39,18.67,17.78,18.66,16.51,18.82,18.86,19.44,17.82,21.22,18.47,17.89,20.96,19.93,22.87,22.97,21.12,22.4,27.03,22.97,21.1,22.34,24.47,23.59,23.52,20.79,20.36,22.21,25.31,25.46,22.6,22.92,25.09,25.6,24.38,24.16,24.75,24.43,24.68,25.07,26.64,25.13,25.52,26.49,26.13,26.66,28.49,26.39,26.62,26.83,24.95,27.34,29.29,28.67,30.06,28.32,28.24,25.09,30.75,28.38,30.13,30.85,28.39,29.57,36.54,30.44,32.78,33.1,32.16,30.15,32.51,32.83,32.34,28.89,32.35,32.96,33.32,34.55,32.43,34.31,34.48,38.51,34.79,33.01,30.98,32.13,30.24,31.63,36.16,35.05,35.88,41.04,40.42,38.65,35.51,33.58,36.41,36.05,36.68,41.77,46.13,40.82,41.77,41.46,41.79,34.74,41.18,44.54,57.75,46.86,43.53,45.78,45.01,43.28,43.92,40.53,42.72,41.17,41.39,42.08,43.23,40.28,41.63,45.53,39.5,46.55,50.35,52.64,50.44,46.04,49.24,46.55,46.0,47.68,55.9,56.32,55.07,45.74,48.82,49.04,53.54,49.25,54.37,52.7,53.11,54.54,55.69,50.8,52.36,49.23,48.81,55.33,55.02,51.42,53.46,49.13,51.89,53.51,49.41,55.46,50.65,50.36,53.48,57.03,58.15,56.53,58.79,59.11,52.4,61.24,60.21,57.08,58.43,60.92,63.51,72.41,71.65,63.83,66.6,61.64,64.16,67.69,65.18,64.42,66.33,72.2,77.75,67.24,72.89,71.54,76.74],"b":[0.01,0.01,0.01,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.01,0.02,0.04,0.07,0.14,0.24,0.42,0.73,1.21,1.85,2.69,4.0,5.62,6.88,8.62,11.81,17.11,24.26,30.94,37.7,45.98,54.16,60.2,61.64,53.45,36.79,24.87,21.91,22.94,31.19,49.71,73.24,97.23,118.68,129.21,121.75,96.27,52.15,16.97,4.33,2.75,3.48,6.12,10.5,15.24,21.87,32.87,48.73,65.59,74.7,67.14,48.29,35.13,29.61,26.27,25.04,24.39,21.93,17.37,12.33,8.76,6.99,6.1,6.14,7.26,7.45,6.14,5.38,6.25,8.25,10.52,12.59,14.85,17.24,18.92,19.53,19.28,18.36,16.74,14.26,10.94,7.89,6.34,5.29,4.36,3.97,4.07,4.26,3.89,3.65,4.01,4.67,5.85,7.22,8.46,9.76,10.78,11.03,10.53,9.23,7.52,6.12,5.27,4.72,4.68,5.68,8.03,10.32,9.45,6.08,4.53,5.57,7.27,8.86,9.18,7.91,6.85,7.09,7.66,8.22,9.01,9.74,10.83,12.37,13.55,14.76,16.84,19.2,20.43,21.48,23.28,22.46,19.44,22.6,29.2,31.55,31.3,29.62,26.02,22.37,20.47,19.05,16.35,13.15,10.5,8.72,7.56,6.94,6.95,7.26,7.82,9.07,11.61,15.18,17.03,13.64,6.89,3.69,5.87,9.77,12.28,12.73,12.2,11.68,11.31,11.1,11.14,11.51,12.04,12.85,14.54,17.18,19.95,21.67,22.22,23.93,27.37,30.7,33.94,36.87,39.76,44.12,50.35,56.66,63.49,71.32,77.66,82.76,87.18,90.61,93.71,96.95,102.55,110.01,115.76,114.14,111.26,115.41,126.83,139.17,148.25,146.95,138.75,143.21,153.88,159.52,163.12,166.68,170.96,176.25,182.29,187.31,190.02,193.4,194.5,199.04,205.4,204.98,207.37,211.95,210.6,211.73,218.81,222.36,222.26,224.77,225.76,224.2,223.06,225.82,229.14,226.19,220.53,222.51,222.58,216.99,215.57,214.41,208.57,205.48,208.22,206.99,205.59,208.79,206.64,206.57,203.71,193.73,191.69,201.12,201.79,191.54,189.13,195.57,203.82,206.02,195.21,187.27,206.65,223.16,199.55,176.61,186.88,206.14,207.94,196.21,193.97,200.12,205.45,205.85,194.43,180.15,186.33,212.68,232.43,224.54,203.32,208.63,226.28,228.56,221.3,198.48,175.09,181.32,188.51,181.44,177.17,169.96,159.95,177.67,197.88,189.06,174.37,167.86,164.89,182.53,198.23,200.09,189.79,164.77,137.75,139.87,168.7,174.33,161.13,162.68,159.07,137.11,140.72,166.44,175.02,162.89,151.74,141.23,132.69,145.27,161.99,163.23,147.07,127.89,111.9,99.81,113.34,135.89,147.31,150.84,144.65,132.81,108.31,87.84,99.13,121.91,132.16,136.38,138.37,135.34,113.58,100.78,115.99,121.9,111.88,113.88,116.92,99.94,77.67,69.52,81.74,92.89,98.03,106.34,110.25,94.19],"t":[-0.17,-0.08,0.29,0.85,-0.62,-0.28,0.06,0.44,0.54,-0.03,-0.08,0.04,0.63,0.29,0.36,0.75,0.94,1.38,1.73,3.1,3.69,4.1,5.48,5.1,5.09,6.09,8.99,12.84,19.46,29.26,41.38,57.03,74.52,86.36,77.86,40.06,15.4,8.37,7.81,11.36,26.22,54.3,92.84,134.28,160.06,147.58,101.13,46.14,12.86,2.67,1.2,1.41,2.78,5.78,10.14,17.68,31.68,58.72,96.81,125.66,109.47,53.68,23.25,18.14,15.76,14.87,15.01,15.78,14.45,11.81,9.26,7.78,6.69,6.14,9.48,12.59,11.94,11.22,12.94,19.54,29.43,40.35,53.46,64.01,71.16,72.89,68.13,57.64,46.32,35.02,23.65,11.88,6.7,5.06,3.54,3.33,3.43,3.21,2.8,2.07,2.15,2.07,3.32,4.93,5.6,7.72,9.97,10.7,11.74,11.46,8.42,7.64,5.61,3.9,3.25,4.14,7.04,10.43,10.03,6.31,3.33,5.71,7.45,8.91,9.78,8.6,7.46,8.05,10.03,11.46,13.64,14.68,15.79,20.18,21.38,24.34,27.53,32.87,39.68,39.15,41.2,44.82,43.18,45.33,53.04,52.22,47.63,43.55,39.06,33.89,28.48,22.05,16.55,12.55,8.83,6.29,7.15,7.1,5.83,5.22,4.4,5.75,7.76,7.74,9.47,8.18,4.11,0.27,1.81,5.24,7.86,7.01,6.21,8.2,7.47,5.88,6.02,7.45,8.55,8.01,9.44,13.22,13.59,13.6,15.81,20.08,24.17,22.7,26.02,26.37,22.86,24.77,29.4,33.86,41.94,46.58,52.0,54.37,60.28,62.75,64.34,66.53,71.3,75.58,81.06,81.9,76.86,82.8,93.22,109.22,127.37,125.81,101.15,104.42,120.16,123.81,125.41,131.18,137.11,143.43,153.21,161.22,163.72,172.26,177.49,178.81,195.92,202.89,205.2,213.99,219.58,225.01,234.15,245.26,249.42,259.53,263.3,259.74,256.66,268.45,274.32,267.77,254.31,259.29,255.92,227.15,197.44,180.62,154.18,124.13,117.09,119.88,125.8,128.49,129.09,134.71,139.34,133.48,129.17,138.86,145.65,144.08,145.16,158.27,175.86,181.6,172.48,169.35,180.93,205.17,184.93,156.82,158.55,155.16,146.74,141.69,131.0,124.21,117.02,107.83,102.95,92.74,85.74,82.2,79.08,76.01,74.27,76.94,77.09,79.07,89.54,85.52,77.71,83.98,99.63,103.44,121.97,143.19,129.39,118.8,126.12,118.5,98.86,99.17,98.97,90.42,97.63,100.24,100.16,98.88,90.98,93.29,102.72,106.03,102.34,104.63,107.98,100.95,101.61,111.22,117.38,121.55,125.49,127.54,125.24,124.4,145.58,146.6,139.46,122.69,127.37,116.62,124.99,150.68,159.48,174.56,175.7,171.42,154.88,123.41,125.03,151.87,172.26,184.72,182.91,183.67,168.69,145.66,162.49,173.23,155.17,152.77,176.17,156.75,122.77,102.16,117.55,134.47,133.48,142.29,169.07,159.26]}</script>
+
+  <script is:inline>
+    (() => {
+      window.__SLOP_GLOSSARY__ = {
+        'cosmos-field': {
+          title: 'COSMOS field',
+          icon: 'telescope',
+          body: 'A two-square-degree patch of sky in Sextans that Hubble, JWST, Subaru, Spitzer and many others have imaged deeply, making it one of the best-studied regions for distant galaxies.',
+          analogy: 'A survey plot of sky that astronomers return to again and again.',
+        },
+        'lyman-break': {
+          title: 'Lyman break',
+          icon: 'galaxy',
+          body: 'Neutral hydrogen absorbs light bluer than 0.1216 µm. In a galaxy at z = 7.39 that edge is stretched to about 1.02 µm, so the galaxy is dark at shorter wavelengths.',
+          analogy: 'A hard cutoff that slides redder the farther away the galaxy is.',
+        },
+        'nirspec': {
+          title: 'NIRSpec prism',
+          icon: 'telescope',
+          body: 'JWST’s near-infrared spectrograph. Its prism mode spreads 0.6–5.3 µm light at low resolution through tiny shutters placed over individual targets.',
+          analogy: 'Hundreds of tiny windows, each sending one object’s light through a prism.',
+        },
+        'water-vapor': {
+          title: 'Water vapor bands',
+          icon: 'cloud',
+          body: 'Steam in a cool atmosphere absorbs infrared light around 1.4, 1.9 and 2.7 µm, carving deep troughs between narrow bright windows.',
+          analogy: 'Fog that blocks some infrared colors almost completely.',
+        },
+        'model-atmosphere': {
+          title: 'Sonora Bobcat models',
+          icon: 'star',
+          body: 'A public grid of computed brown-dwarf spectra and evolution tracks. Matching the observed spectrum to the grid gives temperature, gravity and metallicity, and the tracks give radius, mass and age.',
+          analogy: 'Matching a paint chip against a catalog of mixed colors.',
+        },
+        'nanojansky': {
+          title: 'Nanojansky (nJy)',
+          icon: 'wave',
+          body: 'A unit of brightness per frequency. One nanojansky is a billionth of a jansky; JWST routinely measures sources at tens of nJy.',
+          analogy: 'Roughly the infrared glow of a candle seen from the far side of the Moon’s orbit.',
+        },
+        'milliarcsecond': {
+          title: 'Milliarcsecond (mas)',
+          icon: 'ruler',
+          body: 'One thousandth of an arcsecond, or 1/3,600,000 of a degree. 27 mas per year adds up to 0.4″ over 15 years.',
+          analogy: 'The width of a human hair seen from about 20 km away.',
+        },
+        'sigma': {
+          title: 'σ (sigma)',
+          icon: 'info',
+          body: 'How many times larger a measurement is than its uncertainty. A 12σ motion is twelve times the error bar, far beyond what noise could fake.',
+          analogy: '3σ is suggestive, 5σ is a discovery threshold, 12σ is not in doubt.',
+        },
+      };
+
+      const SPEC_W = 620;
+      const S = (window.__bdState = window.__bdState || { ac: null, raf: 0, io: null });
+
+      function cleanup() {
+        if (S.ac) S.ac.abort();
+        S.ac = null;
+        if (S.raf) cancelAnimationFrame(S.raf);
+        S.raf = 0;
+        if (S.io) S.io.disconnect();
+        S.io = null;
+      }
+
+      function fontFamily() {
+        return getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
+      }
+
+      function setupCanvas(c, w, h) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (c.width !== Math.round(w * dpr)) {
+          c.width = Math.round(w * dpr);
+          c.height = Math.round(h * dpr);
+        }
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      function rng(seed) {
+        return () => {
+          seed |= 0;
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ---------- Where is it? ---------- */
+      function drawWhere(c, ff) {
+        const W = 620, H = 250;
+        const x = setupCanvas(c, W, H);
+        x.fillStyle = '#09090b';
+        x.fillRect(0, 0, W, H);
+        const r = rng(7);
+        for (let i = 0; i < 70; i++) {
+          x.fillStyle = 'rgba(255,255,255,' + (0.08 + r() * 0.25).toFixed(2) + ')';
+          x.fillRect(r() * W, r() * H, 1, 1);
+        }
+
+        // Edge-on disk (local slice). Scale: 1 px = 20 ly.
+        const yD = 180;
+        const g = x.createLinearGradient(0, yD - 36, 0, yD + 36);
+        g.addColorStop(0, 'rgba(161,161,170,0)');
+        g.addColorStop(0.5, 'rgba(212,212,216,0.24)');
+        g.addColorStop(1, 'rgba(161,161,170,0)');
+        x.fillStyle = g;
+        x.fillRect(0, yD - 36, 340, 72);
+        const g2 = x.createLinearGradient(0, yD - 12, 0, yD + 12);
+        g2.addColorStop(0, 'rgba(228,228,231,0)');
+        g2.addColorStop(0.5, 'rgba(228,228,231,0.2)');
+        g2.addColorStop(1, 'rgba(228,228,231,0)');
+        x.fillStyle = g2;
+        x.fillRect(0, yD - 12, 340, 24);
+        for (let i = 0; i < 170; i++) {
+          const gy = (r() + r() + r() - 1.5) * 14;
+          x.fillStyle = 'rgba(244,244,245,' + (0.15 + r() * 0.45).toFixed(2) + ')';
+          x.fillRect(r() * 340, yD + gy, 1.2, 1.2);
+        }
+        x.fillStyle = 'rgba(9,9,11,0.55)';
+        x.fillRect(0, yD - 0.8, 340, 1.6);
+        const fade = x.createLinearGradient(250, 0, 340, 0);
+        fade.addColorStop(0, 'rgba(9,9,11,0)');
+        fade.addColorStop(1, 'rgba(9,9,11,1)');
+        x.fillStyle = fade;
+        x.fillRect(250, yD - 40, 91, 80);
+
+        const ex = 90, ey = yD;
+        const bx = ex + 2036 / 20, by = yD - 1840 / 20;
+
+        // Height drop line
+        x.setLineDash([3, 3]);
+        x.strokeStyle = 'rgba(244,63,94,0.6)';
+        x.lineWidth = 1;
+        x.beginPath();
+        x.moveTo(bx, by + 7);
+        x.lineTo(bx, yD);
+        x.stroke();
+        x.setLineDash([]);
+
+        // Line of sight Earth -> dwarf
+        x.strokeStyle = 'rgba(228,228,231,0.75)';
+        x.lineWidth = 1.25;
+        x.beginPath();
+        x.moveTo(ex, ey);
+        x.lineTo(bx, by);
+        x.stroke();
+
+        function glowDot(px, py, col, rad) {
+          const gg = x.createRadialGradient(px, py, 0, px, py, rad * 4);
+          gg.addColorStop(0, col.replace('1)', '0.55)'));
+          gg.addColorStop(1, col.replace('1)', '0)'));
+          x.fillStyle = gg;
+          x.beginPath();
+          x.arc(px, py, rad * 4, 0, Math.PI * 2);
+          x.fill();
+          x.fillStyle = col;
+          x.beginPath();
+          x.arc(px, py, rad, 0, Math.PI * 2);
+          x.fill();
+        }
+        glowDot(ex, ey, 'rgba(96,165,250,1)', 3.5);
+        glowDot(bx, by, 'rgba(244,63,94,1)', 4);
+
+        x.textBaseline = 'middle';
+        x.fillStyle = '#e4e4e7';
+        x.font = '600 12px ' + ff;
+        x.textAlign = 'center';
+        x.fillText('This brown dwarf', bx, by - 20);
+        x.fillText('Earth', ex, ey + 22);
+        x.font = '600 12px ' + ff;
+        x.textAlign = 'right';
+        x.fillText('2,740 ly', 134, 126);
+        x.textAlign = 'left';
+        x.fillText('1,840 ly', bx + 8, 132);
+        x.font = '11px ' + ff;
+        x.fillStyle = '#a1a1aa';
+        x.fillText('above the disk', bx + 8, 147);
+
+        // Broken-scale arrow
+        const ay = by, a0 = bx + 20, a1 = 566, brk = 392;
+        x.strokeStyle = 'rgba(228,228,231,0.75)';
+        x.lineWidth = 1.25;
+        x.beginPath();
+        x.moveTo(a0, ay);
+        x.lineTo(brk - 8, ay);
+        x.moveTo(brk + 8, ay);
+        x.lineTo(a1, ay);
+        x.stroke();
+        x.beginPath();
+        x.moveTo(brk - 12, ay + 7);
+        x.lineTo(brk - 4, ay - 7);
+        x.moveTo(brk + 4, ay + 7);
+        x.lineTo(brk + 12, ay - 7);
+        x.stroke();
+        x.fillStyle = 'rgba(228,228,231,0.85)';
+        x.beginPath();
+        x.moveTo(a1 + 6, ay);
+        x.lineTo(a1 - 3, ay - 4.5);
+        x.lineTo(a1 - 3, ay + 4.5);
+        x.closePath();
+        x.fill();
+        x.textAlign = 'center';
+        x.fillStyle = '#e4e4e7';
+        x.font = '600 12px ' + ff;
+        x.fillText('4.8 million × farther', brk, ay - 20);
+        x.fillStyle = '#a1a1aa';
+        x.font = '11px ' + ff;
+        x.fillText('scale broken here', brk, ay + 20);
+
+        // Distant galaxy glyph
+        const gx = 590, gy = ay;
+        x.save();
+        x.translate(gx, gy);
+        x.rotate(-0.5);
+        x.scale(1.8, 1);
+        const gg = x.createRadialGradient(0, 0, 0, 0, 0, 7);
+        gg.addColorStop(0, 'rgba(254,215,170,0.95)');
+        gg.addColorStop(0.45, 'rgba(249,115,22,0.6)');
+        gg.addColorStop(1, 'rgba(249,115,22,0)');
+        x.fillStyle = gg;
+        x.beginPath();
+        x.arc(0, 0, 7, 0, Math.PI * 2);
+        x.fill();
+        x.restore();
+        x.textAlign = 'right';
+        x.fillStyle = '#e4e4e7';
+        x.font = '600 12px ' + ff;
+        x.fillText('Where JWST’s target list placed it', 610, ay + 42);
+        x.fillStyle = '#a1a1aa';
+        x.font = '11px ' + ff;
+        x.fillText('z = 7.39 · 13.1 billion ly', 610, ay + 58);
+
+        x.textAlign = 'left';
+        x.fillText('Milky Way disk, seen edge-on', 14, 236);
+        x.textAlign = 'right';
+        x.fillText('Left side to scale · right side not', 610, 236);
+      }
+
+      /* ---------- Photo viewer ---------- */
+      const PEEK = {
+        opt: { name: 'Visible (Subaru)', cap: 'Visible light (Subaru): nothing at the crosshair. At ~850 K the dwarf emits almost no visible light. A z = 7.39 galaxy would be invisible here too.' },
+        rgb: { name: 'JWST 3-Color', cap: 'JWST NIRCam composite (blue 1.15 µm, green 2.77 µm, red 4.44 µm). The brown dwarf is the small ruby point at the center: nearly all of its light lands in the red 4.44 µm channel.' },
+        f115: { name: '1.15 µm', cap: '1.15 µm: it appears. Light escapes through a window between water bands. NIRCam flux 66.5 ± 7.5 nJy.' },
+        f277: { name: '2.77 µm', cap: '2.77 µm: it nearly vanishes, at 13.7 ± 3.9 nJy. This filter sits inside the methane trough, while the galaxy beside it stays bright.' },
+        f444: { name: '4.44 µm', cap: '4.44 µm: it glows at 203.6 ± 4.9 nJy, its brightest band. Heat escapes here from deeper, warmer layers of the atmosphere.' },
+      };
+      function initPeek(sig) {
+        const fig = document.getElementById('bd-peek');
+        const frame = document.getElementById('bd-frame');
+        if (!fig || !frame) return;
+        const cap = document.getElementById('bd-peek-cap');
+        const tag = document.getElementById('bd-tag');
+        const sl = document.getElementById('bd-scale-lbl');
+        const crossBtn = document.getElementById('bd-cross-btn');
+        let f = 'rgb', z = 'in', cross = true;
+        function render() {
+          frame.querySelectorAll('.bd-img').forEach((im) => {
+            im.classList.toggle('is-on', im.dataset.f === f && im.dataset.z === z);
+          });
+          frame.classList.toggle('is-in', z === 'in');
+          frame.classList.toggle('is-wide', z === 'wide');
+          frame.classList.toggle('no-cross', !cross);
+          fig.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+          fig.querySelectorAll('[data-zoom]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zoom === z)));
+          crossBtn.setAttribute('aria-pressed', String(cross));
+          sl.textContent = z === 'in' ? '1″' : '5″';
+          tag.textContent = PEEK[f].name + ' · ' + (z === 'in' ? '5″' : '30″');
+          cap.textContent = PEEK[f].cap + (z === 'wide' ? ' Zoomed out: nearly every other smudge here is a galaxy billions of light-years away.' : '');
+        }
+        fig.querySelectorAll('[data-filter]').forEach((b) =>
+          b.addEventListener('click', () => { f = b.dataset.filter; render(); }, { signal: sig }));
+        fig.querySelectorAll('[data-zoom]').forEach((b) =>
+          b.addEventListener('click', () => { z = b.dataset.zoom; render(); }, { signal: sig }));
+        crossBtn.addEventListener('click', () => { cross = !cross; render(); }, { signal: sig });
+        render();
+      }
+
+      /* ---------- Spectrum ---------- */
+      function initSpec(sig, ff) {
+        const c = document.getElementById('bd-spec');
+        const el = document.getElementById('bd-spec-data');
+        if (!c || !el) return;
+        const D = JSON.parse(el.textContent);
+        const readout = document.getElementById('bd-readout');
+        const on = { b: true, t: false };
+        const W = 620, H = 320, L = 50, R = 608, T = 30, B = 284;
+        const x0 = 0.65, x1 = 5.25, y0 = -60, y1 = 320;
+        const X = (l) => L + ((l - x0) / (x1 - x0)) * (R - L);
+        const Y = (v) => B - ((Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0)) * (B - T);
+        const BANDS = [
+          { lo: 1.33, hi: 1.5, label: 'water', fill: 'rgba(56,189,248,0.10)' },
+          { lo: 2.2, hi: 3.6, label: 'methane', fill: 'rgba(167,139,250,0.10)' },
+          { lo: 3.95, hi: 4.25, label: '4.1 µm heat glow', fill: 'rgba(251,191,36,0.13)' },
+        ];
+        const bandAt = (l) => {
+          const b = BANDS.find((q) => l >= q.lo && l <= q.hi);
+          return b ? b.label : '';
+        };
+        let hover = -1;
+
+        function line(arr, col, w, dash) {
+          x.strokeStyle = col;
+          x.lineWidth = w;
+          x.setLineDash(dash || []);
+          x.beginPath();
+          arr.forEach((v, i) => {
+            const px = X(D.w[i]), py = Y(v);
+            i ? x.lineTo(px, py) : x.moveTo(px, py);
+          });
+          x.stroke();
+          x.setLineDash([]);
+        }
+
+        let x;
+        function draw() {
+          x = setupCanvas(c, W, H);
+          x.fillStyle = '#09090b';
+          x.fillRect(0, 0, W, H);
+          BANDS.forEach((b) => {
+            x.fillStyle = b.fill;
+            x.fillRect(X(b.lo), T, X(b.hi) - X(b.lo), B - T);
+          });
+          x.font = '11px ' + ff;
+          x.textBaseline = 'middle';
+          [0, 100, 200, 300].forEach((v) => {
+            x.strokeStyle = v === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.06)';
+            x.lineWidth = 1;
+            x.beginPath();
+            x.moveTo(L, Y(v));
+            x.lineTo(R, Y(v));
+            x.stroke();
+            x.fillStyle = '#a1a1aa';
+            x.textAlign = 'right';
+            x.fillText(String(v), L - 8, Y(v));
+          });
+          x.fillText('nJy', L - 8, T - 12);
+          x.textAlign = 'center';
+          [1, 2, 3, 4, 5].forEach((l) => x.fillText(l + '', X(l), B + 14));
+          x.fillText('wavelength (µm)', (L + R) / 2, B + 30);
+          x.fillStyle = '#d4d4d8';
+          BANDS.forEach((b) => x.fillText(b.label, X((b.lo + b.hi) / 2), T - 12));
+
+          // z = 7.39 Lyman break
+          x.setLineDash([3, 3]);
+          x.strokeStyle = 'rgba(161,161,170,0.6)';
+          x.beginPath();
+          x.moveTo(X(1.02), T);
+          x.lineTo(X(1.02), B);
+          x.stroke();
+          x.setLineDash([]);
+          x.fillStyle = '#a1a1aa';
+          x.textAlign = 'left';
+          x.fillText('z = 7.39 cutoff', X(1.02) + 5, T + 12);
+
+          // Error band
+          x.fillStyle = 'rgba(228,228,231,0.14)';
+          x.beginPath();
+          D.w.forEach((l, i) => {
+            const py = Y(D.f[i] + D.e[i]);
+            i ? x.lineTo(X(l), py) : x.moveTo(X(l), py);
+          });
+          for (let i = D.w.length - 1; i >= 0; i--) x.lineTo(X(D.w[i]), Y(D.f[i] - D.e[i]));
+          x.closePath();
+          x.fill();
+          line(D.f, '#e4e4e7', 1.2);
+          if (on.t) line(D.t, 'rgba(245,158,11,0.9)', 1.25, [4, 3]);
+          if (on.b) line(D.b, '#818cf8', 1.8);
+
+          if (hover >= 0) {
+            const px = X(D.w[hover]);
+            x.strokeStyle = 'rgba(255,255,255,0.35)';
+            x.lineWidth = 1;
+            x.beginPath();
+            x.moveTo(px, T);
+            x.lineTo(px, B);
+            x.stroke();
+            const dot = (v, col) => {
+              x.fillStyle = col;
+              x.beginPath();
+              x.arc(px, Y(v), 3.2, 0, Math.PI * 2);
+              x.fill();
+            };
+            dot(D.f[hover], '#fafafa');
+            if (on.b) dot(D.b[hover], '#818cf8');
+            if (on.t) dot(D.t[hover], '#f59e0b');
+          }
+        }
+
+        function setHover(clientX) {
+          const r = c.getBoundingClientRect();
+          const lx = ((clientX - r.left) / r.width) * W;
+          if (lx < L - 6 || lx > R + 6) return clearHover();
+          const l = x0 + ((lx - L) / (R - L)) * (x1 - x0);
+          let best = 0, bd = Infinity;
+          for (let i = 0; i < D.w.length; i++) {
+            const d = Math.abs(D.w[i] - l);
+            if (d < bd) { bd = d; best = i; }
+          }
+          hover = best;
+          const parts = [
+            D.w[best].toFixed(3) + ' µm',
+            'JWST ' + D.f[best].toFixed(1) + ' ± ' + D.e[best].toFixed(1) + ' nJy',
+          ];
+          if (on.b) parts.push('Bobcat ' + D.b[best].toFixed(1) + ' nJy');
+          if (on.t) parts.push('T8 dwarf ' + D.t[best].toFixed(1) + ' nJy');
+          const band = bandAt(D.w[best]);
+          if (band) parts.push(band);
+          readout.textContent = parts.join(' · ');
+          draw();
+        }
+        function clearHover() {
+          hover = -1;
+          readout.textContent = 'Hover or drag across the spectrum to read values.';
+          draw();
+        }
+        c.addEventListener('pointermove', (e) => setHover(e.clientX), { signal: sig });
+        c.addEventListener('pointerdown', (e) => setHover(e.clientX), { signal: sig });
+        c.addEventListener('pointerleave', clearHover, { signal: sig });
+        document.querySelectorAll('#bd-spec-fig [data-series]').forEach((b) => {
+          if (b.dataset.series === 'data') return;
+          b.addEventListener('click', () => {
+            const k = b.dataset.series;
+            on[k] = !on[k];
+            b.setAttribute('aria-pressed', String(on[k]));
+            draw();
+          }, { signal: sig });
+        });
+        draw();
+      }
+
+      /* ---------- Claude's impression ---------- */
+      const LOOK_CAP = {
+        eye: 'Human eyes: at ~850 K it gives off almost no visible light. Model atmospheres suggest a faint, deep magenta-maroon glow, because sodium and potassium gas swallow much of the yellow and green.',
+        ir: 'Infrared (false color): this is where nearly all of its light comes out. The brightest glow escapes near 4 µm from deeper, hotter layers; darker belts stand in for water and methane absorption.',
+      };
+      const SCALE_CAP = {
+        alone: '',
+        jup: ' Next to Jupiter it is about 18% smaller in radius, yet roughly 48 times more massive.',
+      };
+      const PAL = {
+        eye: {
+          base: ['#a24a6e', '#6b2346', '#2a0b1b'],
+          bands: ['rgba(255,170,200,0.07)', 'rgba(20,0,10,0.2)'],
+          glow: 'rgba(190,60,110,',
+          spot: 'rgba(255,190,215,',
+          limb: 'rgba(10,0,6,0.65)',
+        },
+        ir: {
+          base: ['#fff1c2', '#fbbf24', '#ea580c', '#7c2d12'],
+          bands: ['rgba(255,236,170,0.14)', 'rgba(70,14,0,0.32)'],
+          glow: 'rgba(245,158,11,',
+          spot: 'rgba(255,250,220,',
+          limb: 'rgba(60,10,0,0.6)',
+        },
+        jup: {
+          base: ['#f3e7d3', '#d6b58f', '#8a6a4a'],
+          bands: ['rgba(255,245,230,0.28)', 'rgba(150,95,55,0.38)'],
+          glow: null,
+          spot: null,
+          limb: 'rgba(0,0,0,0.5)',
+        },
+      };
+      const BELTS = [
+        { lat: -0.78, h: 0.1, k: 3, sp: 1.0, ph: 0.3 },
+        { lat: -0.52, h: 0.14, k: 4, sp: 1.3, ph: 1.7 },
+        { lat: -0.24, h: 0.12, k: 5, sp: 0.8, ph: 2.9 },
+        { lat: 0.02, h: 0.16, k: 3, sp: 1.1, ph: 0.9 },
+        { lat: 0.32, h: 0.12, k: 4, sp: 1.4, ph: 4.1 },
+        { lat: 0.58, h: 0.13, k: 5, sp: 0.9, ph: 5.2 },
+      ];
+      const SPOTS = [
+        { lat: -0.35, lon: 0.4, s: 0.16 },
+        { lat: 0.18, lon: 2.3, s: 0.2 },
+        { lat: 0.45, lon: 4.1, s: 0.13 },
+        { lat: -0.6, lon: 5.0, s: 0.12 },
+        { lat: -0.05, lon: 3.4, s: 0.15 },
+      ];
+      function drawBody(x, cx, cy, r, pal, t) {
+        if (pal.glow) {
+          const gg = x.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.45);
+          gg.addColorStop(0, pal.glow + '0.28)');
+          gg.addColorStop(1, pal.glow + '0)');
+          x.fillStyle = gg;
+          x.beginPath();
+          x.arc(cx, cy, r * 1.45, 0, Math.PI * 2);
+          x.fill();
+        }
+        x.save();
+        x.beginPath();
+        x.arc(cx, cy, r, 0, Math.PI * 2);
+        x.clip();
+        const bg = x.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.05, cx, cy, r);
+        pal.base.forEach((col, i) => bg.addColorStop(i / (pal.base.length - 1), col));
+        x.fillStyle = bg;
+        x.fillRect(cx - r, cy - r, r * 2, r * 2);
+        BELTS.forEach((b, j) => {
+          x.fillStyle = pal.bands[j % 2];
+          x.beginPath();
+          const top = [], bot = [];
+          for (let px = -r; px <= r; px += 3) {
+            const u = Math.asin(Math.max(-1, Math.min(1, px / r)));
+            const w1 = Math.sin(u * b.k + t * b.sp + b.ph);
+            const w2 = Math.sin(u * b.k * 1.3 + t * b.sp + b.ph + 1.3);
+            top.push([cx + px, cy + b.lat * r + w1 * r * 0.025]);
+            bot.push([cx + px, cy + (b.lat + b.h) * r + w2 * r * 0.02]);
+          }
+          top.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])));
+          for (let i = bot.length - 1; i >= 0; i--) x.lineTo(bot[i][0], bot[i][1]);
+          x.closePath();
+          x.fill();
+        });
+        if (pal.spot) {
+          SPOTS.forEach((s) => {
+            const lon = s.lon + t;
+            const cz = Math.cos(lon);
+            if (cz <= 0.05) return;
+            const px = cx + r * Math.sin(lon) * Math.cos(s.lat * 1.3);
+            const py = cy + s.lat * r;
+            const sr = s.s * r;
+            x.save();
+            x.translate(px, py);
+            x.scale(Math.max(0.2, cz), 0.6);
+            const sg = x.createRadialGradient(0, 0, 0, 0, 0, sr);
+            sg.addColorStop(0, pal.spot + (0.22 * cz).toFixed(3) + ')');
+            sg.addColorStop(1, pal.spot + '0)');
+            x.fillStyle = sg;
+            x.beginPath();
+            x.arc(0, 0, sr, 0, Math.PI * 2);
+            x.fill();
+            x.restore();
+          });
+        }
+        const lg = x.createRadialGradient(cx, cy, r * 0.5, cx, cy, r);
+        lg.addColorStop(0, 'rgba(0,0,0,0)');
+        lg.addColorStop(1, pal.limb);
+        x.fillStyle = lg;
+        x.fillRect(cx - r, cy - r, r * 2, r * 2);
+        if (!pal.glow) {
+          const sh = x.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+          sh.addColorStop(0.45, 'rgba(0,0,0,0)');
+          sh.addColorStop(1, 'rgba(0,0,0,0.55)');
+          x.fillStyle = sh;
+          x.fillRect(cx - r, cy - r, r * 2, r * 2);
+        }
+        x.restore();
+      }
+      function initLook(sig, ff) {
+        const c = document.getElementById('bd-look');
+        const fig = document.getElementById('bd-look-fig');
+        if (!c || !fig) return;
+        const cap = document.getElementById('bd-look-cap');
+        const W = 620, H = 270;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let view = 'eye', scale = 'alone', t = 0.6, last = 0, visible = true;
+
+        function draw() {
+          const x = setupCanvas(c, W, H);
+          x.fillStyle = '#09090b';
+          x.fillRect(0, 0, W, H);
+          const r0 = rng(11);
+          for (let i = 0; i < 60; i++) {
+            x.fillStyle = 'rgba(255,255,255,' + (0.06 + r0() * 0.2).toFixed(2) + ')';
+            x.fillRect(r0() * W, r0() * H, 1, 1);
+          }
+          x.font = '12px ' + ff;
+          x.textAlign = 'center';
+          x.textBaseline = 'middle';
+          if (scale === 'alone') {
+            drawBody(x, 310, 122, 96, PAL[view], t);
+            x.fillStyle = '#a1a1aa';
+            x.fillText('~850 K · 0.82 Jupiter radii', 310, 250);
+          } else {
+            const RJ = 96;
+            drawBody(x, 185, 122, RJ, PAL.jup, t * 1.6);
+            drawBody(x, 440, 122, RJ * 0.816, PAL[view], t);
+            x.fillStyle = '#e4e4e7';
+            x.font = '600 12px ' + ff;
+            x.fillText('Jupiter', 185, 238);
+            x.fillText('This brown dwarf', 440, 238);
+            x.fillStyle = '#a1a1aa';
+            x.font = '11px ' + ff;
+            x.fillText('1 radius · 1 mass', 185, 254);
+            x.fillText('0.82 radius · ~48 masses', 440, 254);
+          }
+        }
+        function caption() {
+          cap.textContent = LOOK_CAP[view] + SCALE_CAP[scale];
+          fig.querySelectorAll('[data-look]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === view)));
+          fig.querySelectorAll('[data-scale]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === scale)));
+        }
+        function tick(now) {
+          S.raf = 0;
+          if (!visible || !c.isConnected) return;
+          const dt = last ? Math.min(64, now - last) : 16;
+          last = now;
+          t += dt * 0.00022;
+          draw();
+          S.raf = requestAnimationFrame(tick);
+        }
+        function start() {
+          if (reduce || S.raf) return;
+          last = 0;
+          S.raf = requestAnimationFrame(tick);
+        }
+        fig.querySelectorAll('[data-look]').forEach((b) =>
+          b.addEventListener('click', () => { view = b.dataset.look; caption(); draw(); }, { signal: sig }));
+        fig.querySelectorAll('[data-scale]').forEach((b) =>
+          b.addEventListener('click', () => { scale = b.dataset.scale; caption(); draw(); }, { signal: sig }));
+        caption();
+        draw();
+        if ('IntersectionObserver' in window) {
+          S.io = new IntersectionObserver((entries) => {
+            visible = entries.some((e) => e.isIntersecting);
+            if (visible) start();
+          });
+          S.io.observe(c);
+        } else {
+          start();
+        }
+      }
+
+      function init() {
+        const root = document.querySelector('[data-bd-page]');
+        if (!root || root.dataset.bdInit) return;
+        cleanup();
+        root.dataset.bdInit = '1';
+        S.ac = new AbortController();
+        const sig = S.ac.signal;
+        const ff = fontFamily();
+        drawWhere(document.getElementById('bd-where'), ff);
+        initPeek(sig);
+        initSpec(sig, ff);
+        initLook(sig, ff);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (!sig.aborted) drawWhere(document.getElementById('bd-where'), fontFamily());
+          });
+        }
+      }
+
+      if (!window.__bdBound) {
+        window.__bdBound = true;
+        document.addEventListener('astro:page-load', init);
+        document.addEventListener('astro:before-swap', cleanup);
+      }
+      if (document.readyState !== 'loading') init();
+    })();
+  </script>
+
+  <style>
+    .bd-canvas {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+    }
+    .bd-spec-canvas {
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    .bd-frame {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #09090b;
+    }
+    .bd-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .bd-img.is-on {
+      opacity: 1;
+    }
+    .bd-img-in {
+      image-rendering: pixelated;
+    }
+    .bd-cross {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .bd-cross line {
+      stroke: rgba(255, 255, 255, 0.75);
+      stroke-width: 1.25px;
+      vector-effect: non-scaling-stroke;
+    }
+    .bd-frame.is-in .bd-cross-wide,
+    .bd-frame.is-wide .bd-cross-in,
+    .bd-frame.no-cross .bd-cross {
+      display: none;
+    }
+    .bd-scale {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      width: 20%;
+      pointer-events: none;
+    }
+    .bd-frame.is-wide .bd-scale {
+      width: 16.667%;
+    }
+    .bd-scale-bar {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .bd-scale-lbl,
+    .bd-tag {
+      font-size: 11px;
+      line-height: 1;
+      color: #e4e4e7;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+    .bd-tag {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      pointer-events: none;
+    }
+    .bd-sep {
+      display: inline-block;
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 0.25rem;
+    }
+    .bd-fixcap {
+      min-height: 4.6em;
+    }
+    .bd-stats {
+      margin-top: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bd-readout {
+      margin: 0.6rem auto 0;
+      min-height: 3em;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-family: var(--font-jetbrains-mono), monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .bd-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .bd-legend[disabled] {
+      cursor: default;
+      opacity: 1;
+    }
+    .bd-legend[aria-pressed='true'] {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+    .bd-legend[aria-pressed='false'] .bd-sw {
+      opacity: 0.35;
+    }
+    .bd-sw {
+      display: inline-block;
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+    }
+  </style>
+</SlopArticle>

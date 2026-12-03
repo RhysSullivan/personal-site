@@ -1,0 +1,1126 @@
+---
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const find = SPACE_FINDS.find((f) => f.slug === 'the-star-that-vanished-in-dust')!;
+const ASSET = '/slop/the-star-that-vanished-in-dust';
+
+const moments = [
+  { y: '2016.341', label: '2016 · steady' },
+  { y: '2019.283', label: 'Apr 2019 · fading' },
+  { y: '2019.89', label: 'Nov 2019 · 22× dimmer' },
+  { y: '2021.465', label: 'Jun 2021 · still dark' },
+  { y: '2022.816', label: 'Oct 2022 · dips again' },
+  { y: '2025.737', label: 'Sep 2025 · latest' },
+];
+---
+
+<SlopArticle
+  title={find.title}
+  description={find.summary}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug={`slop/${find.slug}`}
+>
+  <script is:inline>
+    window.__SLOP_GLOSSARY__ = {
+      subgiant: {
+        title: 'Subgiant / lower giant',
+        icon: 'star',
+        body: 'A star that has used up the hydrogen in its core and has started to swell on its way to becoming a red giant. Bigger and brighter than the Sun, but nothing like a supergiant.',
+        analogy: 'Gaia’s fit for this star: about 5,000 K at the surface and log g ≈ 3.7, lower gravity than the Sun’s 4.4.',
+      },
+      w2: {
+        title: 'NEOWISE W2 (4.6 µm)',
+        icon: 'wave',
+        body: 'NEOWISE measured two infrared bands: W1 at 3.4 µm and W2 at 4.6 µm. Dust warmed to a few hundred degrees shows up more strongly in W2.',
+        analogy: 'Here W2 rose about 23% after the fade while W1 stayed flat.',
+      },
+      'control-stars': {
+        title: 'Control stars',
+        icon: 'info',
+        body: 'Six clean neighbouring stars of similar brightness, measured in exactly the same NEOWISE images. Any calibration drift shows up in them too and is subtracted.',
+        analogy: 'None of the six changed by more than 0.082 mag in W2.',
+      },
+      'pan-starrs': {
+        title: 'Pan-STARRS',
+        icon: 'telescope',
+        body: 'A survey telescope on Haleakalā, Hawaiʻi, that imaged three quarters of the sky repeatedly from 2010 to 2014.',
+        analogy: 'Mean r = 16.286 for this star, the long pre-event baseline.',
+      },
+      skymapper: {
+        title: 'SkyMapper',
+        icon: 'telescope',
+        body: 'A 1.3-metre survey telescope at Siding Spring Observatory in Australia that mapped the southern sky.',
+        analogy: 'It caught this star below normal on 12 April 2019, two days before Gaia.',
+      },
+      ztf: {
+        title: 'ZTF',
+        icon: 'telescope',
+        body: 'The Zwicky Transient Facility on Palomar’s 48-inch telescope in California. This star is far south for ZTF, so it has only a handful of visits.',
+        analogy: 'Seven clean detections in August–September 2022.',
+      },
+      decam: {
+        title: 'DECam',
+        icon: 'telescope',
+        body: 'The 570-megapixel Dark Energy Camera on the 4-metre Blanco telescope in Chile. Its public archive let us measure this star in images taken for unrelated projects.',
+        analogy: 'Latest readings: r = 16.97 and 17.17 in September 2025.',
+      },
+      'galactic-latitude': {
+        title: 'Galactic latitude',
+        icon: 'galaxy',
+        body: 'How far above or below the flat disk of the Milky Way a direction points. Near 0° you look through thick, dusty galaxy; at high latitude you look out of it.',
+        analogy: 'This star sits at about −30°, roughly 6,000 light-years below the disk.',
+      },
+      'r-crb': {
+        title: 'R Coronae Borealis stars',
+        icon: 'cloud',
+        body: 'Rare, hydrogen-poor, carbon-rich supergiants that suddenly condense soot in their outer layers and can fade by thousands of times for months or years.',
+        analogy: 'Classic examples are far more luminous than this star appears to be.',
+      },
+    };
+  </script>
+
+  <p>
+    For eight years, <strong>Gaia DR4 6847340813826419200</strong> was one of the most boring stars in the sky.
+    It sits in Capricornus, somewhere between 11,000 and 14,000
+    <button type="button" class="jargon" data-term="light-year">light-years</button> away, about 13,000 times too
+    faint for the naked eye. <button type="button" class="jargon" data-term="pan-starrs">Pan-STARRS</button> photographed
+    it from 2010, <button type="button" class="jargon" data-term="skymapper">SkyMapper</button> from 2014, and
+    <button type="button" class="jargon" data-term="gaia-dr4">Gaia</button> measured it 41 times between September 2014
+    and November 2018. Gaia found it steady to within half a percent, and all three telescopes agreed on how bright it was.
+  </p>
+  <p>
+    Then, in 2019, it faded to one twenty-second of its normal brightness and turned strongly red. At the same time its
+    infrared glow at 4.6 microns rose by about 23%. Six years later it is still only about halfway back.
+  </p>
+
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">±0.5%</div>
+      <div class="slop-metric-lbl">Gaia scatter across 41 visits, 2014–2018</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">22×</div>
+      <div class="slop-metric-lbl">dimmer at its deepest, 21 Nov 2019</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">+23%</div>
+      <div class="slop-metric-lbl">more 4.6 µm glow after the fade</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">~½</div>
+      <div class="slop-metric-lbl">its old brightness in Sep 2025</div>
+    </div>
+  </div>
+
+  <h2>The plunge</h2>
+  <p>
+    Gaia routinely looks away from any given star for months as it sweeps the sky. During one of those gaps, over the
+    winter of 2018–19, something changed. On 12 April 2019 SkyMapper caught the star dimmer than it should be. Two days
+    later Gaia found it 43% fainter than its long-standing average. By 21 November 2019 it had fallen to
+    G&nbsp;=&nbsp;19.69, a drop of 3.37 <button type="button" class="jargon" data-term="magnitude">magnitudes</button>,
+    or 22.2 times fainter.
+  </p>
+  <p>
+    Its colour changed too. Gaia’s BP−RP colour index went from 1.21 before the fade to a median of 2.48 in December
+    2019. That is strong <button type="button" class="jargon" data-term="reddening">reddening</button>, the same effect
+    that turns the Sun orange through wildfire smoke.
+  </p>
+  <p>
+    The second clue came from light no eye can see. NASA’s
+    <button type="button" class="jargon" data-term="neowise">NEOWISE</button> scanned the whole sky in
+    <button type="button" class="jargon" data-term="infrared">infrared</button> about twice a year until 2024. Compared
+    with six <button type="button" class="jargon" data-term="control-stars">control stars</button>, this star’s
+    <button type="button" class="jargon" data-term="w2">W2 (4.6 µm)</button> glow rose by about 23% in the visits after
+    the fade began, and stayed up through the final visit in April 2024. Its 3.4 µm glow barely moved.
+  </p>
+  <p>
+    Something got between us and the star, and that something seems warm enough to glow. That is the classic fingerprint
+    of <button type="button" class="jargon" data-term="dust-obscuration">dust obscuration</button>.
+  </p>
+
+  <figure class="slop-viz fs" id="fade-sim">
+    <p class="slop-viz-title">Visible light vs. 4.6 µm infrared, 2010 → 2025</p>
+    <p class="slop-viz-sub">
+      Press play or drag the slider. Brightness and infrared glow follow the real measurements in the chart underneath.
+    </p>
+
+    <div class="fs-panels">
+      <div class="fs-panel">
+        <div class="fs-panel-label">Visible light</div>
+        <canvas class="fs-sky" data-fs="eye" width="600" height="600" aria-label="Rendered view of the star in visible light"></canvas>
+        <div class="fs-read">
+          <span class="fs-val" data-fs="rEye">1.00×</span>
+          <span class="fs-sub" data-fs="rEyeSub">normal brightness</span>
+          <span class="fs-flag" data-fs="fEye">&nbsp;</span>
+        </div>
+      </div>
+      <div class="fs-panel">
+        <div class="fs-panel-label">Infrared, 4.6 µm</div>
+        <canvas class="fs-sky" data-fs="ir" width="600" height="600" aria-label="Rendered view of the star at 4.6 microns"></canvas>
+        <div class="fs-read">
+          <span class="fs-val" data-fs="rIR">+0%</span>
+          <span class="fs-sub" data-fs="rIRSub">glow vs. before the fade</span>
+          <span class="fs-flag" data-fs="fIR">&nbsp;</span>
+        </div>
+      </div>
+    </div>
+    <p class="fs-impression">Claude’s impression driven by real brightness data</p>
+
+    <div class="slop-controls">
+      <button type="button" class="slop-btn fs-play" data-fs="play" aria-label="Play timeline">
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path data-fs="playIcon" fill="currentColor" d="M7 4.5v15l13-7.5z"></path></svg>
+        <span data-fs="playText">Play</span>
+      </button>
+      <label class="slop-slider-wrap">
+        <input type="range" data-fs="year" min="2010.5" max="2025.85" step="0.005" value="2015.5" aria-label="Year" />
+        <span class="fs-year" data-fs="yearLbl">July 2015</span>
+      </label>
+      <button type="button" class="slop-btn" data-fs="true" aria-pressed="false">True-to-scale</button>
+    </div>
+    <div class="slop-controls fs-moments">
+      {moments.map((m) => (
+        <button type="button" class="slop-btn" data-fs-y={m.y} aria-pressed="false">{m.label}</button>
+      ))}
+    </div>
+
+    <p class="fs-status" data-fs="status" aria-live="polite">&nbsp;</p>
+
+    <canvas class="fs-strip" data-fs="strip" width="1200" height="460" aria-label="Real measurements: visible brightness and 4.6 micron glow, 2010 to 2026"></canvas>
+
+    <div class="fs-legend" aria-hidden="true">
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="currentColor"></rect></svg>Pan-STARRS r</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.8" fill="currentColor"></circle></svg>Gaia G</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0.5 9.5 5 5 9.5 0.5 5z" fill="currentColor"></path></svg>SkyMapper r</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0.8 9.3 9 0.7 9z" fill="currentColor"></path></svg>ZTF r</span>
+      <span><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>DECam r</span>
+      <span class="fs-legend-ir"><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.8" fill="currentColor"></circle></svg>NEOWISE W2 visits (±1σ)</span>
+    </div>
+
+    <figcaption class="slop-caption">
+      Every dot is a real measurement, each survey compared with its own pre-2019 level. Between dots the renders
+      interpolate in straight lines, so gaps can hide extra dips. Unless true-to-scale is on, the on-screen star is
+      softened so it stays visible at its faintest. Infrared is a three-visit running average.
+    </figcaption>
+  </figure>
+
+  <h2>Six years later, still in the shadows</h2>
+  <p>
+    A passing eclipse is over in days or weeks. This one wasn’t. Gaia saw the star bounce partway back in December 2019,
+    and after that the record comes from telescopes that happened to be pointed this way for their own reasons.
+  </p>
+  <ul>
+    <li><strong>June 2021.</strong> SkyMapper measured r = 19.03, still about 12× fainter than normal.</li>
+    <li><strong>August–September 2022.</strong> <button type="button" class="jargon" data-term="ztf">ZTF</button> caught it partway back, at between a quarter and an eighth of its old brightness.</li>
+    <li><strong>26 October 2022.</strong> <button type="button" class="jargon" data-term="decam">DECam</button> found it had dipped again, to about 12× fainter. The recovery is not smooth.</li>
+    <li><strong>June 2023 and March 2024.</strong> DECam saw it climbing, to roughly a quarter of normal.</li>
+    <li><strong>11 and 27 September 2025.</strong> DECam measured r = 16.97 and 17.17, which is 53% and 44% of its pre-2019 brightness.</li>
+  </ul>
+  <p>
+    That is the most recent measurement we could recover. What the star is doing in 2026 is unknown.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${ASSET}/fader_optical_images.png`}
+      width="2550"
+      height="762"
+      loading="lazy"
+      decoding="async"
+      alt="Four image cutouts of the same patch of sky: Pan-STARRS before the event, then DECam in October 2022, March 2024 and September 2025"
+    />
+    <figcaption>
+      The same 56″ patch of sky, north up, with the star at the crosshairs. From left: Pan-STARRS before the event,
+      then DECam in October 2022, March 2024 and September 2025. Each panel has its own contrast stretch, so compare
+      the calibrated magnitudes, not the apparent brightness.
+    </figcaption>
+  </figure>
+
+  <h2>Six telescopes, one story</h2>
+  <p>
+    A single telescope can be fooled by a cosmic ray, a satellite trail, a bad calibration or a blended neighbour. So
+    every public measurement from six independent instruments went into one record.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${ASSET}/fader_multisurvey.png`}
+      width="2556"
+      height="1981"
+      loading="lazy"
+      decoding="async"
+      alt="Combined light curve from Pan-STARRS, SkyMapper, Gaia, ZTF and DECam, with NEOWISE W1 and W2 panels below"
+    />
+    <figcaption>
+      Top: visible light, lower means fainter; the grey band is the 2018–19 gap. Middle: 3.4 µm (W1), essentially
+      unchanged. Bottom: 4.6 µm (W2), higher means brighter, relative to six control stars. Grey squares are an
+      independent forced-photometry measurement of the same NEOWISE images, and they agree.
+    </figcaption>
+  </figure>
+
+  <p>
+    They agree. Five optical instruments on three continents and in orbit show the same flat line, the same plunge and
+    the same ragged recovery. In the infrared, two independent extractions of the NEOWISE images both show the 4.6 µm
+    rise, while none of the six control stars changed by more than 8%.
+  </p>
+
+  <h3>What kind of star is it?</h3>
+  <p>
+    Gaia’s colour, distance and spectral fit point to a
+    <button type="button" class="jargon" data-term="subgiant">subgiant or lower giant</button>: about 5,000 K at the
+    surface, a bit cooler than the Sun, and starting to swell as it ages. It sits well away from the dusty plane of the
+    Milky Way, at a <button type="button" class="jargon" data-term="galactic-latitude">Galactic latitude</button> of
+    about −30°, which makes a random interstellar cloud drifting past less likely.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${ASSET}/fader_hr_colour.png`}
+      width="2349"
+      height="1107"
+      loading="lazy"
+      decoding="async"
+      alt="Left: the star on a colour–magnitude diagram above the main sequence. Right: Gaia colour against brightness during the fade"
+    />
+    <figcaption>
+      Left: the star sits above the main sequence among swelling subgiants. Right: as it got fainter (down) it got
+      redder (right), from BP−RP = 1.21 to a median of 2.48.
+    </figcaption>
+  </figure>
+
+  <h2>Three ways to hide a star</h2>
+  <p>
+    The data say something dusty got in the way. They don’t yet say what. Three explanations fit, and none is ruled out.
+  </p>
+
+  <h3>The star puffed out its own soot</h3>
+  <p>
+    Some evolved stars suddenly condense dust in their outer layers and hide behind it for months or years. The extreme
+    cases are the <button type="button" class="jargon" data-term="r-crb">R Coronae Borealis stars</button>, and
+    Betelgeuse’s Great Dimming, also in late 2019, has been blamed on a dust cloud it ejected. This fits the reddening,
+    the warm infrared glow and the slow, bumpy recovery. The catch is that classic R CrB stars are luminous supergiants,
+    and this looks like a much more modest star. A spectrum would settle it quickly: R CrB stars are short of hydrogen
+    and rich in carbon.
+  </p>
+
+  <h3>A giant opaque disk around a companion</h3>
+  <p>
+    An unseen companion wrapped in a huge dusty disk could be drifting across our line of sight. VVV-WIT-08, reported in
+    2021, is a giant star that dimmed by 97% for about 200 days, apparently for this reason. A disk with rings or gaps
+    could explain the 2022 re-dip. But more than six years is very long, which would need an enormous or slow-moving
+    disk, and the infrared glow would need warm material of its own. Repeated spectra could reveal the companion’s
+    orbital tug.
+  </p>
+
+  <h3>Debris from a collision, unproven</h3>
+  <p>
+    When planets collide they throw out hot, glowing debris that can then drift in front of the star, the published
+    explanation for ASASSN-21qj. Unlike ASASSN-21qj, though, this star showed no early infrared rise before it dimmed:
+    in ASASSN-21qj the glow came about two and a half years first, while here NEOWISE was flat before 2019 and an April
+    2019 measurement was still at its old level. Large collisions are also expected mostly in young
+    <button type="button" class="jargon" data-term="debris-disk">debris disks</button>, and this looks like an older,
+    evolving star. Nothing in the data identifies a collision; it stays on the list only because the current data
+    can’t exclude it.
+  </p>
+
+  <h2>What would settle it</h2>
+  <ul>
+    <li>
+      <strong>A spectrum.</strong> An optical
+      <button type="button" class="jargon" data-term="spectroscopy">spectrum</button> would measure temperature and
+      surface gravity, test for a hydrogen-poor, carbon-rich atmosphere, and reveal emission lines from hot gas or a
+      companion. None exists in DESI DR1, 6dF, RAVE or LAMOST.
+    </li>
+    <li>
+      <strong>A 2026 brightness check.</strong> At r ≈ 17 it is within reach of many modest southern telescopes. Is it
+      still recovering, back to normal, or dipping again?
+    </li>
+    <li>
+      <strong>New infrared.</strong> NEOWISE ended in 2024. Ground-based infrared or SPHEREx photometry would show
+      whether the warm glow is fading, holding or growing.
+    </li>
+  </ul>
+
+  <h2>Arguments against it &amp; caveats</h2>
+
+  <details class="slop-details">
+    <summary>Nobody saw the fade begin</summary>
+    <div class="slop-details-body">
+      <p>
+        The last steady Gaia visit was 29 November 2018 and the first faint measurement was SkyMapper’s on 12 April 2019.
+        The onset lies in that gap, so whether the fade started suddenly or gradually is unknown.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The recovery record has holes</summary>
+    <div class="slop-details-body">
+      <p>
+        The post-2019 measurements are scattered. The gaps can hide temporary returns to normal or further dips, as the
+        October 2022 re-dip shows. The simulator draws straight lines between measurements, and there is no validated
+        optical measurement after 27 September 2025.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The infrared rise is real but its size is approximate</summary>
+    <div class="slop-details-body">
+      <p>
+        The W2 change relative to the control stars is −0.225 mag (about +23% flux), with a visit-bootstrap 95% range of
+        +9% to +35%. Splitting the visits into alternate half-year sequences gives −0.154 and −0.271 mag. Raising the
+        single-exposure S/N cut from 3 to 5 shrinks the raw change from −0.21 to −0.14 mag, a sign of faint-source
+        detection bias. Legacy Surveys forced photometry independently gives −0.213 mag in W2 and −0.024 in W1. The
+        rise survives every check; its exact size does not.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Warm dust is plausible, not proven</summary>
+    <div class="slop-details-body">
+      <p>
+        The data give no unique dust temperature, emitting area, location or orbit, and the material dimming the star
+        need not be the material glowing in W2. Before the event W1−W2 was −0.045 ± 0.058, and W3 and W4 were only upper
+        limits, so any older, colder dust is unconstrained. Variable circumstellar obscuration and intrinsic variability
+        of the star itself remain viable.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The star’s identity rests on model fits</summary>
+    <div class="slop-details-body">
+      <p>
+        The parallax is 0.2325 ± 0.0444 mas, only 5.2σ. Inverting it gives 4.30 kpc (3.61–5.32 kpc at ±1σ), while
+        Gaia’s GSP-Phot distance is 3.47 kpc. The temperature (5,023 K), surface gravity (log g = 3.70) and extinction
+        come from Gaia’s low-resolution XP spectra and share model dependencies. A hot white dwarf or a luminous R CrB
+        supergiant as the main light source fits poorly, but a companion could contribute light.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Colours and cross-survey comparisons</summary>
+    <div class="slop-details-body">
+      <p>
+        One Gaia colour reached BP−RP = 5.26, but it is unreliable on its own: RP jumped 2.24 mag between two transits
+        4.2 hours apart while G changed by 0.07 mag. Gaia G and the different surveys’ r filters are not identical, so
+        each is compared with its own pre-event level. The DECam 2025 calibration uses 38 field stars (scatter 0.021 and
+        0.025 mag) and is stable to 0.02 mag across apertures, but a field-star zeropoint can leave a colour term for a
+        heavily reddened target.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Data that couldn’t be used</summary>
+    <div class="slop-details-body">
+      <p>
+        TESS covered the field in July 2020 and May–June 2025, but its 21″ pixels blend the star with neighbours 14″
+        and 22″ away. ATLAS forced photometry returned HTTP 403, so no ATLAS data entered the result. ASAS-SN had no
+        source within 10″.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Someone may have noticed first</summary>
+    <div class="slop-details-body">
+      <p>
+        There is no match within 10″ in Gaia Science Alerts (through January 2025), none within 30″ in a November 2026
+        Transient Name Server snapshot, and nothing in SIMBAD, VSX or ADS full-text searches under its Gaia, 2MASS and
+        AllWISE names. An unindexed note, an unsearched alias or a very recent paper remains possible, so discovery
+        priority is open.
+      </p>
+    </div>
+  </details>
+
+  <div class="slop-verify">
+    <p class="fs-verify-title"><strong>Verify it yourself</strong></p>
+    <dl class="fs-verify-list">
+      <div>
+        <dt>Gaia DR4 source ID</dt>
+        <dd><button type="button" class="slop-copy" data-copy="6847340813826419200">6847340813826419200</button></dd>
+      </div>
+      <div>
+        <dt>RA / Dec (J2000, degrees)</dt>
+        <dd><button type="button" class="slop-copy" data-copy="304.72853 -26.14643">304.72853 −26.14643</button></dd>
+      </div>
+      <div>
+        <dt>Sexagesimal</dt>
+        <dd><button type="button" class="slop-copy" data-copy="20 18 54.85 -26 08 47.1">20h 18m 54.85s −26° 08′ 47.1″</button></dd>
+      </div>
+      <div>
+        <dt>Also known as</dt>
+        <dd><button type="button" class="slop-copy" data-copy="2MASS J20185485-2608470">2MASS J20185485−2608470</button></dd>
+      </div>
+    </dl>
+    <div class="slop-verify-links">
+      <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener">ESA Gaia Archive</a>
+      <a href="https://www.legacysurvey.org/viewer?ra=304.72853&dec=-26.14643&layer=ls-dr10&zoom=16&mark=304.72853,-26.14643" target="_blank" rel="noopener">Legacy Survey Viewer</a>
+      <a href="https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=304.72853+-26.14643&CooFrame=FK5&CooEpoch=2000&CooEqui=2000&Radius=10&Radius.unit=arcsec&submit=submit+query" target="_blank" rel="noopener">SIMBAD (10″ cone)</a>
+      <a href="https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=cone&radius=3&radunits=arcsec&objstr=304.72853+-26.14643&outfmt=1&selcols=mjd,w1mpro,w2mpro" target="_blank" rel="noopener">NEOWISE single exposures (IRSA)</a>
+      <a href="https://ui.adsabs.harvard.edu/search/q=%226847340813826419200%22" target="_blank" rel="noopener">NASA ADS</a>
+    </div>
+    <p class="fs-verify-note">
+      Single NEOWISE exposures are noisy. The +23% comes from per-visit medians compared against six nearby stars
+      measured the same way.
+    </p>
+  </div>
+
+  <div class="slop-footnotes">
+    <p class="fs-foot">
+      Data: ESA Gaia DR4 epoch photometry, Pan-STARRS1, SkyMapper, ZTF, DECam via the NOIRLab Astro Data Archive,
+      NEOWISE-R single exposures (IRSA), Legacy Surveys DR10 forced WISE photometry, AllWISE and 2MASS. Context:
+      Kenworthy et al. 2023 (ASASSN-21qj), Smith et al. 2021 (VVV-WIT-08). Not peer reviewed; corrections welcome.
+    </p>
+  </div>
+
+  <style>
+    .fs-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .fs-panel {
+      min-width: 0;
+      text-align: center;
+    }
+    .fs-panel-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .slop-viz canvas.fs-sky {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+    .fs-read {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.5rem;
+      line-height: 1.3;
+    }
+    .fs-val {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .fs-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      min-height: 2.6em;
+      font-variant-numeric: tabular-nums;
+    }
+    .fs-flag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      min-height: 1.3em;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      visibility: hidden;
+    }
+    .fs-flag.on {
+      visibility: visible;
+    }
+    .fs-impression {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0.35rem auto 0;
+    }
+    .fs-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-width: 5.4rem;
+    }
+    .fs-year {
+      display: inline-block;
+      min-width: 8.6em;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .fs-moments {
+      margin-top: 0.5rem;
+    }
+    .fs-moments .slop-btn {
+      font-size: 0.74rem;
+      padding: 0.28rem 0.6rem;
+    }
+    .fs-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      min-height: 2.9em;
+      max-width: 600px;
+      margin: 0.85rem auto 0.6rem;
+    }
+    @media (max-width: 560px) {
+      .fs-status {
+        min-height: 4.4em;
+      }
+    }
+    .fs-status :global(strong) {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .slop-viz canvas.fs-strip {
+      width: 100%;
+      height: 230px;
+      background: var(--bg);
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .fs-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 1rem;
+      margin-top: 0.6rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .fs-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .fs-legend svg {
+      color: var(--text);
+    }
+    .fs-legend .fs-legend-ir svg {
+      color: var(--accent);
+    }
+    .fs-verify-title {
+      margin: 0 0 0.6rem;
+      color: var(--text);
+    }
+    .fs-verify-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+      margin: 0;
+    }
+    @media (max-width: 560px) {
+      .fs-verify-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .fs-verify-list dt {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .fs-verify-list dd {
+      margin: 0;
+    }
+    .fs-verify-note {
+      font-size: 0.78rem;
+      margin: 0.8rem 0 0;
+      color: var(--text-muted);
+    }
+    .fs-foot {
+      font-size: 0.78rem;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      /* Real measurements: optical [decimal year, magnitude]; W2 [decimal year, Δmag vs. controls, 1σ]. */
+      const DATA = {"ps1":[[2010.628,16.262],[2010.628,16.272],[2011.571,16.285],[2011.571,16.288],[2011.582,16.286],[2011.582,16.292],[2011.795,16.283],[2011.795,16.297],[2012.678,16.278],[2012.678,16.306],[2013.494,16.275],[2013.494,16.278],[2013.541,16.284],[2013.541,16.289],[2013.546,16.296],[2013.546,16.299]],"gaia":[[2014.712,16.319],[2014.712,16.321],[2014.802,16.322],[2014.802,16.323],[2014.9,16.324],[2014.9,16.326],[2014.931,16.323],[2014.931,16.326],[2015.181,16.318],[2015.181,16.322],[2015.182,16.318],[2015.211,16.319],[2015.211,16.331],[2015.312,16.323],[2015.696,16.325],[2015.696,16.326],[2015.736,16.331],[2015.737,16.325],[2015.831,16.325],[2016.202,16.326],[2016.203,16.322],[2016.254,16.32],[2016.341,16.326],[2016.718,16.323],[2016.718,16.332],[2016.777,16.322],[2016.857,16.325],[2016.857,16.329],[2017.293,16.322],[2017.369,16.321],[2017.369,16.325],[2017.745,16.32],[2017.818,16.323],[2017.884,16.342],[2017.885,16.324],[2018.334,16.326],[2018.335,16.334],[2018.397,16.326],[2018.858,16.316],[2018.91,16.324],[2018.91,16.328],[2019.283,16.941],[2019.283,16.942],[2019.378,17.266],[2019.379,17.274],[2019.421,16.825],[2019.422,16.81],[2019.422,16.822],[2019.889,19.622],[2019.89,19.69],[2019.928,18.534],[2019.928,18.596],[2019.929,18.388],[2019.929,18.436]],"skymapper":[[2014.519,16.285],[2014.582,16.351],[2014.585,16.298],[2015.418,16.292],[2018.478,16.37],[2018.629,16.306],[2018.67,16.318],[2018.746,16.285],[2019.664,17.205],[2021.465,19.026]],"ztf":[[2022.653,18.329],[2022.661,18.451],[2022.664,18.605],[2022.675,18.392],[2022.737,17.951],[2022.74,17.685],[2022.743,17.989]],"decam":[[2022.816,18.988],[2023.453,17.865],[2024.165,17.67],[2024.165,17.67],[2024.165,17.69],[2025.693,16.97],[2025.737,17.173]],"w2":[[2014.313,0.095,0.101],[2014.804,0.208,0.098],[2015.304,-0.048,0.084],[2015.788,0.012,0.124],[2016.301,-0.041,0.081],[2016.769,0.106,0.261],[2017.305,-0.143,0.097],[2017.765,-0.013,0.097],[2018.303,0.06,0.115],[2018.752,-0.068,0.084],[2019.301,-0.165,0.151],[2019.75,-0.269,0.081],[2020.306,-0.225,0.091],[2020.754,-0.258,0.068],[2021.301,-0.109,0.073],[2021.751,-0.138,0.081],[2022.299,-0.08,0.179],[2022.749,-0.109,0.099],[2023.305,-0.235,0.078],[2023.755,-0.369,0.071],[2024.302,-0.241,0.107]]};
+
+      const BASE_G = 16.324, BASE_R = 16.286, LAST_BASE = 2018.91, ONSET = 2019.283, LAST_OPT = 2025.737;
+      const SURVEYS = [
+        { k: 'ps1', name: 'Pan-STARRS', band: 'r', base: BASE_R, shape: 'sq' },
+        { k: 'gaia', name: 'Gaia', band: 'G', base: BASE_G, shape: 'ci' },
+        { k: 'skymapper', name: 'SkyMapper', band: 'r', base: BASE_R, shape: 'di' },
+        { k: 'ztf', name: 'ZTF', band: 'r', base: BASE_R, shape: 'tr' },
+        { k: 'decam', name: 'DECam', band: 'r', base: BASE_R, shape: 'ring' },
+      ];
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+      const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+      const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      function dateOf(dy) {
+        const y = Math.floor(dy), n = isLeap(y) ? 366 : 365, d = Math.floor((dy - y) * n);
+        const dt = new Date(Date.UTC(y, 0, 1) + d * 864e5);
+        return { y, m: dt.getUTCMonth(), d: dt.getUTCDate() };
+      }
+      const fmtDay = (dy) => { const o = dateOf(dy); return o.d + ' ' + MON3[o.m] + ' ' + o.y; };
+
+      /* All optical measurements, each relative to its own survey's baseline. */
+      const MEAS = [];
+      SURVEYS.forEach((s) => DATA[s.k].forEach((p) => MEAS.push({ y: p[0], mag: p[1], d: p[1] - s.base, s })));
+      MEAS.sort((a, b) => a.y - b.y);
+
+      /* Optical track: flat until the last pre-event Gaia visit, then grouped real points. */
+      const TRACK = [[2010.0, 0], [LAST_BASE, 0]];
+      (() => {
+        const post = MEAS.filter((m) => m.y > 2019);
+        let i = 0;
+        while (i < post.length) {
+          const start = post[i].y; let sy = 0, sd = 0, n = 0;
+          while (i < post.length && post[i].y - start < 0.03) { sy += post[i].y; sd += post[i].d; n++; i++; }
+          TRACK.push([sy / n, sd / n]);
+        }
+      })();
+      function optDelta(y) {
+        if (y <= TRACK[0][0]) return 0;
+        for (let i = 1; i < TRACK.length; i++) {
+          if (y <= TRACK[i][0]) { const a = TRACK[i - 1], b = TRACK[i]; return lerp(a[1], b[1], (y - a[0]) / (b[0] - a[0])); }
+        }
+        return TRACK[TRACK.length - 1][1];
+      }
+      function nearestMeas(y) {
+        let best = null, bd = 1e9;
+        for (const m of MEAS) { const dd = Math.abs(m.y - y); if (dd < bd) { bd = dd; best = m; } }
+        return { m: best, dist: bd };
+      }
+
+      /* W2: flux ratio per visit; 3-visit running mean within the pre/post segments. */
+      const W2 = DATA.w2.map((p) => ({ y: p[0], dm: p[1], err: p[2], ratio: Math.pow(10, -0.4 * p[1]) }));
+      [W2.filter((v) => v.y < 2019.25), W2.filter((v) => v.y >= 2019.25)].forEach((seg) => {
+        seg.forEach((v, i) => {
+          let s = 0, n = 0;
+          for (let j = i - 1; j <= i + 1; j++) if (j >= 0 && j < seg.length) { s += seg[j].ratio; n++; }
+          v.sm = s / n;
+        });
+      });
+      const W2_FIRST = W2[0].y, W2_LAST = W2[W2.length - 1].y;
+      function irRatio(y) {
+        if (y <= W2_FIRST) return W2[0].sm;
+        for (let i = 1; i < W2.length; i++) {
+          if (y <= W2[i].y) { const a = W2[i - 1], b = W2[i]; return lerp(a.sm, b.sm, (y - a.y) / (b.y - a.y)); }
+        }
+        return W2[W2.length - 1].sm;
+      }
+      function nearestW2(y) {
+        let best = W2[0];
+        for (const v of W2) if (Math.abs(v.y - y) < Math.abs(best.y - y)) best = v;
+        return best;
+      }
+
+      /* Seeded noise textures for the dust (decorative). */
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => { s += 0x6D2B79F5; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      }
+      function makeNoise(size, seed) {
+        const R = rng(seed), G = 64, grid = new Float32Array((G + 1) * (G + 1));
+        for (let i = 0; i < grid.length; i++) grid[i] = R();
+        function vn(x, y, f) {
+          const gx = x * f, gy = y * f; let x0 = Math.floor(gx), y0 = Math.floor(gy); let tx = gx - x0, ty = gy - y0;
+          x0 %= G; y0 %= G; const x1 = (x0 + 1) % G, y1 = (y0 + 1) % G;
+          const a = grid[y0 * (G + 1) + x0], b = grid[y0 * (G + 1) + x1], c = grid[y1 * (G + 1) + x0], d = grid[y1 * (G + 1) + x1];
+          tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+          return lerp(lerp(a, b, tx), lerp(c, d, tx), ty);
+        }
+        const out = new Float32Array(size * size);
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+          const u = x / size, v = y / size; let n = 0, amp = 0.55, f = 4;
+          for (let o = 0; o < 5; o++) { n += vn(u + o * 0.37, v + o * 0.71, f) * amp; amp *= 0.5; f *= 2; }
+          const dx = u - 0.5, dy = v - 0.5, r = Math.sqrt(dx * dx + dy * dy) * 2;
+          let fall = clamp(1 - r, 0, 1); fall = fall * fall * (3 - 2 * fall);
+          out[y * size + x] = clamp((n - 0.32) * 1.9, 0, 1) * fall;
+        }
+        return out;
+      }
+      function texFrom(noise, size, rgb, gain) {
+        const c = document.createElement('canvas'); c.width = c.height = size;
+        const x = c.getContext('2d'), im = x.createImageData(size, size);
+        for (let i = 0; i < noise.length; i++) {
+          const a = clamp(noise[i] * gain, 0, 1);
+          im.data[i * 4] = rgb[0]; im.data[i * 4 + 1] = rgb[1]; im.data[i * 4 + 2] = rgb[2]; im.data[i * 4 + 3] = Math.round(a * 255);
+        }
+        x.putImageData(im, 0, 0);
+        return c;
+      }
+      function getTextures() {
+        if (window.__fadeSimTex) return window.__fadeSimTex;
+        const S = 256, n1 = makeNoise(S, 7), n2 = makeNoise(S, 31);
+        window.__fadeSimTex = {
+          dark1: texFrom(n1, S, [62, 36, 26], 1.1), dark2: texFrom(n2, S, [78, 44, 30], 0.95),
+          lit1: texFrom(n1, S, [255, 120, 55], 0.9),
+          ir1: texFrom(n1, S, [255, 170, 70], 1.0), ir2: texFrom(n2, S, [255, 110, 40], 1.0),
+        };
+        return window.__fadeSimTex;
+      }
+
+      /* Decorative background field (fixed seed). */
+      const FIELD = (() => {
+        const R = rng(2018), a = [];
+        for (let i = 0; i < 150; i++) a.push({ x: R(), y: R(), m: Math.pow(R(), 3.2), t: R() });
+        a.push({ x: 0.7, y: 0.69, m: 1, t: 0.3 }, { x: 0.6, y: 0.66, m: 0.55, t: 0.6 }, { x: 0.95, y: 0.06, m: 0.6, t: 0.2 }, { x: 0.25, y: 0.95, m: 0.5, t: 0.8 }, { x: 0.55, y: 0.78, m: 0.35, t: 0.5 });
+        return a;
+      })();
+
+      function fit(cv) {
+        const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        return { w, h, d };
+      }
+      const rgba = (c, a) => 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a.toFixed(3) + ')';
+      const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+      const SX0 = 2010.3, SX1 = 2026.0;
+
+      function teardown() {
+        if (window.__fadeSimCleanup) { window.__fadeSimCleanup(); window.__fadeSimCleanup = null; }
+      }
+
+      function init() {
+        teardown();
+        const root = document.getElementById('fade-sim');
+        if (!root) return;
+        const q = (k) => root.querySelector('[data-fs="' + k + '"]');
+        const cvEye = q('eye'), cvIR = q('ir'), strip = q('strip'), slider = q('year');
+        const playBtn = q('play'), playIcon = q('playIcon'), playText = q('playText'), trueBtn = q('true');
+        const yearLbl = q('yearLbl'), statusEl = q('status');
+        const rEye = q('rEye'), rEyeSub = q('rEyeSub'), fEye = q('fEye');
+        const rIR = q('rIR'), rIRSub = q('rIRSub'), fIR = q('fIR');
+        const chips = root.querySelectorAll('[data-fs-y]');
+        const TEX = getTextures();
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const YMIN = parseFloat(slider.min), YMAX = parseFloat(slider.max);
+        const state = { year: 2015.5, playing: false, trueScale: false };
+        let raf = 0, last = 0, dirty = true, stripDirty = true, visible = true, stripGeom = null;
+
+        function veilGeometry(y, w, h) {
+          const p = smooth((y - LAST_BASE) / (2019.95 - LAST_BASE));
+          const drift = y > 2019.95 ? (y - 2019.95) * 0.035 : 0;
+          return { x: w * 0.5 + (1 - p) * (-w * 0.75) + drift * w, y: h * 0.48, present: p };
+        }
+
+        function setFlag(elm, text) {
+          if (text) { elm.textContent = text; elm.classList.add('on'); }
+          else { elm.textContent = ' '; elm.classList.remove('on'); }
+        }
+
+        function drawEye(t) {
+          const g = fit(cvEye), c = cvEye.getContext('2d'), w = g.w, h = g.h, s = Math.min(w, h) / 300, y = state.year;
+          let dm = optDelta(y); const nm = nearestMeas(y);
+          if (nm.dist < 0.0015 && y > LAST_BASE) dm = nm.m.d;
+          const f = Math.pow(10, -0.4 * dm);
+          c.fillStyle = '#02030a'; c.fillRect(0, 0, w, h);
+          const bg = c.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+          bg.addColorStop(0, '#0b1022'); bg.addColorStop(1, '#02030a'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+          FIELD.forEach((st) => {
+            const a = 0.15 + st.m * 0.85, r = (0.5 + st.m * 2.4) * s * 0.9;
+            const tw = reduceMotion ? 1 : 0.85 + 0.15 * Math.sin(t * 0.0013 + st.t * 20);
+            const col = st.t < 0.3 ? [200, 215, 255] : st.t > 0.8 ? [255, 215, 180] : [240, 240, 250];
+            if (st.m > 0.3) {
+              const gg = c.createRadialGradient(st.x * w, st.y * h, 0, st.x * w, st.y * h, r * 5);
+              gg.addColorStop(0, rgba(col, a * 0.5 * tw)); gg.addColorStop(1, rgba(col, 0));
+              c.fillStyle = gg; c.beginPath(); c.arc(st.x * w, st.y * h, r * 5, 0, 7); c.fill();
+            }
+            c.fillStyle = rgba(col, a * tw); c.beginPath(); c.arc(st.x * w, st.y * h, r, 0, 7); c.fill();
+          });
+          const I = state.trueScale ? f : Math.pow(f, 0.5);
+          const red = smooth(dm / 3.0);
+          const glowC = mix([255, 214, 170], [235, 70, 32], red), coreC = mix([255, 248, 236], [255, 140, 90], red);
+          const cx = w * 0.5, cy = h * 0.48;
+          const R = (26 + 120 * I) * s, gr = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+          gr.addColorStop(0, rgba(glowC, 0.85 * I)); gr.addColorStop(0.25, rgba(glowC, 0.32 * I)); gr.addColorStop(1, rgba(glowC, 0));
+          c.globalCompositeOperation = 'lighter'; c.fillStyle = gr; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+          const L = (20 + 110 * I) * s; c.lineCap = 'round';
+          [[1, 0], [0, 1]].forEach((v) => {
+            const lg = c.createLinearGradient(cx - v[0] * L, cy - v[1] * L, cx + v[0] * L, cy + v[1] * L);
+            lg.addColorStop(0, rgba(glowC, 0)); lg.addColorStop(0.5, rgba(coreC, 0.55 * I)); lg.addColorStop(1, rgba(glowC, 0));
+            c.strokeStyle = lg; c.lineWidth = Math.max(1, 1.6 * s);
+            c.beginPath(); c.moveTo(cx - v[0] * L, cy - v[1] * L); c.lineTo(cx + v[0] * L, cy + v[1] * L); c.stroke();
+          });
+          const cr = (2.2 + 7 * I) * s, cg = c.createRadialGradient(cx, cy, 0, cx, cy, cr * 2.2);
+          cg.addColorStop(0, rgba(coreC, Math.min(1, 0.35 + 0.75 * I))); cg.addColorStop(0.45, rgba(coreC, 0.6 * I + 0.1)); cg.addColorStop(1, rgba(glowC, 0));
+          c.fillStyle = cg; c.beginPath(); c.arc(cx, cy, cr * 2.2, 0, 7); c.fill();
+          c.globalCompositeOperation = 'source-over';
+          const veil = clamp((1 - f) * 1.08, 0, 0.93), vg = veilGeometry(y, w, h);
+          if (veil > 0.01 && vg.present > 0.001) {
+            const size = Math.max(w, h) * 1.25, rot = reduceMotion ? 0 : t * 0.00004;
+            c.save(); c.translate(vg.x, vg.y);
+            c.globalAlpha = veil * 0.9; c.rotate(rot); c.drawImage(TEX.dark1, -size / 2, -size / 2, size, size);
+            c.rotate(-rot * 2.3 + 0.8); c.globalAlpha = veil * 0.75; c.drawImage(TEX.dark2, -size * 0.45, -size * 0.45, size * 0.9, size * 0.9);
+            c.globalCompositeOperation = 'lighter'; c.globalAlpha = veil * (0.14 + 0.22 * I); c.rotate(rot * 1.3);
+            c.drawImage(TEX.lit1, -size * 0.3, -size * 0.3, size * 0.6, size * 0.6);
+            c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+          }
+          const times = 1 / f;
+          rEye.textContent = f >= 0.985 ? '1.00×' : (f >= 0.1 ? f.toFixed(2) : f.toFixed(3)) + '×';
+          rEyeSub.textContent = f >= 0.985 ? 'normal brightness' : times.toFixed(times < 10 ? 1 : 0) + '× dimmer than normal';
+          if (y > LAST_OPT + 0.01) setFlag(fEye, 'No data after 27 Sep 2025');
+          else if (y > LAST_BASE && y < ONSET) setFlag(fEye, 'Gap: onset not observed');
+          else setFlag(fEye, '');
+        }
+
+        function drawIR(t) {
+          const g = fit(cvIR), c = cvIR.getContext('2d'), w = g.w, h = g.h, s = Math.min(w, h) / 300, y = state.year;
+          const ratio = irRatio(y), ex = clamp((ratio - 1) / 0.32, 0, 1.25);
+          c.fillStyle = '#07020c'; c.fillRect(0, 0, w, h);
+          const bg = c.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+          bg.addColorStop(0, '#1a0718'); bg.addColorStop(1, '#050108'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+          c.globalCompositeOperation = 'lighter';
+          FIELD.forEach((st) => {
+            const a = 0.04 + st.m * 0.42, r = (0.8 + st.m * 3.2) * s;
+            const col = st.t > 0.6 ? [255, 190, 110] : [190, 110, 160];
+            const gg = c.createRadialGradient(st.x * w, st.y * h, 0, st.x * w, st.y * h, r * 2.4);
+            gg.addColorStop(0, rgba(col, a)); gg.addColorStop(1, rgba(col, 0));
+            c.fillStyle = gg; c.beginPath(); c.arc(st.x * w, st.y * h, r * 2.4, 0, 7); c.fill();
+          });
+          const cx = w * 0.5, cy = h * 0.48;
+          /* The star at 3.4–4.6 µm stays steady (W1 essentially unchanged). */
+          const sg = c.createRadialGradient(cx, cy, 0, cx, cy, 30 * s);
+          sg.addColorStop(0, 'rgba(255,240,215,.95)'); sg.addColorStop(0.25, 'rgba(255,170,90,.55)'); sg.addColorStop(1, 'rgba(160,40,90,0)');
+          c.fillStyle = sg; c.beginPath(); c.arc(cx, cy, 30 * s, 0, 7); c.fill();
+          /* Warm-dust glow scaled to the measured W2 excess. */
+          if (ex > 0.005) {
+            const vg = veilGeometry(y, w, h), size = Math.max(w, h) * 1.05, rot = reduceMotion ? 0 : t * 0.00004;
+            const pulse = reduceMotion ? 1 : 0.92 + 0.08 * Math.sin(t * 0.0016);
+            const hr = (70 + 50 * ex) * s, halo = c.createRadialGradient(cx, cy, 0, cx, cy, hr);
+            halo.addColorStop(0, 'rgba(255,170,70,' + (0.55 * ex * pulse).toFixed(3) + ')');
+            halo.addColorStop(0.5, 'rgba(255,110,40,' + (0.22 * ex * pulse).toFixed(3) + ')');
+            halo.addColorStop(1, 'rgba(120,20,40,0)');
+            c.fillStyle = halo; c.beginPath(); c.arc(cx, cy, hr, 0, 7); c.fill();
+            c.save(); c.translate(lerp(vg.x, cx, 0.5), vg.y); c.rotate(rot);
+            c.globalAlpha = clamp(0.85 * ex * pulse, 0, 1); c.drawImage(TEX.ir1, -size / 2, -size / 2, size, size);
+            c.rotate(-rot * 2.3 + 0.8); c.globalAlpha = clamp(0.6 * ex, 0, 1); c.drawImage(TEX.ir2, -size * 0.42, -size * 0.42, size * 0.84, size * 0.84);
+            c.restore(); c.globalAlpha = 1;
+          }
+          c.globalCompositeOperation = 'source-over';
+          const sgn = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(0) + '%';
+          const pct = (ratio - 1) * 100;
+          if (y < W2_FIRST - 0.02) {
+            rIR.textContent = 'no data'; rIRSub.textContent = 'NEOWISE visits begin Apr 2014';
+            setFlag(fIR, 'Before infrared coverage');
+          } else if (y > W2_LAST + 0.02) {
+            rIR.textContent = sgn(pct); rIRSub.textContent = 'last average, Apr 2024';
+            setFlag(fIR, 'NEOWISE ended in 2024');
+          } else {
+            const nv = nearestW2(y), np = (nv.ratio - 1) * 100, ep = nv.ratio * nv.err * 0.921 * 100, od = dateOf(nv.y);
+            rIR.textContent = sgn(pct);
+            rIRSub.textContent = 'nearest visit ' + MON3[od.m] + ' ' + od.y + ': ' + sgn(np) + ' ± ' + ep.toFixed(0) + '%';
+            setFlag(fIR, '');
+          }
+        }
+
+        function tokens() {
+          const cs = getComputedStyle(root);
+          const v = (n, d) => cs.getPropertyValue(n).trim() || d;
+          return {
+            bg: v('--bg', '#fafafa'), bg2: v('--bg-secondary', '#f4f4f5'), text: v('--text', '#18181b'),
+            muted: v('--text-muted', '#71717a'), border: v('--border', '#e4e4e7'), accent: v('--accent', '#6366f1'),
+            font: cs.fontFamily || 'system-ui, sans-serif',
+          };
+        }
+
+        function drawStrip() {
+          const g = fit(strip), c = strip.getContext('2d'), w = g.w, h = g.h, d = g.d, T = tokens();
+          const narrow = w / d < 520;
+          const L = (narrow ? 46 : 60) * d, Rm = 12 * d, Tp = 14 * d, gap = 22 * d, B = 22 * d;
+          const hTop = (h - Tp - B - gap) * 0.6, hBot = (h - Tp - B - gap) * 0.4;
+          const x = (yv) => L + ((yv - SX0) / (SX1 - SX0)) * (w - L - Rm);
+          const yTop = (dm) => Tp + ((clamp(dm, -0.15, 3.6) + 0.15) / 3.75) * hTop;
+          const b0 = Tp + hTop + gap, PMAX = 50, PMIN = -30;
+          const yBot = (p) => b0 + ((PMAX - clamp(p, PMIN, PMAX)) / (PMAX - PMIN)) * hBot;
+          stripGeom = { L, Rm };
+
+          c.clearRect(0, 0, w, h);
+          c.fillStyle = T.bg; c.fillRect(0, 0, w, h);
+          c.font = 10.5 * d + 'px ' + T.font; c.textBaseline = 'middle';
+
+          /* Winter 2018–19 sampling gap. */
+          c.fillStyle = T.bg2;
+          c.fillRect(x(LAST_BASE), Tp, x(ONSET) - x(LAST_BASE), hTop);
+          c.fillRect(x(LAST_BASE), b0, x(ONSET) - x(LAST_BASE), hBot);
+
+          /* Year grid. */
+          const step = narrow ? 4 : 2;
+          for (let yr = 2010; yr <= 2026; yr += 2) {
+            const xx = x(yr);
+            c.strokeStyle = T.border; c.lineWidth = 1;
+            c.beginPath(); c.moveTo(xx, Tp); c.lineTo(xx, Tp + hTop); c.moveTo(xx, b0); c.lineTo(xx, b0 + hBot); c.stroke();
+            if ((yr - 2010) % step === 0) { c.fillStyle = T.muted; c.textAlign = 'center'; c.fillText(String(yr), xx, h - B / 2); }
+          }
+
+          /* Top panel: visible brightness as a fraction of normal. */
+          [[0, 'normal'], [0.753, '½'], [1.747, '⅕'], [2.5, '1/10'], [3.366, '1/22']].forEach((p) => {
+            const yy = yTop(p[0]);
+            c.strokeStyle = T.border; c.setLineDash(p[0] === 0 ? [3 * d, 3 * d] : []);
+            c.beginPath(); c.moveTo(L, yy); c.lineTo(w - Rm, yy); c.stroke(); c.setLineDash([]);
+            c.fillStyle = T.muted; c.textAlign = 'right'; c.fillText(p[1], L - 7 * d, yy);
+          });
+          c.save(); c.translate(11 * d, Tp + hTop / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillStyle = T.text;
+          c.fillText(narrow ? 'Visible' : 'Visible brightness', 0, 0); c.restore();
+
+          /* Interpolation trace (what the renders use). */
+          c.strokeStyle = T.muted; c.globalAlpha = 0.45; c.lineWidth = 1 * d; c.beginPath();
+          TRACK.forEach((p, i) => { const px = x(Math.max(p[0], SX0)), py = yTop(p[1]); if (i) c.lineTo(px, py); else c.moveTo(px, py); });
+          c.lineTo(x(LAST_OPT), yTop(TRACK[TRACK.length - 1][1])); c.stroke(); c.globalAlpha = 1;
+
+          /* Real optical points, survey identity by shape. */
+          MEAS.forEach((m) => {
+            const px = x(m.y), py = yTop(m.d), r = 2.7 * d;
+            c.fillStyle = T.text; c.strokeStyle = T.text; c.lineWidth = 1.4 * d; c.beginPath();
+            if (m.s.shape === 'ci') { c.arc(px, py, r, 0, 7); c.fill(); }
+            else if (m.s.shape === 'ring') { c.fillStyle = T.bg; c.arc(px, py, r, 0, 7); c.fill(); c.stroke(); }
+            else if (m.s.shape === 'sq') { c.rect(px - r, py - r, 2 * r, 2 * r); c.fill(); }
+            else if (m.s.shape === 'di') { c.moveTo(px, py - r * 1.35); c.lineTo(px + r * 1.35, py); c.lineTo(px, py + r * 1.35); c.lineTo(px - r * 1.35, py); c.closePath(); c.fill(); }
+            else { c.moveTo(px, py - r * 1.4); c.lineTo(px + r * 1.3, py + r); c.lineTo(px - r * 1.3, py + r); c.closePath(); c.fill(); }
+          });
+          c.fillStyle = T.muted; c.textAlign = 'right';
+          c.fillText(narrow ? 'gap' : '2018–19 gap', x(LAST_BASE) - 5 * d, yTop(2.0));
+
+          /* Bottom panel: W2 change vs. control stars. */
+          [[0, '0%'], [25, '+25%'], [-25, '−25%'], [50, '+50%']].forEach((p) => {
+            const yy = yBot(p[0]);
+            c.strokeStyle = T.border; c.lineWidth = 1; c.beginPath(); c.moveTo(L, yy); c.lineTo(w - Rm, yy); c.stroke();
+            c.fillStyle = T.muted; c.textAlign = 'right'; c.fillText(p[1], L - 7 * d, yy);
+          });
+          c.save(); c.translate(11 * d, b0 + hBot / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillStyle = T.text;
+          c.fillText('4.6 µm', 0, 0); c.restore();
+
+          const y23 = yBot(22.9);
+          c.strokeStyle = T.accent; c.globalAlpha = 0.7; c.setLineDash([5 * d, 4 * d]);
+          c.beginPath(); c.moveTo(x(2019.3), y23); c.lineTo(x(2024.3), y23); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+          c.fillStyle = T.muted; c.textAlign = 'left';
+          c.fillText(narrow ? '+23% avg' : '+23% average after the fade', x(2019.45), yBot(46.5));
+
+          W2.forEach((v) => {
+            const px = x(v.y), pc = (v.ratio - 1) * 100, e = v.ratio * v.err * 0.921 * 100;
+            c.strokeStyle = T.accent; c.globalAlpha = 0.45; c.lineWidth = 1.2 * d;
+            c.beginPath(); c.moveTo(px, yBot(pc - e)); c.lineTo(px, yBot(pc + e)); c.stroke(); c.globalAlpha = 1;
+            c.fillStyle = T.accent; c.beginPath(); c.arc(px, yBot(pc), 2.8 * d, 0, 7); c.fill();
+          });
+
+          /* Playhead. */
+          const px = x(state.year);
+          c.strokeStyle = T.text; c.lineWidth = 1.5 * d;
+          c.beginPath(); c.moveTo(px, Tp - 4 * d); c.lineTo(px, b0 + hBot + 2 * d); c.stroke();
+          c.fillStyle = T.text; c.beginPath(); c.moveTo(px - 5 * d, Tp - 6 * d); c.lineTo(px + 5 * d, Tp - 6 * d); c.lineTo(px, Tp); c.closePath(); c.fill();
+        }
+
+        function updateStatus() {
+          const y = state.year, o = dateOf(y);
+          yearLbl.textContent = MONTHS[o.m] + ' ' + o.y;
+          slider.setAttribute('aria-valuetext', MONTHS[o.m] + ' ' + o.y);
+          const nm = nearestMeas(y), m = nm.m;
+          const meas = '<strong>' + m.s.name + ' ' + m.s.band + ' = ' + m.mag.toFixed(2) + '</strong> on ' + fmtDay(m.y);
+          let msg;
+          if (nm.dist < 0.04) msg = 'Real measurement: ' + meas + '.';
+          else if (y > LAST_OPT) msg = 'Beyond the last measurement (' + meas + '). The 2026 state is unknown.';
+          else if (y > LAST_BASE && y < ONSET) msg = 'Nobody was looking: the fade began somewhere in this gap. Nearest: ' + meas + '.';
+          else msg = 'Between measurements. Nearest: ' + meas + '.';
+          statusEl.innerHTML = msg;
+          chips.forEach((ch) => ch.setAttribute('aria-pressed', String(Math.abs(parseFloat(ch.dataset.fsY) - y) < 0.004)));
+        }
+
+        function setYear(y, fromSlider) {
+          state.year = clamp(y, YMIN, YMAX);
+          if (!fromSlider) slider.value = String(state.year);
+          dirty = true; stripDirty = true;
+          updateStatus();
+        }
+
+        function setPlaying(p) {
+          state.playing = p;
+          playIcon.setAttribute('d', p ? 'M6 4.5h4v15H6zM14 4.5h4v15h-4z' : 'M7 4.5v15l13-7.5z');
+          playText.textContent = p ? 'Pause' : 'Play';
+          playBtn.setAttribute('aria-label', p ? 'Pause timeline' : 'Play timeline');
+        }
+
+        function drawAll(ts) {
+          drawEye(ts); drawIR(ts);
+          if (stripDirty) { drawStrip(); stripDirty = false; }
+          dirty = false;
+        }
+
+        function frame(ts) {
+          const dt = last ? Math.min(ts - last, 60) : 16; last = ts;
+          if (state.playing) {
+            const y = state.year, sp = y > 2018.7 && y < 2020.1 ? 0.32 : 1.05;
+            let ny = y + (sp * dt) / 1000;
+            if (ny >= YMAX) { ny = YMAX; setPlaying(false); }
+            setYear(ny);
+          }
+          if (visible && (dirty || !reduceMotion)) drawAll(ts);
+          raf = requestAnimationFrame(frame);
+        }
+
+        slider.addEventListener('input', () => { setPlaying(false); setYear(parseFloat(slider.value), true); });
+        playBtn.addEventListener('click', () => {
+          if (!state.playing && state.year >= YMAX - 0.01) setYear(YMIN);
+          setPlaying(!state.playing);
+        });
+        trueBtn.addEventListener('click', () => {
+          state.trueScale = !state.trueScale;
+          trueBtn.setAttribute('aria-pressed', String(state.trueScale));
+          dirty = true;
+        });
+        chips.forEach((ch) => ch.addEventListener('click', () => { setPlaying(false); setYear(parseFloat(ch.dataset.fsY)); }));
+
+        let drag = false;
+        const at = (e) => {
+          const r = strip.getBoundingClientRect(), d = strip.width / r.width, px = (e.clientX - r.left) * d;
+          const L = stripGeom ? stripGeom.L : 60 * d, R = stripGeom ? stripGeom.Rm : 12 * d;
+          setPlaying(false);
+          setYear(SX0 + ((px - L) / (strip.width - L - R)) * (SX1 - SX0));
+        };
+        strip.addEventListener('pointerdown', (e) => { drag = true; strip.setPointerCapture(e.pointerId); at(e); });
+        strip.addEventListener('pointermove', (e) => { if (drag) at(e); });
+        strip.addEventListener('pointerup', () => { drag = false; });
+        strip.addEventListener('pointercancel', () => { drag = false; });
+
+        const onResize = () => { dirty = true; stripDirty = true; };
+        window.addEventListener('resize', onResize);
+
+        let io = null;
+        if ('IntersectionObserver' in window) {
+          io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) { dirty = true; stripDirty = true; } }, { rootMargin: '100px' });
+          io.observe(root);
+        }
+        /* Redraw the token-coloured chart when the site theme toggles. */
+        const mo = new MutationObserver(() => { stripDirty = true; dirty = true; });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        window.__fadeSimCleanup = () => {
+          cancelAnimationFrame(raf); raf = 0;
+          state.playing = false;
+          window.removeEventListener('resize', onResize);
+          if (io) io.disconnect();
+          mo.disconnect();
+        };
+
+        setYear(2015.5);
+        drawAll(performance.now());
+        raf = requestAnimationFrame(frame);
+      }
+
+      window.__fadeSimInit = init;
+      window.__fadeSimTeardown = teardown;
+      if (!window.__fadeSimBound) {
+        window.__fadeSimBound = true;
+        document.addEventListener('astro:page-load', () => window.__fadeSimInit());
+        document.addEventListener('astro:before-swap', () => window.__fadeSimTeardown());
+      }
+      if (document.getElementById('fade-sim')) init();
+    })();
+  </script>
+</SlopArticle>

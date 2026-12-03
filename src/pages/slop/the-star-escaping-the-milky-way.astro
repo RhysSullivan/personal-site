@@ -1,0 +1,1188 @@
+---
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const SLUG = 'the-star-escaping-the-milky-way';
+const find = SPACE_FINDS.find((f) => f.slug === SLUG)!;
+const IMG = `/slop/${SLUG}`;
+---
+
+<SlopArticle
+  title={find.title}
+  description={find.summary}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug={`slop/${SLUG}`}
+>
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">+503 km/s</div>
+      <div class="slop-metric-lbl">Line-of-sight speed, all three DESI cameras</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">~710 km/s</div>
+      <div class="slop-metric-lbl">Speed through the Milky Way (~1.59 million mph)</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">516–597 km/s</div>
+      <div class="slop-metric-lbl">Escape speed at its position</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">86 visits</div>
+      <div class="slop-metric-lbl">Gaia brightness flat to &lt; 0.0037 mag</div>
+    </div>
+  </div>
+
+  <figure class="slop-fig hvs-portrait">
+    <img
+      src={`${IMG}/2305843022006328308_ls.jpg`}
+      alt="A single blue-green point of light at the center of a dark star field"
+      width="192"
+      height="192"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>
+      The star at the center, in the DESI Legacy Imaging Surveys (g, r, z). Magnitude 17.3, far too faint for the naked eye, and visually unremarkable.
+    </figcaption>
+  </figure>
+
+  <p>
+    At first glance, DESI 2305843022006328308 is an ordinary star. It is an
+    <button type="button" class="jargon" data-term="f-type">F-type star</button>, a little hotter and larger than the Sun at about 6,400–6,700 K, sitting roughly 20,000
+    <button type="button" class="jargon" data-term="light-year">light-years</button> away in the far northern sky. Its spectrum shows nothing unusual: hydrogen lines, calcium lines, magnesium lines, a clean fit to a normal star model.
+  </p>
+  <p>
+    Except every one of those lines is in the wrong place. All of them are shifted toward the red by the same amount, which means the star is moving away from us at about <strong>+500 km/s</strong>. Combined with its sideways drift measured by
+    <button type="button" class="jargon" data-term="gaia-dr4">Gaia DR4</button>, that puts its speed through the galaxy at about <strong>710 km/s, or roughly 1.59 million mph</strong>. The Milky Way's
+    <button type="button" class="jargon" data-term="escape-velocity">escape velocity</button> at its location is 516–597 km/s. If that speed is steady, this star is leaving the galaxy and is not coming back.
+  </p>
+
+  <h2>The same shift in all three cameras</h2>
+  <p>
+    <button type="button" class="jargon" data-term="desi">DESI</button> splits light from each of its 5,000 fibers into three separate cameras: blue, red and near-infrared. Each one has its own optics, detector and wavelength calibration. A single bad line, or a glitch in one camera, cannot fake the same velocity in all three.
+  </p>
+  <p>
+    DESI's two independent pipelines give <strong>+499.9 km/s</strong> and <strong>+503.5 ± 4.2 km/s</strong>. Measuring individual lines one camera at a time gives the same answer: H&beta; at +504 ± 21 km/s and the magnesium b triplet at +508 ± 15 km/s in the blue camera, H&alpha; at +517 ± 11 km/s in the red, and the calcium line near 8,498 &Aring; at +501 ± 20 km/s in the near-infrared. That is a textbook
+    <button type="button" class="jargon" data-term="doppler-shift">Doppler shift</button>: the shift in &aring;ngstr&ouml;ms grows in proportion to wavelength, exactly as it should for one object moving at one speed.
+  </p>
+  <p>
+    What if the wavelength scale itself were off? Earth's upper atmosphere glows faintly at precise, known wavelengths. That
+    <button type="button" class="jargon" data-term="airglow">airglow</button> falls into every fiber, including this star's, during the same 512-second exposure. Measured before the sky was subtracted, the airglow on the star's own fiber sits within <strong>11 km/s</strong> of zero: +3.7 km/s for oxygen at 5,577 &Aring;, +10.5 and +9.8 km/s for oxygen at 6,300 and 6,364 &Aring;, and +0.1 to +0.8 km/s for four near-infrared sky lines. Five neighboring sky-only fibers agree. A calibration error large enough to fake +500 km/s would have dragged the airglow with it.
+  </p>
+
+  <div class="slop-viz">
+    <p class="slop-viz-title">Three-camera Doppler ruler</p>
+    <p class="slop-viz-sub">
+      Each row is one DESI camera. Left: one of the star's absorption lines. Right: an airglow line from Earth's sky in the same fiber and the same exposure. Shifts use the measured values; line shapes are illustrative.
+    </p>
+    <canvas
+      id="hvs-doppler"
+      class="hvs-canvas hvs-canvas-doppler"
+      width="700"
+      height="440"
+      role="img"
+      aria-label="Three rows, one per DESI camera, comparing the star's shifted absorption line with an airglow line that stays at its laboratory wavelength"
+    ></canvas>
+    <div class="slop-controls" role="group" aria-label="Doppler ruler mode">
+      <button type="button" class="slop-btn" data-dop-mode="rest" aria-pressed="false">Rest-frame</button>
+      <button type="button" class="slop-btn" data-dop-mode="star" aria-pressed="true">This star (+503 km/s)</button>
+      <button type="button" class="slop-btn" data-dop-mode="broken" aria-pressed="false">Broken calibration</button>
+    </div>
+    <p id="hvs-dop-caption" class="slop-caption hvs-fixed-caption" aria-live="polite">
+      The star’s lines slide right by 8.2, 11.3 and 14.2 &Aring;, growing with wavelength as a Doppler shift should. Earth’s airglow in the same fiber stays within 11 km/s of zero.
+    </p>
+  </div>
+
+  <figure class="slop-fig">
+    <img
+      src={`${IMG}/multi_arm.png`}
+      alt="Grid of zoomed DESI spectrum panels, one per absorption line, each showing the dip sitting about +500 km/s redward of its laboratory wavelength"
+      width="3280"
+      height="1353"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Real DESI data, one panel per absorption line across the blue (B), red (R) and near-infrared (Z) cameras. Dotted lines mark where a motionless star's line would sit; each dip lands near the +500 km/s position instead. The two redder calcium blends overlap hydrogen lines and are only loosely constrained (&plusmn;214 and &plusmn;126 km/s).
+    </figcaption>
+  </figure>
+
+  <h2>Fast enough to leave</h2>
+  <p>
+    The Doppler shift only measures motion along our line of sight. Gaia DR4 supplies the sideways part: a
+    <button type="button" class="jargon" data-term="proper-motion">proper motion</button> of &minus;4.184 &plusmn; 0.024 and +4.022 &plusmn; 0.025 milliarcseconds per year. Combine the two at the estimated distance of 6.2
+    <button type="button" class="jargon" data-term="parsec">kiloparsecs</button>, remove the Sun's own motion around the galaxy, and the star is moving at <strong>710 km/s</strong> in the
+    <button type="button" class="jargon" data-term="galactic-frame">Galactic frame</button>, about 12.3 kpc (40,000 light-years) from the Galactic Center.
+  </p>
+  <p>
+    Escape velocity depends on how much mass the Milky Way has, most of it in its
+    <button type="button" class="jargon" data-term="dark-matter-halo">dark-matter halo</button>. In a standard model with a 10<sup>12</sup> M&#9737; halo, escape speed at the star's position is <strong>516 km/s</strong>. With a 60% heavier halo it is <strong>597 km/s</strong>. The star clears both. That makes it a
+    <button type="button" class="jargon" data-term="hypervelocity-star">hypervelocity star</button> candidate.
+  </p>
+
+  <div class="slop-viz">
+    <p class="slop-viz-title">Milky Way escape trajectory</p>
+    <p class="slop-viz-sub">
+      The path is integrated live in your browser through a disk + bulge + dark-halo model of the Milky Way, starting from today's measured position and velocity. <em>Compare speeds</em> launches three stars from the spot where this one crossed the disk, where escape speed is 561 km/s: one circling at the local 222 km/s, one kicked to 400 km/s, and this star (743 km/s there, slowing to 710 km/s today).
+    </p>
+    <canvas
+      id="hvs-orbit"
+      class="hvs-canvas hvs-canvas-orbit"
+      width="700"
+      height="350"
+      role="img"
+      aria-label="Top-down and edge-on views of the Milky Way showing the star's trajectory"
+    ></canvas>
+    <div class="slop-controls">
+      <div role="group" aria-label="Trajectory mode" class="hvs-group">
+        <button type="button" class="slop-btn" data-orbit-mode="journey" aria-pressed="true">This star's path</button>
+        <button type="button" class="slop-btn" data-orbit-mode="compare" aria-pressed="false">Compare speeds</button>
+      </div>
+      <button type="button" class="slop-btn hvs-play" id="hvs-play">Play</button>
+      <label class="slop-slider-wrap">
+        <span class="sr-only">Time</span>
+        <input id="hvs-time" type="range" min="-25" max="40" step="0.1" value="0" aria-label="Time in millions of years" />
+        <output id="hvs-time-out" class="hvs-time-out" for="hvs-time">Today</output>
+      </label>
+    </div>
+    <p id="hvs-orbit-readout" class="slop-caption hvs-fixed-caption hvs-readout" aria-live="off">&nbsp;</p>
+    <p class="slop-caption">
+      Grid squares are 10 kpc (32,600 light-years). The galaxy backdrop is Claude's impression; the trajectory is a physics calculation that assumes today's +503.5 km/s is the star's steady speed.
+    </p>
+  </div>
+
+  <p>
+    The exact distance is the shakiest input. Gaia's
+    <button type="button" class="jargon" data-term="parallax">parallax</button> is too small to measure well this far out, so the 6.2 kpc figure comes from the star's brightness, temperature and surface gravity (range 5.1–7.9 kpc). Gaia's own catalog estimate is 10.7 kpc. Luckily, the speed barely depends on it, because most of it comes from the Doppler shift. Anywhere from 2 to 10 kpc the star moves at <strong>689–744 km/s</strong>, and at Gaia's 10.7 kpc it is 751 km/s, above escape speed every time.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${IMG}/orbit_escape.png`}
+      alt="Left: the star's path rewound 35 million years for three assumed distances. Right: the star's speed versus assumed distance, above two escape-speed curves"
+      width="2520"
+      height="1113"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Left: the path rewound for three assumed distances; crosses mark where each crosses the disk. Right: the star's speed at every assumed distance from 2 to 11 kpc stays above the escape speed for both a standard and a heavier dark-matter halo.
+    </figcaption>
+  </figure>
+
+  <h3>Not thrown out by the central black hole</h3>
+  <p>
+    The textbook way to make a hypervelocity star is a close pass by
+    <button type="button" class="jargon" data-term="sgr-a">Sagittarius A*</button>, the black hole at the center of the Milky Way. This star doesn't trace back there. Rewind it and it crosses the disk <strong>17.0 million years ago, 7.6 kpc from the center</strong>, about as far out as the Sun. Across 150 million years of rewinding and every assumed distance from 2 to 10 kpc, it never comes within 7.1 kpc of the black hole.
+  </p>
+  <p>
+    Crossing the disk does not prove it was born there; it could have been passing through. Rewinding 166
+    <button type="button" class="jargon" data-term="globular-cluster">globular clusters</button> and the Large Magellanic Cloud in the same model finds no convincing source. The closest nominal miss is 0.33 kpc from &omega; Centauri at one assumed distance, widening to 1.3 kpc at the best distance. The LMC never comes within 27 kpc.
+  </p>
+
+  <h2>Not a hidden black-hole binary</h2>
+  <p>
+    A star in a tight binary swings back and forth. Catch it at the top of its swing and you could measure a huge speed that has nothing to do with escaping the galaxy. This star had one specific suspect. Its spectrum suggests it spins at about 153 km/s. If a dark partner of about 10 solar masses had locked that spin to a half-day orbit, the orbit would swing the star at roughly 500 km/s.
+  </p>
+  <p>
+    That scenario fails twice. First, geometry: spinning that fast in sync requires a radius of 1.62 solar radii, but the star's
+    <button type="button" class="jargon" data-term="roche-lobe">Roche lobe</button> in that system would be only 1.29. It would be spilling onto its partner. Second, brightness: a star squeezed that hard is stretched into an egg shape, and its brightness should rise and fall twice per orbit by about <strong>0.10
+    <button type="button" class="jargon" data-term="magnitude">magnitude</button></strong>, an easy 10% flicker.
+  </p>
+  <p>
+    Gaia looked <strong>86 times over 1,870 days</strong> and found a scatter of only 0.0085 mag. At the predicted 6-hour rhythm, the 95% upper limit on any flicker is <strong>0.0037 mag</strong>, about 27 times smaller than the prediction. Gaia's own catalog flags the star as non-variable. Zwicky Transient Facility images (12 green and 24 red measurements) show no repeating signal either. A weak 85-minute hint in Gaia turns up by chance in about 63% of shuffled trials, so it is noise.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${IMG}/photometry.png`}
+      alt="Four panels: Gaia DR4 brightness over five years, a period search with no standout peak, the data folded at 0.25 days showing a flat line, and a TESS image where the star is blended with neighbors"
+      width="2460"
+      height="1640"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Gaia DR4 photometry. Five years of brightness, flat to under 1%; a period search with no standout peak at the 0.25-day rhythm a black-hole binary predicts; the same data folded at that rhythm; and why TESS can't help here (its large pixels blend the star with a neighbor 19&Prime; away and a much brighter star 55&Prime; away).
+    </figcaption>
+  </figure>
+
+  <h2>Not in the literature yet</h2>
+  <p>
+    The SIMBAD database lists nothing within 5 arcseconds of this position. NASA's ADS finds no papers mentioning either catalog number or coordinate-style names, and five recent hypervelocity-star papers, including three DESI studies, don't contain either ID. The Li et al. LAMOST/Gaia high-velocity catalog and the Marchetti et al. Gaia hypervelocity lists have no counterpart. That makes it unpublished, though not necessarily undiscovered: unindexed supplementary tables and work in progress could include it.
+  </p>
+
+  <h2>Arguments against it &amp; caveats</h2>
+  <p>
+    <strong>There is only one spectrum.</strong> Everything above rests on a single 511.6-second DESI exposure taken on 2022 May 12. The flat Gaia light curve rules out the tight, synchronized half-day black-hole binary, but not a wider or eccentric orbit, where the star wouldn't be stretched or flicker yet could still have been caught near the peak of its swing. One snapshot can't tell those cases apart. A second ground-based spectrum taken days or weeks later can: if the speed is still about +500 km/s, a binary explanation becomes very hard to sustain. Several spectra on separate nights would be better still, since a single agreeing epoch could by chance catch an orbit at the same phase twice.
+  </p>
+  <p>
+    For the star to stay unbound at 6.2 kpc, its true average
+    <button type="button" class="jargon" data-term="systemic-velocity">systemic velocity</button> only needs to exceed +287 km/s in the standard halo, or +379 km/s in the heavier one. Gaia's own spectrograph did observe it, but at a signal-to-noise of 0.15 the star is too faint for a usable velocity. LAMOST and SDSS have no spectra. At magnitude 17.3 it is within reach of many mid-size telescopes.
+  </p>
+  <p>
+    <strong>The distance is model-dependent.</strong> The bias-corrected Gaia parallax is 0.096 &plusmn; 0.041 mas, only a 2.3&sigma; measurement. The 6.2 kpc estimate assumes a single star of 1.0–1.5 solar masses and uses DESI's surface gravity (log g = 4.18). Gaia's lower gravity (3.75) gives 10.1 kpc instead. The speed stays above escape speed across that range, but the timing of the disk crossing moves a lot: from 4.3 million years ago at 2 kpc to 38 million at 10.7 kpc.
+  </p>
+  <p>
+    <strong>Other limits.</strong> The galaxy model is static and ignores the LMC's pull on the Milky Way. X-ray catalog non-detections in eROSITA, XMM, Chandra and Swift are positional searches, not flux limits. TESS photometry is too blended to use. Novelty is only as good as the indexed literature.
+  </p>
+
+  <div class="slop-footnotes">
+    <details class="slop-details">
+      <summary>Per-line velocities</summary>
+      <div class="slop-details-body">
+        <p>
+          Blue camera: Ca II K +481 &plusmn; 26, H&delta; +551 &plusmn; 37, H&gamma; +486 &plusmn; 30, H&beta; +504 &plusmn; 21, Mg b +508 &plusmn; 15 km/s.
+          Red camera: H&alpha; +517 &plusmn; 11 km/s.
+          Near-infrared camera: Ca II 8498 + Paschen 16 +501 &plusmn; 20, Ca II 8542 + P15 +457 &plusmn; 214, Ca II 8662 + P13 +484 &plusmn; 126 km/s.
+          Each is a local continuum plus absorption-profile fit, with errors inflated where the fit is poorer than the noise.
+        </p>
+      </div>
+    </details>
+    <details class="slop-details">
+      <summary>Milky Way model</summary>
+      <div class="slop-details-body">
+        <p>
+          Miyamoto–Nagai disk (6.8 &times; 10<sup>10</sup> M&#9737;, a = 3.0 kpc, b = 0.28 kpc), Hernquist bulge (5 &times; 10<sup>9</sup> M&#9737;, a = 0.5 kpc) and NFW halo (M<sub>200</sub> = 10<sup>12</sup> M&#9737;, c = 10). The heavier comparison uses M<sub>200</sub> = 1.6 &times; 10<sup>12</sup> M&#9737;. Sun at 8.122 kpc moving at (12.9, 245.6, 7.78) km/s. Circular speed at the disk crossing is 222 km/s; escape speed there is 561 km/s.
+        </p>
+      </div>
+    </details>
+    <details class="slop-details">
+      <summary>Star properties</summary>
+      <div class="slop-details-body">
+        <p>
+          DESI spectral fit: 6,446 &plusmn; 63 K, log g = 4.18 &plusmn; 0.19,
+          <button type="button" class="jargon" data-term="metallicity">[Fe/H]</button> = &minus;0.38 &plusmn; 0.07. Gaia DR4: 6,366 K, log g = 3.75. Fit across Pan-STARRS, 2MASS and WISE: 6,671 &plusmn; 90 K. Gaia DR4 RUWE = 1.007, consistent with a single-source astrometric solution.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="slop-verify">
+    <p><strong>Verify it yourself</strong></p>
+    <p>
+      DESI <button type="button" class="slop-copy" data-copy="2305843022006328308">2305843022006328308</button>
+      &middot; Gaia DR3/DR4 <button type="button" class="slop-copy" data-copy="1717410430709663616">1717410430709663616</button>
+      &middot; RA/Dec <button type="button" class="slop-copy" data-copy="180.19617 +78.79471">180.19617 +78.79471</button>
+    </p>
+    <div class="slop-verify-links">
+      <a href="https://www.legacysurvey.org/viewer/desi-spectrum/dr1/targetid2305843022006328308" target="_blank" rel="noopener">DESI spectrum (Legacy Survey viewer)</a>
+      <a href="https://www.legacysurvey.org/viewer?ra=180.19617&dec=78.79471&layer=ls-dr10&zoom=15&mark=180.19617,78.79471" target="_blank" rel="noopener">Sky image</a>
+      <a href="https://simbad.cfa.harvard.edu/simbad/sim-coo?Coord=180.19617+78.79471&Radius=5&Radius.unit=arcsec" target="_blank" rel="noopener">SIMBAD (Harvard mirror)</a>
+      <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener">ESA Gaia Archive</a>
+      <a href="https://ui.adsabs.harvard.edu/search/q=full%3A%221717410430709663616%22" target="_blank" rel="noopener">NASA ADS</a>
+      <a href="https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/healpix/main/backup/122/12202/" target="_blank" rel="noopener">DESI DR1 files</a>
+    </div>
+  </div>
+
+  <style>
+    .hvs-portrait img {
+      width: 192px;
+      height: 192px;
+    }
+    .hvs-canvas {
+      width: 100%;
+      height: auto;
+    }
+    .hvs-canvas-orbit {
+      aspect-ratio: 2 / 1;
+    }
+    .hvs-canvas-doppler {
+      aspect-ratio: 700 / 440;
+    }
+    @media (max-width: 560px) {
+      .hvs-canvas-orbit {
+        aspect-ratio: 3 / 5;
+      }
+      .hvs-canvas-doppler {
+        aspect-ratio: 4 / 5;
+      }
+    }
+    .hvs-group {
+      display: inline-flex;
+      gap: 0.5rem;
+    }
+    .hvs-play {
+      min-width: 4.5rem;
+    }
+    .hvs-time-out {
+      display: inline-block;
+      min-width: 7.5em;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .hvs-fixed-caption {
+      min-height: 3em;
+    }
+    .hvs-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      window.__SLOP_GLOSSARY__ = {
+        desi: {
+          title: 'DESI',
+          icon: 'telescope',
+          body: 'The Dark Energy Spectroscopic Instrument on the 4-meter Mayall Telescope at Kitt Peak, Arizona. Robots position 5,000 optical fibers so it can record 5,000 spectra at once, each split into blue, red and near-infrared cameras.',
+          analogy: 'Five thousand straws, each sipping the light of one object at the same time.',
+        },
+        'f-type': {
+          title: 'F-type star',
+          icon: 'star',
+          body: 'A star a bit hotter, larger and whiter than the Sun, with a surface temperature of roughly 6,000–7,500 K. Common, long-lived and unremarkable on its own.',
+          analogy: 'The Sun’s slightly bigger, slightly brighter sibling.',
+        },
+        'galactic-frame': {
+          title: 'Galactic frame',
+          icon: 'galaxy',
+          body: 'Speeds measured relative to the Milky Way’s center rather than relative to us. The Sun itself orbits at about 245 km/s, so its motion is removed before comparing a star’s speed with escape velocity.',
+          analogy: 'Measuring a runner’s speed relative to the track, not relative to a moving train next to it.',
+        },
+        'dark-matter-halo': {
+          title: 'Dark-matter halo',
+          icon: 'gravity',
+          body: 'A huge, roughly spherical cloud of invisible matter surrounding the Milky Way. It holds most of the galaxy’s mass, about a trillion Suns, and sets how fast a star must move to escape.',
+          analogy: 'The bulk of an iceberg that sits below the waterline.',
+        },
+        'sgr-a': {
+          title: 'Sagittarius A*',
+          icon: 'gravity',
+          body: 'The four-million-solar-mass black hole at the center of the Milky Way. Most known hypervelocity stars were flung out when a binary star wandered too close to it.',
+          analogy: 'A gravitational slingshot at the galaxy’s hub.',
+        },
+        parallax: {
+          title: 'Parallax',
+          icon: 'ruler',
+          body: 'The tiny yearly back-and-forth shift in a star’s position as Earth orbits the Sun. Distance in kiloparsecs is 1 divided by the parallax in milliarcseconds, but only when the parallax is measured precisely.',
+          analogy: 'Hold up a finger and blink each eye in turn: nearer things jump more.',
+        },
+        'systemic-velocity': {
+          title: 'Systemic velocity',
+          icon: 'orbit',
+          body: 'A star’s average speed toward or away from us, after removing any back-and-forth swing from an orbiting partner. Only the systemic velocity counts toward escaping the galaxy.',
+          analogy: 'A boat’s speed down the river, ignoring how it rocks side to side.',
+        },
+        'globular-cluster': {
+          title: 'Globular cluster',
+          icon: 'star',
+          body: 'A dense, ancient ball of hundreds of thousands of stars orbiting the Milky Way. Close encounters inside them can kick stars out at high speed.',
+          analogy: 'A crowded old city where stars occasionally get shoved out of the door.',
+        },
+      };
+
+      const C_KMS = 299792.458;
+      const MPH = 2236.936;
+
+      function fmt(n, d) {
+        return n.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+      }
+      function signed(n, d) {
+        return (n < 0 ? '−' : '+') + fmt(Math.abs(n), d);
+      }
+      function clamp(x, a, b) {
+        return x < a ? a : x > b ? b : x;
+      }
+      function fitCanvas(cv) {
+        const r = cv.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(r.width));
+        const h = Math.max(1, Math.round(r.height));
+        const W = Math.round(w * dpr);
+        const H = Math.round(h * dpr);
+        if (cv.width !== W) cv.width = W;
+        if (cv.height !== H) cv.height = H;
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+      function mulberry(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const COL = {
+        bg: '#09090b',
+        panel: '#0f0f12',
+        grid: 'rgba(255,255,255,0.05)',
+        axis: '#3f3f46',
+        text: '#e4e4e7',
+        muted: '#a1a1aa',
+        faint: '#71717a',
+        star: '#fbbf24',
+        sky: '#5eead4',
+        disk: '#93c5fd',
+        mid: '#c4b5fd',
+        sun: '#fde68a',
+      };
+
+      /* ---------------- Milky Way model ---------------- */
+      const GG = 4.30091727e-6;
+      const CONV = 0.001022712165045695; // km/s -> kpc/Myr
+      function potAcc(x, y, z, M) {
+        const r = Math.sqrt(x * x + y * y + z * z);
+        const zz = Math.sqrt(z * z + 0.0784);
+        const B = 3 + zz;
+        const den = Math.sqrt(x * x + y * y + B * B);
+        const md = 6.8e10, mb = 5e9, a = 0.5;
+        const rs = 20.63 * Math.cbrt(M / 1e12);
+        const amp = (GG * M) / (Math.log(11) - 10 / 11);
+        const phi = (-GG * md) / den - (GG * mb) / (r + a) - (amp * Math.log1p(r / rs)) / r;
+        const fac = -((GG * mb) / ((r + a) * (r + a)) + (amp * (Math.log1p(r / rs) - r / (r + rs))) / (r * r)) / r;
+        const d3 = den * den * den;
+        return {
+          phi,
+          ax: x * fac - (GG * md * x) / d3,
+          ay: y * fac - (GG * md * y) / d3,
+          az: z * fac - (GG * md * B * z) / zz / d3,
+        };
+      }
+      function deriv(s) {
+        const a = potAcc(s[0], s[1], s[2], 1e12);
+        return [s[3] * CONV, s[4] * CONV, s[5] * CONV, a.ax * CONV, a.ay * CONV, a.az * CONV];
+      }
+      function rk4(s, dt) {
+        const k1 = deriv(s);
+        const s2 = s.map((v, i) => v + (dt / 2) * k1[i]);
+        const k2 = deriv(s2);
+        const s3 = s.map((v, i) => v + (dt / 2) * k2[i]);
+        const k3 = deriv(s3);
+        const s4 = s.map((v, i) => v + dt * k3[i]);
+        const k4 = deriv(s4);
+        return s.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+      }
+      function integrate(s0, T, dt, every) {
+        const n = Math.round(Math.abs(T) / dt);
+        const per = Math.round(every / dt);
+        const out = [s0.slice()];
+        let s = s0.slice();
+        const h = T < 0 ? -dt : dt;
+        for (let i = 1; i <= n; i++) {
+          s = rk4(s, h);
+          if (i % per === 0) out.push(s);
+        }
+        return out;
+      }
+      function vcirc(R) {
+        return Math.sqrt(-potAcc(R, 0, 0, 1e12).ax * R);
+      }
+      function vesc(x, y, z, M) {
+        return Math.sqrt(-2 * potAcc(x, y, z, M).phi);
+      }
+
+      let model = null;
+      function buildModel() {
+        if (model) return model;
+        // Today's Galactocentric state at the 6.22 kpc distance: DESI RV +503.49 km/s + Gaia DR4 proper motion.
+        const Y0 = [-10.99270367, 3.96007355, 3.85775701, -345.44108398, 585.76273728, 204.34786788];
+        const EVERY = 0.05;
+        const back = integrate(Y0, -25, 0.01, EVERY);
+        const fwd = integrate(Y0, 40, 0.01, EVERY);
+        const JT = [], JS = [];
+        for (let i = back.length - 1; i >= 1; i--) {
+          JT.push(-i * EVERY);
+          JS.push(back[i]);
+        }
+        for (let i = 0; i < fwd.length; i++) {
+          JT.push(i * EVERY);
+          JS.push(fwd[i]);
+        }
+        let TL = -17, SL = JS[0];
+        for (let i = 1; i < JT.length; i++) {
+          if (JT[i] <= 0 && JS[i - 1][2] < 0 && JS[i][2] >= 0) {
+            const f = -JS[i - 1][2] / (JS[i][2] - JS[i - 1][2]);
+            TL = JT[i - 1] + f * EVERY;
+            SL = JS[i - 1].map((v, k) => v + f * (JS[i][k] - v));
+          }
+        }
+        const RL = Math.hypot(SL[0], SL[1]);
+        const thL = Math.atan2(SL[1], SL[0]);
+        const VCL = vcirc(RL);
+        const OML = (VCL * CONV) / RL;
+        const OMSUN = (vcirc(8.122) * CONV) / 8.122;
+        const vL = Math.hypot(SL[3], SL[4], SL[5]);
+        const dir = [SL[3] / vL, SL[4] / vL, SL[5] / vL];
+        const uh = Math.hypot(dir[0], dir[1]);
+        const U = [dir[0] / uh, dir[1] / uh]; // in-plane direction for the edge-on view
+
+        const CT = 700, CE = 0.5;
+        const launch = (speed) => [SL[0], SL[1], SL[2], dir[0] * speed, dir[1] * speed, dir[2] * speed];
+        const tracks = [
+          { key: 'disk', label: fmt(VCL) + ' km/s · stays in the disk', col: COL.disk, circ: true },
+          { key: 'mid', label: '400 km/s · falls back', col: COL.mid, path: integrate(launch(400), CT, 0.05, CE) },
+          { key: 'ours', label: 'This star · 710 km/s today', col: COL.star, path: integrate(SL.slice(), CT, 0.05, CE) },
+        ];
+        model = { Y0, JT, JS, EVERY, TL, SL, RL, thL, VCL, OML, OMSUN, U, tracks, CT, CE };
+        return model;
+      }
+      function jstate(m, t) {
+        const u = (t - m.JT[0]) / m.EVERY;
+        const j = clamp(Math.floor(u), 0, m.JT.length - 2);
+        const f = clamp(u - j, 0, 1);
+        const a = m.JS[j], b = m.JS[j + 1];
+        return a.map((v, k) => v + f * (b[k] - v));
+      }
+      function cstate(m, tr, tau) {
+        if (tr.circ) {
+          const th = m.thL - m.OML * tau;
+          return [m.RL * Math.cos(th), m.RL * Math.sin(th), 0];
+        }
+        const u = tau / m.CE;
+        const j = clamp(Math.floor(u), 0, tr.path.length - 2);
+        const f = clamp(u - j, 0, 1);
+        const a = tr.path[j], b = tr.path[j + 1];
+        return a.map((v, k) => v + f * (b[k] - v));
+      }
+
+      /* ---------------- drawing helpers ---------------- */
+      function text(ctx, str, x, y, col, size, align, weight) {
+        ctx.font = (weight || 500) + ' ' + (size || 11) + 'px ' + FONT;
+        ctx.fillStyle = col;
+        ctx.textAlign = align || 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(str, x, y);
+      }
+      function dot(ctx, x, y, r, col, glow) {
+        if (glow) {
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r * glow);
+          g.addColorStop(0, col);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.35;
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r * glow, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function polyline(ctx, pts, proj, col, width, dash, alpha) {
+        if (pts.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = width;
+        ctx.globalAlpha = alpha == null ? 1 : alpha;
+        ctx.lineJoin = 'round';
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const q = proj(p);
+          if (i === 0) ctx.moveTo(q[0], q[1]);
+          else ctx.lineTo(q[0], q[1]);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Draws a marker at the panel edge when a point leaves the frame. Returns true if off-frame.
+      function edgeMarker(ctx, P, box, col, label) {
+        const { x0, y0, w, h } = box;
+        const pad = 10;
+        if (P[0] >= x0 + pad && P[0] <= x0 + w - pad && P[1] >= y0 + pad && P[1] <= y0 + h - pad) return false;
+        const cx = x0 + w / 2, cy = y0 + h / 2;
+        const dx = P[0] - cx, dy = P[1] - cy;
+        const s = Math.min((w / 2 - pad) / Math.abs(dx || 1e-9), (h / 2 - pad) / Math.abs(dy || 1e-9));
+        const ex = cx + dx * s, ey = cy + dy * s;
+        const ang = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.rotate(ang);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(4, 0);
+        ctx.lineTo(-5, -4.5);
+        ctx.lineTo(-5, 4.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        if (label) {
+          const lx = clamp(ex - Math.cos(ang) * 30, x0 + 30, x0 + w - 30);
+          const ly = clamp(ey - Math.sin(ang) * 18 + 4, y0 + 40, y0 + h - 26);
+          text(ctx, label, lx, ly, col, 10, 'center');
+        }
+        return true;
+      }
+
+      let FONT = 'system-ui, sans-serif';
+
+      function initHvs() {
+        const orbitCv = document.getElementById('hvs-orbit');
+        const dopCv = document.getElementById('hvs-doppler');
+        if (!orbitCv || !dopCv || orbitCv.dataset.ready) return;
+        if (window.__hvsCleanup) window.__hvsCleanup();
+        orbitCv.dataset.ready = '1';
+        FONT = getComputedStyle(document.body).fontFamily || FONT;
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let orbitRaf = 0;
+        let dopRaf = 0;
+        const cleanups = [];
+
+        /* ================= Simulation 1: escape trajectory ================= */
+        const m = buildModel();
+        const playBtn = document.getElementById('hvs-play');
+        const slider = document.getElementById('hvs-time');
+        const tOut = document.getElementById('hvs-time-out');
+        const readout = document.getElementById('hvs-orbit-readout');
+        const modeBtns = Array.from(document.querySelectorAll('[data-orbit-mode]'));
+        let omode = 'journey';
+        let tJ = 0;
+        let tC = 0;
+        let playing = false;
+        let lastTs = 0;
+
+        function curT() {
+          return omode === 'journey' ? tJ : tC;
+        }
+        function range() {
+          return omode === 'journey' ? [-25, 40] : [0, m.CT];
+        }
+
+        function drawGalaxyTop(ctx, cx, cy, s, rot) {
+          const R = 16 * s;
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+          g.addColorStop(0, 'rgba(255,236,200,0.55)');
+          g.addColorStop(0.12, 'rgba(230,214,190,0.22)');
+          g.addColorStop(0.5, 'rgba(150,165,210,0.10)');
+          g.addColorStop(1, 'rgba(120,140,200,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.strokeStyle = 'rgba(170,185,230,0.13)';
+          ctx.lineWidth = Math.max(1.5, 1.6 * s);
+          for (let arm = 0; arm < 2; arm++) {
+            ctx.beginPath();
+            for (let th = 0; th <= 3.2 * Math.PI; th += 0.05) {
+              const r = 2.2 * Math.exp(0.21 * th) * s;
+              if (r > R) break;
+              const a = th + arm * Math.PI;
+              const x = r * Math.cos(a), y = r * Math.sin(a);
+              if (th === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        function drawGalaxySide(ctx, cx, cy, s) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, 0.06);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 16 * s);
+          g.addColorStop(0, 'rgba(230,214,190,0.55)');
+          g.addColorStop(0.5, 'rgba(150,165,210,0.18)');
+          g.addColorStop(1, 'rgba(120,140,200,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, 16 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          const b = ctx.createRadialGradient(cx, cy, 0, cx, cy, 2.2 * s);
+          b.addColorStop(0, 'rgba(255,236,200,0.5)');
+          b.addColorStop(1, 'rgba(255,236,200,0)');
+          ctx.fillStyle = b;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2.2 * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        function drawGrid(ctx, box, cx, cy, s) {
+          ctx.strokeStyle = COL.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const step = 10 * s;
+          for (let x = cx % step; x < box.x0 + box.w; x += step) {
+            if (x < box.x0) continue;
+            ctx.moveTo(Math.round(x) + 0.5, box.y0);
+            ctx.lineTo(Math.round(x) + 0.5, box.y0 + box.h);
+          }
+          for (let y = box.y0 + ((cy - box.y0) % step); y < box.y0 + box.h; y += step) {
+            ctx.moveTo(box.x0, Math.round(y) + 0.5);
+            ctx.lineTo(box.x0 + box.w, Math.round(y) + 0.5);
+          }
+          ctx.stroke();
+        }
+
+        function drawOrbit() {
+          const { ctx, w, h } = fitCanvas(orbitCv);
+          ctx.fillStyle = COL.bg;
+          ctx.fillRect(0, 0, w, h);
+          const wide = w >= h;
+          const gap = 10;
+          const pw = wide ? (w - gap) / 2 : w;
+          const ph = wide ? h : (h - gap) / 2;
+          const boxes = [
+            { x0: 0, y0: 0, w: pw, h: ph, kind: 'top' },
+            { x0: wide ? pw + gap : 0, y0: wide ? 0 : ph + gap, w: pw, h: ph, kind: 'side' },
+          ];
+          const comp = omode === 'compare';
+          const t = curT();
+          const ext = comp ? 58 : 34; // kpc from center to panel edge
+          // In compare mode tau counts from the disk crossing; the Sun's clock runs from that moment.
+          const sunClock = comp ? m.TL + t : t;
+          const sunTh = Math.PI - m.OMSUN * sunClock;
+          const sunPos = [8.122 * Math.cos(sunTh), 8.122 * Math.sin(sunTh), 0.0208];
+
+          boxes.forEach((box) => {
+            const s = Math.min(box.w, box.h) / (2 * ext);
+            const cx = box.x0 + box.w / 2;
+            const cy = box.y0 + box.h / 2;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(box.x0, box.y0, box.w, box.h);
+            ctx.clip();
+            ctx.fillStyle = COL.panel;
+            ctx.fillRect(box.x0, box.y0, box.w, box.h);
+            drawGrid(ctx, box, cx, cy, s);
+            const proj =
+              box.kind === 'top'
+                ? (p) => [cx + p[0] * s, cy - p[1] * s]
+                : (p) => [cx + (p[0] * m.U[0] + p[1] * m.U[1]) * s, cy - p[2] * s];
+            if (box.kind === 'top') drawGalaxyTop(ctx, cx, cy, s, m.OMSUN * sunClock);
+            else drawGalaxySide(ctx, cx, cy, s);
+
+            dot(ctx, cx, cy, 2, '#ffffff', 4);
+
+            if (!comp) {
+              // whole computed path, faint; traveled part solid
+              polyline(ctx, m.JS, proj, COL.star, 1.2, [3, 4], 0.35);
+              const done = [];
+              for (let i = 0; i < m.JT.length && m.JT[i] <= t; i++) done.push(m.JS[i]);
+              const st = jstate(m, t);
+              done.push(st);
+              polyline(ctx, done, proj, COL.star, 2, null, 0.95);
+              // disk crossing marker
+              const X = proj(m.SL);
+              ctx.strokeStyle = COL.muted;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(X[0] - 4, X[1] - 4);
+              ctx.lineTo(X[0] + 4, X[1] + 4);
+              ctx.moveTo(X[0] + 4, X[1] - 4);
+              ctx.lineTo(X[0] - 4, X[1] + 4);
+              ctx.stroke();
+              // today marker
+              const T0 = proj(m.Y0);
+              ctx.strokeStyle = COL.text;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(T0[0], T0[1], 5.5, 0, Math.PI * 2);
+              ctx.stroke();
+              const S = proj(sunPos);
+              dot(ctx, S[0], S[1], 2.6, COL.sun, 3);
+              const P = proj(st);
+              if (!edgeMarker(ctx, P, box, COL.star, fmt(Math.hypot(st[0], st[1], st[2])) + ' kpc')) {
+                dot(ctx, P[0], P[1], 3.6, COL.star, 4);
+              }
+              if (box.kind === 'top') {
+                text(ctx, 'Sun', S[0] + 6, S[1] + 4, COL.sun, 10);
+                text(ctx, 'today', T0[0] + 8, T0[1] - 6, COL.text, 10);
+                text(ctx, 'disk crossing', X[0] + 7, X[1] + 12, COL.muted, 10);
+              }
+            } else {
+              const S = proj(sunPos);
+              dot(ctx, S[0], S[1], 2.4, COL.sun, 3);
+              m.tracks.forEach((tr) => {
+                const pts = [];
+                if (tr.circ) {
+                  const span = Math.min(t, (2 * Math.PI) / m.OML);
+                  for (let tt = Math.max(0, t - span); tt <= t; tt += 1) pts.push(cstate(m, tr, tt));
+                } else {
+                  const n = Math.floor(t / m.CE);
+                  for (let k = 0; k <= n; k++) pts.push(tr.path[k]);
+                }
+                const st = cstate(m, tr, t);
+                pts.push(st);
+                polyline(ctx, pts, proj, tr.col, 1.8, null, 0.9);
+                const P = proj(st);
+                if (!edgeMarker(ctx, P, box, tr.col, fmt(Math.hypot(st[0], st[1], st[2])) + ' kpc')) {
+                  dot(ctx, P[0], P[1], 3.2, tr.col, 4);
+                }
+              });
+            }
+
+            // panel label + scale bar
+            ctx.fillStyle = 'rgba(15,15,18,0.85)';
+            ctx.fillRect(box.x0 + 4, box.y0 + 4, 70, 20);
+            text(ctx, box.kind === 'top' ? 'Top-down' : 'Edge-on', box.x0 + 10, box.y0 + 18, COL.muted, 11, 'left', 600);
+            const sb = 10 * s;
+            const bx = box.x0 + 10, by = box.y0 + box.h - 12;
+            ctx.strokeStyle = COL.faint;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(bx, by - 3);
+            ctx.lineTo(bx, by);
+            ctx.lineTo(bx + sb, by);
+            ctx.lineTo(bx + sb, by - 3);
+            ctx.stroke();
+            text(ctx, '10 kpc', bx + sb + 6, by + 3, COL.faint, 10);
+            ctx.restore();
+          });
+
+          // compare legend (top-right of the first panel)
+          if (comp) {
+            const box = boxes[0];
+            let ly = box.y0 + 18;
+            m.tracks.forEach((tr) => {
+              const lx = box.x0 + box.w - 10;
+              text(ctx, tr.label, lx - 14, ly, COL.text, 10.5, 'right');
+              ctx.strokeStyle = tr.col;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(lx - 10, ly - 4);
+              ctx.lineTo(lx, ly - 4);
+              ctx.stroke();
+              ly += 15;
+            });
+          }
+
+          updateReadout();
+        }
+
+        function timeLabel() {
+          const t = curT();
+          if (omode === 'journey') {
+            if (Math.abs(t) < 0.05) return 'Today';
+            return signed(t, 1) + ' Myr';
+          }
+          return '+' + fmt(t) + ' Myr';
+        }
+        function updateReadout() {
+          tOut.textContent = timeLabel();
+          const t = curT();
+          if (omode === 'journey') {
+            const st = jstate(m, t);
+            const r = Math.hypot(st[0], st[1], st[2]);
+            const v = Math.hypot(st[3], st[4], st[5]);
+            const ve = vesc(st[0], st[1], st[2], 1e12);
+            const ve2 = vesc(st[0], st[1], st[2], 1.6e12);
+            readout.textContent =
+              fmt(r, 1) + ' kpc from the center · ' + fmt(v) + ' km/s (' + fmt(v * MPH / 1e6, 2) + ' million mph) · escape speed there ' + fmt(ve) + '–' + fmt(ve2) + ' km/s';
+          } else {
+            const parts = m.tracks.map((tr) => {
+              const st = cstate(m, tr, t);
+              return fmt(Math.hypot(st[0], st[1], st[2]), 1) + ' kpc';
+            });
+            readout.textContent =
+              'Distance from the center: ' + fmt(m.VCL) + ' km/s star ' + parts[0] + ' · 400 km/s star ' + parts[1] + ' · this star ' + parts[2];
+          }
+        }
+
+        function setT(v) {
+          const [lo, hi] = range();
+          v = clamp(v, lo, hi);
+          if (omode === 'journey') tJ = v;
+          else tC = v;
+          slider.value = String(v);
+        }
+        function stop() {
+          playing = false;
+          playBtn.textContent = 'Play';
+          if (orbitRaf) cancelAnimationFrame(orbitRaf);
+          orbitRaf = 0;
+        }
+        function frame(ts) {
+          if (!playing) return;
+          const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+          lastTs = ts;
+          const [lo, hi] = range();
+          const rate = omode === 'journey' ? 8 : 70; // Myr per second
+          const next = curT() + dt * rate;
+          setT(next);
+          drawOrbit();
+          if (next >= hi) {
+            stop();
+            return;
+          }
+          orbitRaf = requestAnimationFrame(frame);
+        }
+        let playedJourney = false;
+        function play() {
+          const [lo, hi] = range();
+          // First play of the journey rewinds to -25 Myr so the whole path is shown.
+          if (curT() >= hi - 1e-6 || (omode === 'journey' && !playedJourney)) setT(lo);
+          if (omode === 'journey') playedJourney = true;
+          playing = true;
+          lastTs = 0;
+          playBtn.textContent = 'Pause';
+          orbitRaf = requestAnimationFrame(frame);
+        }
+        function setMode(mode) {
+          stop();
+          omode = mode;
+          const [lo, hi] = range();
+          slider.min = String(lo);
+          slider.max = String(hi);
+          slider.step = mode === 'journey' ? '0.1' : '1';
+          slider.value = String(curT());
+          slider.setAttribute(
+            'aria-label',
+            mode === 'journey' ? 'Time in millions of years relative to today' : 'Millions of years since the disk crossing'
+          );
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.orbitMode === mode ? 'true' : 'false'));
+          drawOrbit();
+        }
+
+        playBtn.onclick = () => (playing ? stop() : play());
+        slider.oninput = () => {
+          stop();
+          setT(parseFloat(slider.value));
+          drawOrbit();
+        };
+        modeBtns.forEach((b) => (b.onclick = () => setMode(b.dataset.orbitMode)));
+
+        /* ================= Simulation 2: Doppler ruler ================= */
+        // Measured line centres (Å, vacuum) and airglow offsets (km/s) from the DESI exposure.
+        const CAMS = [
+          {
+            cam: 'Blue camera',
+            star: { name: 'Hβ', rest: 4862.683, v: 503.5, depth: 0.44, sig: 3.2 },
+            sky: { name: 'O I 5577 Å airglow', rest: 5578.887, off: 3.67 },
+          },
+          {
+            cam: 'Red camera',
+            star: { name: 'Hα', rest: 6564.614, v: 517.4, depth: 0.42, sig: 3.6 },
+            sky: { name: 'O I 6300 Å airglow', rest: 6302.046, off: 10.52 },
+          },
+          {
+            cam: 'Near-infrared camera',
+            star: { name: 'Ca II 8498 Å', rest: 8500.36, v: 501.1, depth: 0.22, sig: 2.2 },
+            sky: { name: 'OH 8401 Å airglow', rest: 8401.5, off: 0.19 },
+          },
+        ];
+        const dopCaption = document.getElementById('hvs-dop-caption');
+        const dopBtns = Array.from(document.querySelectorAll('[data-dop-mode]'));
+        const TARGET = {
+          rest: { star: 0, sky: 0 },
+          star: { star: 1, sky: 0 },
+          broken: { star: 1, sky: 1 },
+        };
+        const CAPTIONS = {
+          rest: 'A star at rest: every absorption line sits on its laboratory wavelength (dashed), and so does the airglow.',
+          star: 'The star’s lines slide right by 8.2, 11.3 and 14.2 Å, growing with wavelength as a Doppler shift should. Earth’s airglow in the same fiber stays within 11 km/s of zero.',
+          broken: 'If DESI’s wavelength scale were off, everything in the fiber would slide together, airglow included. In the real data the airglow stays put, so this didn’t happen.',
+        };
+        let dmode = 'star';
+        const cur = { star: 1, sky: 0 };
+
+        function drawPanel(ctx, x0, y0, w, h, cfg) {
+          const { l0, l1, rest, centre, prof, col, title, isSky, seed, shiftLabel } = cfg;
+          const X = (l) => x0 + ((l - l0) / (l1 - l0)) * w;
+          const top = y0 + 30, bot = y0 + h - 18;
+          const Y = (f) => bot - ((f - 0.05) / 1.1) * (bot - top);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x0, y0, w, h);
+          ctx.clip();
+          ctx.fillStyle = COL.panel;
+          ctx.fillRect(x0, y0, w, h);
+          // ticks every 10 Å
+          ctx.fillStyle = COL.faint;
+          ctx.font = '500 9.5px ' + FONT;
+          ctx.textAlign = 'center';
+          for (let L = Math.ceil(l0 / 10) * 10; L <= l1; L += 10) {
+            const xx = X(L);
+            ctx.fillRect(Math.round(xx), bot + 2, 1, 3);
+            if (L % 20 === 0 && xx > x0 + 18 && xx < x0 + w - 18) ctx.fillText(fmt(L), xx, bot + 14);
+          }
+          // lab wavelength
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = COL.faint;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(X(rest)) + 0.5, top - 2);
+          ctx.lineTo(Math.round(X(rest)) + 0.5, bot);
+          ctx.stroke();
+          ctx.restore();
+          // noisy pixels (0.8 Å, DESI-like)
+          const rnd = mulberry(seed);
+          ctx.strokeStyle = 'rgba(228,228,231,0.55)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          let first = true;
+          for (let l = l0; l <= l1; l += 0.8) {
+            const n = (rnd() + rnd() + rnd() - 1.5) * (isSky ? 0.018 : 0.035);
+            const yy = Y(prof(l) + n);
+            if (first) {
+              ctx.moveTo(X(l), yy);
+              first = false;
+            } else ctx.lineTo(X(l), yy);
+          }
+          ctx.stroke();
+          // model curve
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let l = l0, i = 0; l <= l1; l += 0.25, i++) {
+            const yy = Y(prof(l));
+            if (i === 0) ctx.moveTo(X(l), yy);
+            else ctx.lineTo(X(l), yy);
+          }
+          ctx.stroke();
+          // shift arrow
+          const d = centre - rest;
+          const ya = top + 2;
+          if (Math.abs(X(centre) - X(rest)) > 6) {
+            ctx.strokeStyle = col;
+            ctx.fillStyle = col;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(X(rest), ya);
+            ctx.lineTo(X(centre), ya);
+            ctx.stroke();
+            const dir = d > 0 ? 1 : -1;
+            ctx.beginPath();
+            ctx.moveTo(X(centre), ya);
+            ctx.lineTo(X(centre) - dir * 5, ya - 3.5);
+            ctx.lineTo(X(centre) - dir * 5, ya + 3.5);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+          text(ctx, title, x0 + 8, y0 + 15, COL.text, 10.5, 'left', 600);
+          text(ctx, shiftLabel, x0 + w - 8, y0 + 15, col, 10.5, 'right', 500);
+        }
+
+        function drawDoppler() {
+          const { ctx, w, h } = fitCanvas(dopCv);
+          ctx.fillStyle = COL.bg;
+          ctx.fillRect(0, 0, w, h);
+          const gapX = 8, gapY = 8, headH = 18;
+          const rowH = (h - headH - gapY * 2) / 3;
+          const pw = (w - gapX) / 2;
+          text(ctx, 'The star', pw / 2, 13, COL.star, 11, 'center', 600);
+          text(ctx, pw < 260 ? 'Earth’s airglow' : 'Earth’s airglow · same fiber, same exposure', pw + gapX + pw / 2, 13, COL.sky, 11, 'center', 600);
+          CAMS.forEach((c, i) => {
+            const y0 = headH + i * (rowH + gapY);
+            // Broken calibration: everything in the fiber slides by the same +503.5 km/s.
+            const vS = cur.star * (c.star.v + cur.sky * (503.5 - c.star.v));
+            const vK = c.sky.off + cur.sky * (503.5 - c.sky.off);
+            const cS = c.star.rest * (1 + vS / C_KMS);
+            const cK = c.sky.rest * (1 + vK / C_KMS);
+            const narrow = pw < 260;
+            drawPanel(ctx, 0, y0, pw, rowH, {
+              l0: c.star.rest - 18,
+              l1: c.star.rest + 34,
+              rest: c.star.rest,
+              centre: cS,
+              col: COL.star,
+              isSky: false,
+              seed: 11 + i,
+              title: (narrow ? '' : c.cam + ' · ') + c.star.name,
+              shiftLabel: Math.abs(vS) < 1 ? '0 km/s' : signed(vS) + ' km/s',
+              prof: (l) => {
+                const dd = (l - cS) / c.star.sig;
+                return 1 - c.star.depth * (0.7 * Math.exp(-0.5 * dd * dd) + 0.3 / (1 + dd * dd));
+              },
+            });
+            drawPanel(ctx, pw + gapX, y0, pw, rowH, {
+              l0: c.sky.rest - 26,
+              l1: c.sky.rest + 26,
+              rest: c.sky.rest,
+              centre: cK,
+              col: COL.sky,
+              isSky: true,
+              seed: 31 + i,
+              title: narrow ? c.sky.name.replace(' airglow', '') : c.sky.name,
+              shiftLabel: signed(vK, vK < 20 ? 1 : 0) + ' km/s',
+              prof: (l) => {
+                const dd = (l - cK) / 0.8;
+                return 0.2 + 0.8 * Math.exp(-0.5 * dd * dd);
+              },
+            });
+          });
+        }
+
+        function animateDoppler() {
+          if (dopRaf) cancelAnimationFrame(dopRaf);
+          const tgt = TARGET[dmode];
+          const step = () => {
+            const ds = tgt.star - cur.star, dk = tgt.sky - cur.sky;
+            if (reduceMotion || (Math.abs(ds) < 0.002 && Math.abs(dk) < 0.002)) {
+              cur.star = tgt.star;
+              cur.sky = tgt.sky;
+              dopRaf = 0;
+              drawDoppler();
+              return;
+            }
+            cur.star += ds * 0.14;
+            cur.sky += dk * 0.14;
+            drawDoppler();
+            dopRaf = requestAnimationFrame(step);
+          };
+          dopRaf = requestAnimationFrame(step);
+        }
+        dopBtns.forEach((b) => {
+          b.onclick = () => {
+            dmode = b.dataset.dopMode;
+            dopBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+            dopCaption.textContent = CAPTIONS[dmode];
+            animateDoppler();
+          };
+        });
+
+        /* ---------------- render now + on resize ---------------- */
+        drawOrbit();
+        drawDoppler();
+        let resizeRaf = 0;
+        const onResize = () => {
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = 0;
+            drawOrbit();
+            drawDoppler();
+          });
+        };
+        let ro = null;
+        if ('ResizeObserver' in window) {
+          ro = new ResizeObserver(onResize);
+          ro.observe(orbitCv);
+          ro.observe(dopCv);
+        } else {
+          window.addEventListener('resize', onResize);
+        }
+
+        cleanups.push(() => {
+          playing = false;
+          if (orbitRaf) cancelAnimationFrame(orbitRaf);
+          if (dopRaf) cancelAnimationFrame(dopRaf);
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          orbitRaf = dopRaf = resizeRaf = 0;
+          if (ro) ro.disconnect();
+          else window.removeEventListener('resize', onResize);
+          delete orbitCv.dataset.ready;
+        });
+        window.__hvsCleanup = () => {
+          cleanups.forEach((f) => f());
+          window.__hvsCleanup = null;
+        };
+      }
+
+      window.__hvsInit = initHvs;
+      if (!window.__hvsBound) {
+        window.__hvsBound = true;
+        document.addEventListener('astro:page-load', () => window.__hvsInit && window.__hvsInit());
+        document.addEventListener('astro:before-swap', () => window.__hvsCleanup && window.__hvsCleanup());
+      }
+      if (document.readyState !== 'loading') initHvs();
+    })();
+  </script>
+</SlopArticle>

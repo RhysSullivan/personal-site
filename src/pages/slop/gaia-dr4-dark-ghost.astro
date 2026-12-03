@@ -1,0 +1,1118 @@
+---
+import SlopArticle from '../../components/slop/SlopArticle.astro';
+import { SPACE_FINDS } from '../../data/slop-space';
+
+const find = SPACE_FINDS.find((f) => f.slug === 'gaia-dr4-dark-ghost') ?? SPACE_FINDS[4];
+const IMG = '/slop/gaia-dr4-dark-ghost';
+const SOURCE_ID = '5805568321200905728';
+const RA = '249.02004';
+const DEC = '-73.64683';
+const COORD_Q = `${RA}%20${DEC}`;
+---
+
+<SlopArticle
+  title={find.title}
+  description={find.summary}
+  date={find.date}
+  objectId={find.objectId}
+  distance={find.distance}
+  confidence={find.confidence}
+  confidenceLabel={find.confidenceLabel}
+  ogSlug={`slop/${find.slug}`}
+>
+  <p>
+    About 3,700 <button type="button" class="jargon" data-term="light-year">light-years</button> away, in the far-southern
+    constellation Apus, a star a little warmer than the Sun is being swung around a lopsided ellipse by something that
+    gives off no light we can detect. The star, <strong>Gaia DR4 5805568321200905728</strong> (J1636−7338 for short),
+    has about 1.15 <button type="button" class="jargon" data-term="solar-mass">solar masses</button> and a surface
+    temperature near 6,200 K. Every 1,224 days it completes an orbit around a partner of about
+    <strong>1.78 solar masses</strong>.
+  </p>
+  <p>
+    That mass is the interesting part. It is too heavy for a single
+    <button type="button" class="jargon" data-term="white-dwarf">white dwarf</button>, which can't exceed about
+    1.4 solar masses, and far too dark to be an ordinary star. That leaves two readings. It could be a
+    <strong>dormant <button type="button" class="jargon" data-term="neutron-star">neutron star</button></strong>: a
+    collapsed stellar core the size of a city, sitting quietly and not feeding on anything. Or it could be a
+    <strong>cool pair of white dwarfs</strong> orbiting each other so tightly that from here they pull like a single object.
+  </p>
+
+  <div class="slop-metrics">
+    <div>
+      <div class="slop-metric-val">1.78 M☉</div>
+      <div class="slop-metric-lbl">dark partner (1.42–1.97 range)</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">1,224 days</div>
+      <div class="slop-metric-lbl">orbit, eccentricity 0.711</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">p = 0.0005</div>
+      <div class="slop-metric-lbl">54 Gaia spectra track the orbit</div>
+    </div>
+    <div>
+      <div class="slop-metric-val">FUV &gt; 22.0</div>
+      <div class="slop-metric-lbl">no hot white-dwarf glow</div>
+    </div>
+  </div>
+
+  <h2>A star pulled by something unseen</h2>
+  <p>
+    <button type="button" class="jargon" data-term="gaia-dr4">Gaia DR4</button> measured this star's position
+    112 times over five and a half years. Take out its steady drift across the sky and the yearly
+    <button type="button" class="jargon" data-term="parallax">parallax</button> wobble from Earth's own orbit, and a
+    small, lopsided ellipse is left over. It is about 2.6 milliarcseconds end to end, the width of a coin seen from
+    nearly 2,000 km away. The orbit reproduces those positions to within 0.07 milliarcseconds. A single star moving in a
+    straight line misses them by 0.70, ten times worse.
+  </p>
+  <p>
+    The orbit is very stretched
+    (<button type="button" class="jargon" data-term="eccentricity">eccentricity</button> 0.711). From Kepler's third law
+    and the two masses, the pair averages about 3.2 AU apart. At
+    <button type="button" class="jargon" data-term="periastron">closest approach</button> they are only about 0.93 AU apart,
+    closer than Earth is to the Sun. At their farthest they are 5.5 AU apart, beyond Jupiter's distance. Because the dark
+    partner is the heavier of the two, the visible star swings around the wider ellipse.
+  </p>
+  <p>
+    The size of the wobble, the distance, and the period together give the partner's mass:
+    <strong>1.78 M☉</strong>, or 1.42–1.97 M☉ across every model of the visible star that fits its light. An ordinary star
+    that heavy would be several times brighter than its partner and would dominate the system's light. The wobble rules
+    that out on its own terms. Light from a partner drags the measured
+    <button type="button" class="jargon" data-term="photocentre">photocentre</button> back toward the middle and shrinks the
+    wobble. The observed wobble corresponds to a
+    <button type="button" class="jargon" data-term="amrf">mass-ratio statistic</button> of 0.83, and the most any pair of
+    ordinary stars could produce here is 0.57.
+  </p>
+
+  <figure class="slop-viz">
+    <p class="slop-viz-title">The 1,224-day orbit</p>
+    <p class="slop-viz-sub">Claude's impression, drawn to scale from the Gaia orbit. Switch the partner and watch what changes.</p>
+    <canvas
+      id="ghost-orbit"
+      class="ghost-canvas ghost-canvas-orbit"
+      width="640"
+      height="440"
+      role="img"
+      aria-label="Animated orbit of a 1.15 solar-mass star and a 1.78 solar-mass dark partner, with its velocity curve and shifting calcium absorption lines"
+    ></canvas>
+    <div class="slop-controls">
+      <button type="button" class="slop-btn" data-ghost-mode="ns" aria-pressed="true">If neutron star</button>
+      <button type="button" class="slop-btn" data-ghost-mode="wd" aria-pressed="false">If white dwarf pair</button>
+      <button type="button" class="slop-btn ghost-play" id="ghost-play">Pause</button>
+      <label class="slop-slider-wrap">
+        Speed
+        <input id="ghost-speed" type="range" min="0.25" max="3" step="0.25" value="1" aria-label="Animation speed" />
+        <span id="ghost-speed-val" class="ghost-speed-val">1×</span>
+      </label>
+    </div>
+    <figcaption class="slop-caption">
+      Seen face-on, with Earth toward the bottom of the frame. Gold: the 1.15 M☉ star. Dashed circle: the size of Earth's
+      orbit. The middle strip shows the star's velocity along our line of sight (red is moving away). The bottom strip shows
+      its three calcium lines sliding against their rest positions (white ticks), with the shift exaggerated 5×. The orbit
+      is identical for either partner, which is exactly why this case is hard to settle.
+    </figcaption>
+  </figure>
+
+  <h2>Gaia's spectra show the same orbit</h2>
+  <p>
+    Positions on the sky can't tell which way the star is moving along our line of sight. Two mirror-image orientations
+    fit equally well. Gaia also recorded 54 spectra of the star's
+    <button type="button" class="jargon" data-term="calcium-triplet">calcium triplet</button>, three absorption lines
+    in near-infrared light. Each spectrum is faint and noisy. If the orbit is real, though, all three lines should move
+    together with it: <button type="button" class="jargon" data-term="doppler-shift">blueshifted</button> when the orbit
+    says the star is coming toward us and redshifted when it is moving away.
+  </p>
+  <p>
+    They do. Fitted against the motion the orbit predicts, all three calcium lines independently prefer the same
+    orientation, and so does each half of the data taken separately. The orbit predicts a velocity swing of 23.4 km/s.
+    The spectra prefer about 30 km/s, with a typical range of 28–36. To test whether this could be chance, the observing
+    dates were shuffled 1,999 times to break any link with the orbit. None of the shuffles fit as well as the real data:
+    <button type="button" class="jargon" data-term="p-value">p = 0.0005</button>, the smallest value this test can
+    return. Seven candidates were tested this way, so the
+    <button type="button" class="jargon" data-term="trials-factor">corrected</button> value is
+    <strong>p = 0.0035</strong>.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${IMG}/spectroscopic-test.png`}
+      alt="Calcium-triplet velocities from three groups of orbital phases for J1358+0838 (left) and J1636−7338 (right), compared with the astrometric prediction and a constant velocity"
+      width="1974"
+      height="903"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Calcium-triplet velocities from groups of Gaia spectra, sorted by where the star was in its orbit. Right:
+      J1636−7338. The points rise along the slope the orbit predicts (solid line) instead of staying flat (dotted line). Left:
+      the runner-up, J1358+0838, covered in the caveats below. Bars span the bootstrap 16th–84th percentiles.
+    </figcaption>
+  </figure>
+
+  <h2>No hot companion in the ultraviolet</h2>
+  <p>
+    White dwarfs are born extremely hot and stay bright in
+    <button type="button" class="jargon" data-term="ultraviolet">ultraviolet</button> light for a long time, so the
+    next check was GALEX. In near-ultraviolet, GALEX measured
+    <strong><button type="button" class="jargon" data-term="magnitude">NUV</button> = 19.42 ± 0.08</strong>. The visible
+    star alone predicts 18.4–20.1, so no extra light is needed. In far-ultraviolet GALEX saw nothing, down to
+    <strong>FUV &gt; 22.0</strong>. At this star's distance and with its light dust, a single white dwarf hotter than about
+    20,300 K would have shown up. So would two white dwarfs each hotter than about 17,600 K.
+  </p>
+  <p>
+    The X-ray and radio catalogs checked show nothing at this position either. Not every survey covers this part of the
+    sky, and a dormant neutron star wouldn't be expected to show up in them anyway.
+  </p>
+
+  <figure class="slop-fig">
+    <img
+      src={`${IMG}/j1636-evidence.png`}
+      alt="Four-panel evidence figure for J1636−7338: broadband photometry, fitted photocentre orbit, astrometric RV prediction, and a DSS2 red image"
+      width="2163"
+      height="1701"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      J1636−7338 at a glance. Top left: the star's light from ultraviolet to infrared, matched by a single ~6,200 K star
+      (red dashes). The arrow at far left is the GALEX far-ultraviolet limit. Top right: the fitted orbit on the sky, in
+      milliarcseconds. Bottom left: the line-of-sight velocity predicted for each of the two possible orientations.
+      Bottom right: a 50″ Digitized Sky Survey image centred on the star.
+    </figcaption>
+  </figure>
+
+  <h2>Neutron star or two white dwarfs?</h2>
+  <p>
+    Both fit. Neutron stars usually have 1.2–2.2 solar masses, and the 1.42–1.97 M☉ estimate falls inside that range. A
+    dormant neutron star doesn't pulse in our direction and doesn't pull gas from its partner, so it gives off almost
+    nothing. Measuring its pull on a companion like this is one of the very few ways to find one. Only a couple of dozen
+    candidates of this kind are known, most of them from the previous Gaia release.
+  </p>
+  <p>
+    The alternative is two white dwarfs of roughly 0.9 M☉ each, cool enough to stay under the far-ultraviolet limit and
+    close enough to each other to pull on the star as one body. Positions on the sky can't count dark objects: a tight
+    pair pulls exactly like a single body of the same total mass. The two options differ mostly in size.
+  </p>
+
+  <figure class="slop-viz">
+    <p class="slop-viz-title">How small is the dark partner?</p>
+    <p class="slop-viz-sub">Zoom from the host star down to a neutron star, all at true relative scale.</p>
+    <canvas
+      id="ghost-scale"
+      class="ghost-canvas ghost-canvas-scale"
+      width="640"
+      height="360"
+      role="img"
+      aria-label="Scale comparison of the host star, Earth, a white dwarf, and a neutron star"
+    ></canvas>
+    <div class="slop-controls">
+      <button type="button" class="slop-btn" data-ghost-zoom="star" aria-pressed="true">Host star</button>
+      <button type="button" class="slop-btn" data-ghost-zoom="pair" aria-pressed="false">Earth &amp; white dwarf</button>
+      <button type="button" class="slop-btn" data-ghost-zoom="ns" aria-pressed="false">Neutron star</button>
+      <label class="slop-slider-wrap">
+        Zoom
+        <input id="ghost-zoom" type="range" min="0" max="1000" step="1" value="0" aria-label="Zoom level" />
+      </label>
+    </div>
+    <p class="slop-caption ghost-readout" id="ghost-zoom-readout" aria-live="polite">
+      Host star: about 1.06 times the Sun's width (~1.5 million km across) and 1.15 times its mass.
+    </p>
+  </figure>
+
+  <h2>What would settle it</h2>
+  <ul>
+    <li>
+      <strong>Precise velocities.</strong> A handful of high-resolution spectra from a large southern telescope would
+      measure the velocity swing to about 1 km/s and confirm the mass without relying on Gaia. The most useful time is
+      around closest approach, when the star's velocity changes by nearly 50 km/s in about four months.
+    </li>
+    <li>
+      <strong>Deep ultraviolet imaging.</strong> A far-ultraviolet image from Hubble could find two cool white dwarfs
+      that are too faint for GALEX, or rule them out.
+    </li>
+    <li>
+      <strong>Pulsar and X-ray searches.</strong> A dormant neutron star probably won't show up, but a short radio or
+      X-ray observation is cheap, and a detection would settle the question immediately.
+    </li>
+  </ul>
+
+  <div class="slop-verify">
+    <p><strong>Verify it yourself</strong></p>
+    <p>
+      Gaia DR4 source
+      <button type="button" class="slop-copy" data-copy={SOURCE_ID}>{SOURCE_ID}</button>
+      at RA/Dec
+      <button type="button" class="slop-copy" data-copy={`${RA} ${DEC}`}>{RA} {DEC}</button>
+      (J163604.81−733848.6).
+    </p>
+    <p>
+      At declination −73.6° the star never rises for observers north of about 16°N, so follow-up has to come from the
+      south. VLT and Magellan in Chile, SOAR on Cerro Pachón, and SALT in South Africa can all reach it.
+    </p>
+    <div class="slop-verify-links">
+      <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener">ESA Gaia archive</a>
+      <a href={`https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=${RA}+${DEC}&Radius=10&Radius.unit=arcsec`} target="_blank" rel="noopener">SIMBAD</a>
+      <a href={`https://vizier.cds.unistra.fr/viz-bin/VizieR-4?-c=${COORD_Q}&-c.rs=10`} target="_blank" rel="noopener">VizieR</a>
+      <a href={`https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=${COORD_Q}`} target="_blank" rel="noopener">MAST (GALEX)</a>
+      <a href={`https://aladin.cds.unistra.fr/AladinLite/?target=${COORD_Q}&fov=0.05`} target="_blank" rel="noopener">Aladin sky view</a>
+    </div>
+  </div>
+
+  <h2>Arguments against it &amp; caveats</h2>
+
+  <details class="slop-details">
+    <summary>It may be two cool white dwarfs, not a neutron star</summary>
+    <div class="slop-details-body">
+      <p>
+        This is the main open question. Gaia's positions measure only the total mass of the dark partner. The far-ultraviolet
+        limit rules out <em>hot</em> white dwarfs, but two white dwarfs of about 0.9 M☉ each, cooler than ~17,600 K, would
+        slip under it easily. Those limits also assume a white-dwarf radius, an atmosphere model, and an amount of dust,
+        and each of those shifts them.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The velocity signal is real but rough</summary>
+    <div class="slop-details-body">
+      <p>
+        Gaia's individual spectra of a star this faint are noisy. The fitted swing of ~30 km/s is close to the 23.4 km/s
+        the orbit predicts, but the bootstrap's 2.5th percentile reaches the opposite sign, so the exact amplitude is
+        uncertain. The p-value comes from a shuffle test that assumes observing groups are interchangeable. It measures
+        whether the spectra follow the orbit's timing, not the full uncertainty in the velocity.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The mass depends on a model of the visible star</summary>
+    <div class="slop-details-body">
+      <p>
+        The 1.78 M☉ figure depends on the visible star's mass (1.15 M☉ from fitting its colours) and on a small published
+        correction to Gaia's parallax. Across all acceptable star models the range is 1.42–1.97 M☉, so the low end is barely
+        above the 1.4 M☉ <button type="button" class="jargon" data-term="chandrasekhar">white-dwarf limit</button>. A model
+        where the visible light comes from two identical stars is only weakly disfavoured (Δχ² ≈ 3), and that would change
+        the mass bookkeeping. Without the parallax correction, the star sits closer to ~4,000 light-years away.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The orbit and the spectra both come from Gaia</summary>
+    <div class="slop-details-body">
+      <p>
+        The orbit was fitted using no velocity data, and Gaia's position measurements reproduce it cleanly. The calcium-line
+        test is a separate kind of measurement, but it comes from the same spacecraft. No other survey has spectra of this
+        star: DESI, SDSS, LAMOST, GALAH, RAVE and APOGEE returned nothing within 5″. An independent velocity from a ground-based
+        telescope is the missing piece.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Silence in X-ray and radio proves little</summary>
+    <div class="slop-details-body">
+      <p>
+        No counterparts turned up in eRASS1, 4XMM, Chandra, Swift 2SXPS, VLASS, FIRST, NVSS or SUMSS, but several of these
+        don't cover this part of the sky, and an empty catalog search gives no real flux limit. It can't rule out a faint
+        pulsar.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Has anyone reported it already?</summary>
+    <div class="slop-details-body">
+      <p>
+        It doesn't appear in the official DR4 black-hole table, the RV-constrained orbit tables, or 19 compact-object and
+        binary papers from the DR4 release window. Those searches cover only what was public and indexed on December 3,
+        2026, so this isn't a firm claim of priority.
+      </p>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>The runner-up: J1358+0838</summary>
+    <div class="slop-details-body">
+      <p>
+        Gaia DR4 3723361785181985280 is a cooler 0.73 M☉ star with a 1.67 M☉ dark partner (1.52–1.81) in a 648-day orbit
+        (eccentricity 0.274). Its calcium lines also follow the orbit: about −20 km/s against −23.4 predicted, p = 0.0010, or
+        0.007 after correcting for seven candidates. But one of its three lines disagrees with the other two, and GALEX never
+        observed its position, so there is no ultraviolet check for a hot white dwarf. It stays on the watch list.
+      </p>
+      <figure class="slop-fig">
+        <img
+          src={`${IMG}/j1358-evidence.png`}
+          alt="Four-panel evidence figure for J1358+0838: photometry, photocentre orbit, RV prediction, and DSS2 image"
+          width="2163"
+          height="1701"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>J1358+0838: the star's light, its orbit on the sky, the predicted velocities, and a DSS2 image.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>Why J1057−6354 was set aside</summary>
+    <div class="slop-details-body">
+      <p>
+        On paper, Gaia DR4 5241215013019699712 looked more exciting, with a ~2.8 M☉ dark partner in the gap between neutron
+        stars and black holes. But its visible star is hot (~10,500 K) and measured in only six photometric bands, so its mass
+        could be anywhere from about 1.8 to 7 M☉. In at least one allowed model, a pair of ordinary stars reproduces the
+        observed wobble (0.537 against a ceiling of 0.548). Its calcium-line test was inconclusive (p ≈ 0.18). Nothing here
+        disproves its orbit, but it can no longer be called a solid mass-gap object.
+      </p>
+      <figure class="slop-fig">
+        <img
+          src={`${IMG}/j1057-evidence.png`}
+          alt="Four-panel evidence figure for J1057−6354: photometry, photocentre orbit, RV prediction, and DSS2 image"
+          width="2163"
+          height="1701"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>J1057−6354: the same four panels. With only six photometric bands, the star itself is poorly pinned down.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="slop-details">
+    <summary>How this star was picked</summary>
+    <div class="slop-details-body">
+      <p>
+        The search started from about 4.4 million Gaia DR4 mass solutions and kept systems where only a dark partner above
+        ~1.3 M☉ fits. It then dropped known black holes, short periods that are prone to false signals, poor orbits, and stars
+        with suspect photometry or infrared excess. Seven candidates got detailed follow-up, and J1636−7338 is the only one that
+        passed every check.
+      </p>
+      <figure class="slop-fig">
+        <img
+          src={`${IMG}/m2-vs-period.png`}
+          alt="Dark-companion mass versus orbital period for Gaia DR4 non-single-star solutions, with the final shortlist circled"
+          width="1125"
+          height="780"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Dark-partner mass against orbital period across Gaia DR4. The shortlist (circled) sits just above the 1.4 M☉ white-dwarf limit, well below the black holes (crosses).</figcaption>
+      </figure>
+      <figure class="slop-fig">
+        <img
+          src={`${IMG}/funnel.png`}
+          alt="Selection funnel from 4.36 million Gaia DR4 mass solutions down to a nine-object shortlist"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Each cut, from 4.36 million mass solutions down to the shortlist.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <style>
+    .ghost-canvas {
+      width: 100%;
+      height: auto;
+    }
+    .ghost-canvas-orbit {
+      max-width: 640px;
+      aspect-ratio: 640 / 440;
+    }
+    .ghost-canvas-scale {
+      max-width: 640px;
+      aspect-ratio: 640 / 360;
+    }
+    .ghost-play {
+      min-width: 4.75rem;
+    }
+    .ghost-speed-val {
+      display: inline-block;
+      min-width: 2.4em;
+      text-align: left;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .ghost-readout {
+      min-height: 3em;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const GLOSSARY = {
+        'solar-mass': {
+          title: 'Solar mass (M☉)',
+          icon: 'star',
+          body: 'Astronomers weigh stars in units of the Sun’s mass, about 2 × 10³⁰ kg, or 333,000 Earths.',
+          analogy: 'A 1.78 M☉ partner outweighs the Sun by nearly 80%.',
+        },
+        parallax: {
+          title: 'Parallax',
+          icon: 'ruler',
+          body: 'The small yearly back-and-forth shift of a star caused by Earth circling the Sun. The smaller the shift, the farther away the star. This one shifts by about 0.88 milliarcseconds.',
+          analogy: 'Hold up a finger and blink each eye in turn: nearby things jump more than distant ones.',
+        },
+        eccentricity: {
+          title: 'Eccentricity (e)',
+          icon: 'orbit',
+          body: 'How stretched an orbit is. 0 is a perfect circle; values near 1 are long, thin ellipses. At e = 0.711 the separation changes by nearly 6× over each orbit.',
+          analogy: 'Earth’s orbit is 0.017, almost a circle. Halley’s Comet is 0.967.',
+        },
+        periastron: {
+          title: 'Periastron',
+          icon: 'orbit',
+          body: 'The point in an orbit where the two bodies are closest and moving fastest. On a very stretched orbit, the star rushes through it in a small fraction of the period.',
+          analogy: 'Like a skateboarder whipping through the bottom of a half-pipe.',
+        },
+        photocentre: {
+          title: 'Photocentre',
+          icon: 'telescope',
+          body: 'The light-weighted centre of an unresolved system: the single point Gaia actually tracks. If the companion also emits light, the photocentre moves less than the star does.',
+          analogy: 'Two torches swinging together look like one blurry light that barely moves.',
+        },
+        amrf: {
+          title: 'Astrometric mass-ratio function (AMRF)',
+          icon: 'gravity',
+          body: 'A number built from the wobble size, distance, period and the visible star’s mass. Above a ceiling set by stellar physics, no companion made of ordinary luminous stars can explain the wobble.',
+          analogy: 'A test of whether the hidden partner is too heavy to be this quiet.',
+        },
+        'p-value': {
+          title: 'p-value',
+          icon: 'info',
+          body: 'The chance of seeing a signal at least this strong if there were really nothing there. p = 0.0005 means none of 1,999 random shuffles matched the real data.',
+          analogy: 'Like flipping a coin and getting about 11 heads in a row.',
+        },
+        'trials-factor': {
+          title: 'Trials correction',
+          icon: 'info',
+          body: 'Testing several candidates raises the odds that one looks good by luck. Multiplying by the number of tests (here seven) compensates: 0.0005 × 7 = 0.0035.',
+          analogy: 'One lucky draw in seven tries is less surprising than one in one.',
+        },
+        chandrasekhar: {
+          title: 'Chandrasekhar limit',
+          icon: 'gravity',
+          body: 'About 1.4 solar masses: the most a single white dwarf can hold before collapsing into a neutron star or exploding. A heavier dark object must be a neutron star, a black hole, or more than one body.',
+          analogy: 'A weight limit for an Earth-sized stellar ember.',
+        },
+      };
+      window.__SLOP_GLOSSARY__ = GLOSSARY;
+
+      const S = window.__ghostSim || (window.__ghostSim = { raf: 0, abort: null, observers: [] });
+
+      function cleanup() {
+        if (S.raf) cancelAnimationFrame(S.raf);
+        S.raf = 0;
+        if (S.abort) S.abort.abort();
+        S.abort = null;
+        S.observers.forEach((o) => o.disconnect());
+        S.observers = [];
+      }
+
+      function fit(canvas) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const bw = Math.round(w * dpr);
+        const bh = Math.round(h * dpr);
+        if (canvas.width !== bw || canvas.height !== bh) {
+          canvas.width = bw;
+          canvas.height = bh;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, w, h, r);
+        } else {
+          ctx.rect(x, y, w, h);
+        }
+      }
+
+      function glow(ctx, x, y, r, color) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* ---------- Orbit model (Gaia DR4 5805568321200905728) ---------- */
+      const P_DAYS = 1224.01;
+      const ECC = 0.711;
+      const M1 = 1.15;
+      const M2 = 1.78;
+      const MT = M1 + M2;
+      const A_AU = Math.cbrt(MT * Math.pow(P_DAYS / 365.25, 2));
+      const A1 = (A_AU * M2) / MT;
+      const A2 = (A_AU * M1) / MT;
+      const OMEGA = (116 * Math.PI) / 180;
+      const K_KMS = 23.4;
+      const C_KMS = 299792.458;
+      const CA_LINES = [
+        [849.8, 0.5],
+        [854.2, 0.85],
+        [866.2, 0.75],
+      ];
+      const L_MIN = 846;
+      const L_MAX = 869.5;
+      const EXAG = 5;
+      const ORBIT_MS = 14000;
+      const VMAX = 34;
+
+      function kepler(M) {
+        let E = M + 0.85 * ECC * Math.sign(Math.sin(M));
+        for (let i = 0; i < 40; i++) {
+          const d = (E - ECC * Math.sin(E) - M) / (1 - ECC * Math.cos(E));
+          E -= d;
+          if (Math.abs(d) < 1e-10) break;
+        }
+        return E;
+      }
+
+      function orbitState(phase) {
+        const E = kepler(2 * Math.PI * phase);
+        const nu = 2 * Math.atan2(Math.sqrt(1 + ECC) * Math.sin(E / 2), Math.sqrt(1 - ECC) * Math.cos(E / 2));
+        const r = 1 - ECC * Math.cos(E);
+        const phi = nu + OMEGA;
+        return { r, phi, rv: K_KMS * (Math.cos(phi) + ECC * Math.cos(OMEGA)) };
+      }
+
+      const pathP = [];
+      const pathC = [];
+      let bx0 = -1, bx1 = 1, by0 = -1, by1 = 1;
+      for (let i = 0; i <= 360; i++) {
+        const nu = (i / 360) * Math.PI * 2;
+        const r = (1 - ECC * ECC) / (1 + ECC * Math.cos(nu));
+        const ux = Math.cos(nu + OMEGA) * r;
+        const uy = Math.sin(nu + OMEGA) * r;
+        const p = [A1 * ux, A1 * uy];
+        const c = [-A2 * ux, -A2 * uy];
+        pathP.push(p);
+        pathC.push(c);
+        for (const q of [p, c]) {
+          bx0 = Math.min(bx0, q[0]);
+          bx1 = Math.max(bx1, q[0]);
+          by0 = Math.min(by0, q[1]);
+          by1 = Math.max(by1, q[1]);
+        }
+      }
+      const WAVE_N = 800;
+      const wave = [];
+      for (let i = 0; i <= WAVE_N; i++) wave.push(orbitState(i / WAVE_N).rv);
+
+      function drawOrbit(canvas, phase, mode, spin) {
+        const f = fit(canvas);
+        if (!f) return;
+        const { ctx, w, h } = f;
+        ctx.clearRect(0, 0, w, h);
+
+        // Orbit panel
+        const oh = h * 0.6;
+        const pad = Math.max(10, w * 0.035);
+        const sc = Math.min((w - 2 * pad) / (bx1 - bx0), (oh - 2 * pad) / (by1 - by0));
+        const ox = w / 2 - (sc * (bx0 + bx1)) / 2;
+        const oy = oh / 2 + pad * 0.25 + (sc * (by0 + by1)) / 2;
+        const X = (x) => ox + sc * x;
+        const Y = (y) => oy - sc * y;
+
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(X(0), Y(0), sc, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const strokePath = (pts, color) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          pts.forEach((q, i) => (i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))));
+          ctx.stroke();
+        };
+        strokePath(pathP, 'rgba(252,211,77,0.38)');
+        strokePath(pathC, mode === 'ns' ? 'rgba(165,180,252,0.38)' : 'rgba(253,230,138,0.3)');
+
+        ctx.strokeStyle = 'rgba(161,161,170,0.6)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(X(0) - 4, Y(0));
+        ctx.lineTo(X(0) + 4, Y(0));
+        ctx.moveTo(X(0), Y(0) - 4);
+        ctx.lineTo(X(0), Y(0) + 4);
+        ctx.stroke();
+
+        const st = orbitState(phase);
+        const ux = Math.cos(st.phi) * st.r;
+        const uy = Math.sin(st.phi) * st.r;
+        const px = X(A1 * ux), py = Y(A1 * uy);
+        const cx = X(-A2 * ux), cy = Y(-A2 * uy);
+        const unit = Math.max(1, w / 640);
+
+        if (mode === 'ns') {
+          glow(ctx, cx, cy, 11 * unit, 'rgba(129,140,248,0.55)');
+          ctx.fillStyle = '#eef2ff';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2.2 * unit, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const sep = 5.5 * unit;
+          for (const s of [1, -1]) {
+            const wx = cx + s * sep * Math.cos(spin);
+            const wy = cy + s * sep * Math.sin(spin) * 0.85;
+            glow(ctx, wx, wy, 6 * unit, 'rgba(254,243,199,0.4)');
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.arc(wx, wy, 2 * unit, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const pr = Math.max(4.5, w * 0.012);
+        glow(ctx, px, py, pr * 3.4, 'rgba(251,191,36,0.4)');
+        const sg = ctx.createRadialGradient(px - pr * 0.3, py - pr * 0.3, 0, px, py, pr);
+        sg.addColorStop(0, '#fffbeb');
+        sg.addColorStop(0.65, '#fde68a');
+        sg.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Velocity wave
+        const wx0 = w * 0.08, wx1 = w * 0.92;
+        const wt = h * 0.655, wb = h * 0.835, wm = (wt + wb) / 2;
+        const wy = (v) => wm - (v / VMAX) * ((wb - wt) / 2);
+        const wavePath = () => {
+          ctx.beginPath();
+          ctx.moveTo(wx0, wm);
+          for (let i = 0; i <= WAVE_N; i++) ctx.lineTo(wx0 + (i / WAVE_N) * (wx1 - wx0), wy(wave[i]));
+          ctx.lineTo(wx1, wm);
+          ctx.closePath();
+        };
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(wx0, wt - 6, wx1 - wx0, wm - wt + 6);
+        ctx.clip();
+        wavePath();
+        ctx.fillStyle = 'rgba(248,113,113,0.2)';
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(wx0, wm, wx1 - wx0, wb - wm + 6);
+        ctx.clip();
+        wavePath();
+        ctx.fillStyle = 'rgba(96,165,250,0.2)';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.beginPath();
+        ctx.moveTo(wx0, wm);
+        ctx.lineTo(wx1, wm);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(228,228,231,0.75)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (let i = 0; i <= WAVE_N; i++) {
+          const x = wx0 + (i / WAVE_N) * (wx1 - wx0);
+          i ? ctx.lineTo(x, wy(wave[i])) : ctx.moveTo(x, wy(wave[i]));
+        }
+        ctx.stroke();
+
+        const curX = wx0 + phase * (wx1 - wx0);
+        const vCol = st.rv >= 0 ? '#f87171' : '#60a5fa';
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(curX, wt - 4);
+        ctx.lineTo(curX, wb + 4);
+        ctx.stroke();
+        ctx.fillStyle = vCol;
+        ctx.beginPath();
+        ctx.arc(curX, wy(st.rv), 3.5 * unit, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Calcium-triplet spectrum strip (false colour)
+        const bt = h * 0.885;
+        const bh = Math.max(10, h * 0.055);
+        const lx = (lam) => wx0 + ((lam - L_MIN) / (L_MAX - L_MIN)) * (wx1 - wx0);
+        ctx.save();
+        roundRect(ctx, wx0, bt, wx1 - wx0, bh, 4);
+        ctx.clip();
+        const grad = ctx.createLinearGradient(wx0, 0, wx1, 0);
+        grad.addColorStop(0, '#f59e0b');
+        grad.addColorStop(0.5, '#ef4444');
+        grad.addColorStop(1, '#9f1239');
+        ctx.fillStyle = grad;
+        ctx.fillRect(wx0, bt, wx1 - wx0, bh);
+        const lw = Math.max(2.5, (wx1 - wx0) * 0.007);
+        for (const [lam0, depth] of CA_LINES) {
+          const x = lx(lam0 * (1 + (st.rv * EXAG) / C_KMS));
+          const g = ctx.createLinearGradient(x - lw, 0, x + lw, 0);
+          g.addColorStop(0, 'rgba(9,9,11,0)');
+          g.addColorStop(0.5, `rgba(9,9,11,${depth})`);
+          g.addColorStop(1, 'rgba(9,9,11,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(x - lw, bt, lw * 2, bh);
+        }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (const [lam0] of CA_LINES) {
+          const x = Math.round(lx(lam0)) + 0.5;
+          ctx.moveTo(x, bt - 5);
+          ctx.lineTo(x, bt - 1);
+          ctx.moveTo(x, bt + bh + 1);
+          ctx.lineTo(x, bt + bh + 5);
+        }
+        ctx.stroke();
+      }
+
+      /* ---------- Scale comparison ---------- */
+      const R_STAR = 737000;
+      const R_EARTH = 6371;
+      const R_WD = 5900;
+      const R_NS = 12;
+      const X_EARTH = -7600;
+      const X_WD = 6600;
+      const Z_MAX = Math.log10(3.6e6);
+      const Z_MIN = Math.log10(60);
+      const PRESETS = { star: Math.log10(3.5e6), pair: Math.log10(40000), ns: Math.log10(100) };
+      const READOUT = {
+        star: 'Host star: about 1.06 times the Sun’s width (~1.5 million km across) and 1.15 times its mass.',
+        pair: 'Earth (12,742 km) beside a ~0.9 M☉ white dwarf (~12,000 km): about 300,000 Earths of mass in an Earth-sized ball. The pair scenario needs two of these.',
+        ns: 'Neutron star: ~24 km across, about the length of Manhattan, holding ~1.8 times the Sun’s mass.',
+      };
+      const toSlider = (z) => Math.round(((Z_MAX - z) / (Z_MAX - Z_MIN)) * 1000);
+      const fromSlider = (v) => Z_MAX - (v / 1000) * (Z_MAX - Z_MIN);
+      const nearestPreset = (z) =>
+        Object.keys(PRESETS).reduce((a, b) => (Math.abs(PRESETS[b] - z) < Math.abs(PRESETS[a] - z) ? b : a));
+
+      function fmtKm(L) {
+        if (L >= 1e6) return `${L / 1e6} million km`;
+        return `${L.toLocaleString('en-US')} km`;
+      }
+
+      function disk(ctx, x, y, r, stops) {
+        const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);
+        stops.forEach(([o, c]) => g.addColorStop(o, c));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawScale(canvas, z) {
+        const f = fit(canvas);
+        if (!f) return;
+        const { ctx, w, h } = f;
+        ctx.clearRect(0, 0, w, h);
+        const k = w / Math.pow(10, z);
+        const cx = w / 2;
+        const cy = h / 2;
+        const lim = 0.42 * h;
+        ctx.font = '500 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        const onScreen = (x, r) => x + r > -20 && x - r < w + 20;
+
+        // Host star (fades once it overfills the frame)
+        const rs = R_STAR * k;
+        const aStar = rs <= lim ? 1 : Math.max(0, 1 - (rs / lim - 1) / 1.2);
+        if (aStar > 0.01) {
+          ctx.globalAlpha = aStar;
+          glow(ctx, cx, cy, rs * 1.3, 'rgba(251,191,36,0.28)');
+          disk(ctx, cx, cy, rs, [
+            [0, '#fffbeb'],
+            [0.6, '#fde68a'],
+            [0.92, '#fbbf24'],
+            [1, '#d97706'],
+          ]);
+          ctx.globalAlpha = 1;
+          if (rs > 24 && rs <= lim && cy + rs + 16 < h - 24) {
+            ctx.fillStyle = '#a1a1aa';
+            ctx.fillText('Host star', cx, cy + rs + 16);
+          }
+        }
+
+        // Earth
+        const ex = cx + X_EARTH * k;
+        const re = Math.max(0.7, R_EARTH * k);
+        if (onScreen(ex, re)) {
+          disk(ctx, ex, cy, re, [
+            [0, '#bfdbfe'],
+            [0.45, '#3b82f6'],
+            [1, '#1e3a8a'],
+          ]);
+          if (re > 6) {
+            ctx.strokeStyle = 'rgba(147,197,253,0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(ex, cy, re + 1.5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          if (re >= 9 && re <= 0.45 * h) {
+            ctx.fillStyle = '#a1a1aa';
+            ctx.fillText('Earth', ex, cy - re - 9);
+          }
+        }
+
+        // White dwarf
+        const wdx = cx + X_WD * k;
+        const rw = Math.max(0.7, R_WD * k);
+        if (onScreen(wdx, rw * 1.6)) {
+          glow(ctx, wdx, cy, rw * 1.6, 'rgba(226,232,240,0.22)');
+          disk(ctx, wdx, cy, rw, [
+            [0, '#ffffff'],
+            [0.6, '#e2e8f0'],
+            [1, '#94a3b8'],
+          ]);
+          if (rw >= 9 && rw <= 0.45 * h) {
+            ctx.fillStyle = '#a1a1aa';
+            ctx.fillText('White dwarf', wdx, cy - rw - 9);
+          }
+        }
+
+        // Neutron star
+        const rn = R_NS * k;
+        if (rn >= 0.3) {
+          glow(ctx, cx, cy, Math.max(rn * 2.2, 3), 'rgba(129,140,248,0.4)');
+          disk(ctx, cx, cy, Math.max(rn, 0.6), [
+            [0, '#eef2ff'],
+            [0.6, '#a5b4fc'],
+            [1, '#6366f1'],
+          ]);
+        }
+        if (rn < 2) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (2 - rn) / 1.5);
+          ctx.setLineDash([2, 3]);
+          ctx.strokeStyle = 'rgba(165,180,252,0.85)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (rn >= 5 && rn <= 0.45 * h) {
+          ctx.fillStyle = '#a1a1aa';
+          ctx.fillText('Neutron star', cx, cy - rn - 9);
+        }
+
+        // Scale bar
+        const raw = (w * 0.18) / k;
+        const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+        const m = raw / pow;
+        const L = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * pow;
+        const Lpx = L * k;
+        const sx = 14;
+        const sy = h - 14;
+        ctx.strokeStyle = 'rgba(228,228,231,0.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Lpx, sy);
+        ctx.moveTo(sx, sy - 3);
+        ctx.lineTo(sx, sy + 3);
+        ctx.moveTo(sx + Lpx, sy - 3);
+        ctx.lineTo(sx + Lpx, sy + 3);
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#a1a1aa';
+        ctx.fillText(fmtKm(L), sx, sy - 7);
+      }
+
+      /* ---------- Init / lifecycle ---------- */
+      function init() {
+        cleanup();
+        window.__SLOP_GLOSSARY__ = GLOSSARY;
+        const c1 = document.getElementById('ghost-orbit');
+        const c2 = document.getElementById('ghost-scale');
+        if (!c1 && !c2) return;
+
+        const ac = new AbortController();
+        S.abort = ac;
+        const opt = { signal: ac.signal };
+
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let playing = !reduce;
+        let speed = 1;
+        let phase = 0.72;
+        let spin = 0;
+        let mode = 'ns';
+        let dirty1 = true;
+        let vis1 = true;
+        let vis2 = true;
+
+        let z = PRESETS.star;
+        let zT = z;
+        let dirty2 = true;
+        let lastPreset = 'star';
+
+        if (c1) {
+          const playBtn = document.getElementById('ghost-play');
+          const speedIn = document.getElementById('ghost-speed');
+          const speedVal = document.getElementById('ghost-speed-val');
+          const modeBtns = document.querySelectorAll('[data-ghost-mode]');
+          if (playBtn) {
+            playBtn.textContent = playing ? 'Pause' : 'Play';
+            playBtn.setAttribute('aria-pressed', 'false');
+            playBtn.addEventListener('click', () => {
+              playing = !playing;
+              playBtn.textContent = playing ? 'Pause' : 'Play';
+              dirty1 = true;
+            }, opt);
+          }
+          if (speedIn && speedVal) {
+            speedIn.value = '1';
+            speedVal.textContent = '1×';
+            speedIn.addEventListener('input', () => {
+              speed = parseFloat(speedIn.value) || 1;
+              speedVal.textContent = `${speed}×`;
+            }, opt);
+          }
+          modeBtns.forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.dataset.ghostMode === mode ? 'true' : 'false');
+            btn.addEventListener('click', () => {
+              mode = btn.dataset.ghostMode;
+              modeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+              dirty1 = true;
+            }, opt);
+          });
+        }
+
+        let zoomIn = null;
+        let readout = null;
+        let zoomBtns = [];
+        const setPressed = (key) => {
+          zoomBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.ghostZoom === key ? 'true' : 'false'));
+        };
+        const updateReadout = () => {
+          const key = nearestPreset(z);
+          if (key !== lastPreset && readout) {
+            readout.textContent = READOUT[key];
+            lastPreset = key;
+          }
+        };
+        if (c2) {
+          zoomIn = document.getElementById('ghost-zoom');
+          readout = document.getElementById('ghost-zoom-readout');
+          zoomBtns = Array.from(document.querySelectorAll('[data-ghost-zoom]'));
+          if (readout) readout.textContent = READOUT.star;
+          setPressed('star');
+          if (zoomIn) {
+            zoomIn.value = String(toSlider(z));
+            zoomIn.addEventListener('input', () => {
+              z = zT = fromSlider(parseFloat(zoomIn.value) || 0);
+              setPressed(nearestPreset(z));
+              updateReadout();
+              dirty2 = true;
+            }, opt);
+          }
+          zoomBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.dataset.ghostZoom;
+              zT = PRESETS[key];
+              setPressed(key);
+            }, opt);
+          });
+        }
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => {
+            dirty1 = true;
+            dirty2 = true;
+          });
+          if (c1) ro.observe(c1);
+          if (c2) ro.observe(c2);
+          S.observers.push(ro);
+        } else {
+          window.addEventListener('resize', () => {
+            dirty1 = true;
+            dirty2 = true;
+          }, opt);
+        }
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.target === c1) {
+                vis1 = en.isIntersecting;
+                if (vis1) dirty1 = true;
+              }
+              if (en.target === c2) {
+                vis2 = en.isIntersecting;
+                if (vis2) dirty2 = true;
+              }
+            });
+          });
+          if (c1) io.observe(c1);
+          if (c2) io.observe(c2);
+          S.observers.push(io);
+        }
+
+        // Render the first frames immediately, before the first animation tick.
+        if (c1) drawOrbit(c1, phase, mode, spin);
+        if (c2) drawScale(c2, z);
+
+        let last = performance.now();
+        const frame = (now) => {
+          const dt = Math.min(64, Math.max(0, now - last));
+          last = now;
+          if (c1) {
+            if (playing && vis1) {
+              phase = (phase + (dt / ORBIT_MS) * speed) % 1;
+              spin += (dt / 1000) * 3.2 * speed;
+              dirty1 = true;
+            }
+            if (dirty1 && vis1) {
+              drawOrbit(c1, phase, mode, spin);
+              dirty1 = false;
+            }
+          }
+          if (c2) {
+            if (Math.abs(zT - z) > 1e-4) {
+              z += (zT - z) * (1 - Math.exp(-dt / 170));
+              if (Math.abs(zT - z) <= 1e-4) z = zT;
+              if (zoomIn) zoomIn.value = String(toSlider(z));
+              updateReadout();
+              dirty2 = true;
+            }
+            if (dirty2 && vis2) {
+              drawScale(c2, z);
+              dirty2 = false;
+            }
+          }
+          S.raf = requestAnimationFrame(frame);
+        };
+        S.raf = requestAnimationFrame(frame);
+      }
+
+      window.__ghostInit = init;
+      window.__ghostCleanup = cleanup;
+      if (!window.__ghostBound) {
+        window.__ghostBound = true;
+        document.addEventListener('astro:page-load', () => window.__ghostInit && window.__ghostInit());
+        document.addEventListener('astro:before-swap', () => window.__ghostCleanup && window.__ghostCleanup());
+      }
+      if (document.readyState !== 'loading') init();
+    })();
+  </script>
+</SlopArticle>

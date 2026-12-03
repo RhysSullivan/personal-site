@@ -1,0 +1,843 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConfidenceMeter from './ConfidenceMeter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+  objectId: string;
+  distance: string;
+  confidence: 1 | 2 | 3 | 4 | 5;
+  confidenceLabel: string;
+  ogSlug: string;
+}
+
+const {
+  title,
+  description,
+  date,
+  objectId,
+  distance,
+  confidence,
+  confidenceLabel,
+  ogSlug,
+} = Astro.props;
+---
+
+<Base title={`${title} - Rhys Sullivan`} description={description} ogSlug={ogSlug}>
+  <article class="slop-article">
+    <div class="mb-6">
+      <a
+        href="/slop"
+        class="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+      >
+        &larr; slop
+      </a>
+    </div>
+
+    <header class="mb-10">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
+        <time>{date}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span class="font-mono text-xs">{objectId}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{distance}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)] mt-2 leading-tight">
+        {title}
+      </h1>
+
+      <p class="text-[var(--text-muted)] mt-3 leading-relaxed">
+        {description}
+      </p>
+
+      <div class="mt-4 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+        <ConfidenceMeter level={confidence} label={confidenceLabel} />
+        <span class="text-xs text-[var(--text-muted)]">
+          Hover or tap <button type="button" class="jargon" data-term="slop-glossary">underlined terms</button> for plain-English notes
+        </span>
+      </div>
+
+      <aside
+        class="mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-muted)] leading-relaxed"
+      >
+        Below is AI generated, while it has been refined by me, it's beyond my area of expertise to be able to stand by with confidence, but I believe it's possibly valuable and is fine to have live.
+      </aside>
+    </header>
+
+    <div class="prose slop-prose">
+      <slot />
+    </div>
+  </article>
+
+  <!-- Shared floating jargon tooltip popover with category icon -->
+  <div
+    id="jargon-popover"
+    class="jargon-popover"
+    role="tooltip"
+    aria-hidden="true"
+  >
+    <div class="jp-head">
+      <span id="jp-icon" class="jp-icon" aria-hidden="true"></span>
+      <span id="jp-title" class="jp-title"></span>
+    </div>
+    <p id="jp-body" class="jp-body"></p>
+    <p id="jp-analogy" class="jp-analogy"></p>
+  </div>
+
+  <!-- Shared click-to-zoom image lightbox -->
+  <div id="slop-lightbox" class="slop-lightbox" aria-hidden="true">
+    <button type="button" id="slop-lb-close" class="slop-lb-close" aria-label="Close image">&times;</button>
+    <img id="slop-lb-img" alt="" />
+    <p id="slop-lb-cap"></p>
+  </div>
+
+  <style is:global>
+    .slop-prose {
+      color: var(--text-muted);
+    }
+    .slop-prose h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .slop-prose h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .slop-prose p {
+      line-height: 1.72;
+      margin-bottom: 1.05rem;
+      color: var(--text-muted);
+    }
+    .slop-prose strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .slop-prose ul, .slop-prose ol {
+      margin-bottom: 1.15rem;
+      padding-left: 1.35rem;
+      color: var(--text-muted);
+    }
+    .slop-prose li {
+      margin-bottom: 0.35rem;
+      line-height: 1.65;
+    }
+
+    /* Centered visualizations & figures */
+    .slop-viz {
+      margin: 2rem auto;
+      padding: 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .slop-viz-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.25rem;
+    }
+    .slop-viz-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 auto 0.9rem;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .slop-viz canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #09090b;
+    }
+    .slop-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.85rem auto 0;
+    }
+    .slop-btn {
+      appearance: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.36rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 120ms, border-color 120ms, background-color 120ms;
+    }
+    .slop-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+    .slop-btn.active,
+    .slop-btn[aria-pressed='true'] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .slop-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+    }
+    .slop-slider-wrap input[type='range'] {
+      accent-color: var(--accent);
+      width: 140px;
+      cursor: pointer;
+    }
+    .slop-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0.75rem auto 0;
+      max-width: 600px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Centered real telescope photo figures */
+    .slop-fig {
+      margin: 2rem auto;
+      text-align: center;
+    }
+    .slop-fig img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+    .slop-fig figcaption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0.65rem auto 0;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* Clean key-stats strip (no boxy card clutter) */
+    .slop-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 560px) {
+      .slop-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .slop-metric-val {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .slop-metric-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      line-height: 1.35;
+    }
+
+    /* Clean expandable details & footnotes */
+    .slop-footnotes {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .slop-details {
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+    .slop-details:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+    .slop-details summary {
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .slop-details summary::-webkit-details-marker { display: none; }
+    .slop-details summary::after {
+      content: '+';
+      font-family: var(--font-jetbrains-mono), monospace;
+      color: var(--text-muted);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .slop-details[open] summary::after {
+      content: '−';
+    }
+    .slop-details-body {
+      padding-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Verify links list */
+    .slop-verify {
+      margin-top: 2rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .slop-verify-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      margin-top: 0.65rem;
+    }
+    .slop-copy {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      font-family: var(--font-jetbrains-mono), monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .slop-copy:hover {
+      border-color: var(--accent);
+    }
+
+    /* Dotted-underline jargon trigger */
+    button.jargon {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: var(--text);
+      text-decoration: underline dotted var(--accent) 1.5px;
+      text-underline-offset: 3px;
+      cursor: help;
+      display: inline;
+    }
+    button.jargon:hover,
+    button.jargon:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    /* Floating icon-equipped jargon popover */
+    .jargon-popover {
+      position: fixed;
+      z-index: 60;
+      width: min(320px, calc(100vw - 24px));
+      padding: 0.85rem 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+    }
+    .dark .jargon-popover {
+      background: #141417;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .jargon-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .jp-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .jp-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .jp-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .jp-body {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .jp-analogy {
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0.45rem 0 0;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+    }
+    .jp-analogy:empty { display: none; }
+
+    /* Lightbox */
+    .slop-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(9, 9, 11, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      gap: 0.75rem;
+    }
+    .slop-lightbox.open { display: flex; }
+    .slop-lightbox img {
+      max-width: min(1100px, 94vw);
+      max-height: 82%;
+      border-radius: 8px;
+      border: 1px solid #27272a;
+      background: #09090b;
+    }
+    .slop-lightbox p {
+      color: #a1a1aa;
+      font-size: 0.84rem;
+      max-width: 680px;
+      text-align: center;
+      margin: 0;
+    }
+    .slop-lb-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      appearance: none;
+      background: #18181b;
+      color: #fafafa;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const ICONS = {
+        star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        telescope: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></svg>',
+        wave: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 0"/></svg>',
+        orbit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"/><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"/></svg>',
+        ruler: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',
+        cloud: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+        galaxy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c2-5 8-5 9 0"/><path d="M12 14c-2 5-8 5-9 0"/><path d="M14 12c5 2 5 8 0 9"/><path d="M10 12c-5-2-5-8 0-9"/></svg>',
+        gravity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>',
+        clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+      };
+
+      const BASE_GLOSSARY = {
+        'slop-glossary': {
+          title: 'Glossary notes',
+          icon: 'info',
+          body: 'Dotted-underline terms open a short plain-English definition on hover or tap. Press Escape or tap anywhere else to dismiss.',
+          analogy: 'Built so you can skim the story or dig into the astronomy terms as you go.',
+        },
+        'brown-dwarf': {
+          title: 'Brown dwarf',
+          icon: 'star',
+          body: 'An object roughly 13 to 80 times the mass of Jupiter—too heavy to be a normal planet, but too light to sustain hydrogen fusion like a star. It glows from leftover heat and cools slowly over billions of years.',
+          analogy: 'Think of a glowing coal pulled out of a campfire instead of a burning log.',
+        },
+        'proper-motion': {
+          title: 'Proper motion',
+          icon: 'orbit',
+          body: 'The slow, real drift of a nearby star or brown dwarf across the sky from year to year as it orbits the Milky Way. Distant background galaxies stay effectively fixed.',
+          analogy: 'Like a nearby airplane visibly crossing the sky while the Moon behind it appears to stand still.',
+        },
+        'arcsecond': {
+          title: 'Arcsecond (″)',
+          icon: 'ruler',
+          body: 'A tiny angle on the sky equal to 1/3,600th of a degree. The full Moon is about 1,800 arcseconds across.',
+          analogy: 'About the apparent width of a U.S. dime viewed from two miles away.',
+        },
+        'infrared': {
+          title: 'Infrared light',
+          icon: 'wave',
+          body: 'Light with wavelengths slightly longer than red light—invisible to human eyes, but carried strongly by warm dust and cool objects below ~2,000 K.',
+          analogy: 'The same heat glow a thermal camera sees in a dark room.',
+        },
+        'spectroscopy': {
+          title: 'Spectroscopy',
+          icon: 'wave',
+          body: 'Splitting an object’s light into a fine rainbow of wavelengths. Every gas absorbs or emits specific colors, acting as a chemical and velocity barcode.',
+          analogy: 'Like reading the barcode on a grocery item instead of guessing what is inside the box from its color.',
+        },
+        'redshift': {
+          title: 'Redshift (z)',
+          icon: 'galaxy',
+          body: 'How much the expansion of the universe has stretched a distant galaxy’s light on its way to Earth. A redshift of z = 7.39 stretches wavelengths by 8.39×, corresponding to ~13.1 billion years of light travel.',
+          analogy: 'Like drawing a wave on a rubber band and stretching the band more than eight times longer.',
+        },
+        'methane': {
+          title: 'Methane absorption',
+          icon: 'cloud',
+          body: 'Below about 1,300 K, carbon in a brown dwarf’s atmosphere locks up into methane gas (CH₄), which strongly swallows infrared light around 1.6–1.9 µm and 2.2–3.6 µm.',
+          analogy: 'Like dark blinds pulled over specific infrared colors, leaving only narrow bright slits between them.',
+        },
+        'spectral-type-t': {
+          title: 'Spectral type T (T7 / T8)',
+          icon: 'star',
+          body: 'Cool brown dwarfs (~500–1,300 K) defined by deep methane and water-vapor absorption bands. Higher numbers (T7, T8) mean colder atmospheres.',
+          analogy: 'Right near the bottom of the temperature ladder, just above the coldest Y-type dwarfs.',
+        },
+        'deblending': {
+          title: 'Deblending',
+          icon: 'telescope',
+          body: 'Modeling two overlapping sources in a blurry telescope image at once so the light of a bright stationary star can be subtracted to reveal a faint object beside it.',
+          analogy: 'Separating two headlights merging together in the distance on a dark highway.',
+        },
+        'bic': {
+          title: 'ΔBIC (Bayesian Information Criterion)',
+          icon: 'info',
+          body: 'A statistical score comparing two models while penalizing extra parameters. A ΔBIC of −160 is overwhelming evidence favoring the moving-object model over two stationary sources.',
+          analogy: 'A score above 10 is already strong evidence; 160 is a landslide.',
+        },
+        'light-year': {
+          title: 'Light-year (ly)',
+          icon: 'ruler',
+          body: 'The distance light travels in one year—about 9.46 trillion kilometers (5.88 trillion miles).',
+          analogy: 'Sunlight takes 8 minutes to reach Earth; light from Proxima Centauri takes 4.2 years.',
+        },
+        'parsec': {
+          title: 'Parsec (pc)',
+          icon: 'ruler',
+          body: 'Astronomers’ standard distance unit, equal to 3.26 light-years. One kiloparsec (kpc) is 3,260 light-years.',
+          analogy: 'Defined as the distance where Earth’s orbit around the Sun spans one arcsecond.',
+        },
+        'thick-disk': {
+          title: 'Milky Way thick disk',
+          icon: 'galaxy',
+          body: 'An older, puffier layer of stars extending roughly 1,000–3,000 light-years above and below the Milky Way’s main flat spiral disk, typically moving faster than young disk stars.',
+          analogy: 'If the Milky Way’s main disk is a thin crepe, the thick disk is the wider cloud of older stars puffed around it.',
+        },
+        'metallicity': {
+          title: 'Metallicity ([M/H])',
+          icon: 'star',
+          body: 'Astronomers’ shorthand for all elements heavier than hydrogen and helium. [M/H] = 0 matches the Sun; [M/H] = −0.5 means roughly a third as many heavy elements, typical of older stars.',
+          analogy: 'An age clue: early generations of stars formed before supernovae enriched the galaxy.',
+        },
+        'gaia-dr4': {
+          title: 'Gaia DR4',
+          icon: 'telescope',
+          body: 'The European Space Agency’s fourth major Gaia data release (December 2026), mapping positions, motions, brightness histories, and orbits for roughly two billion stars over 5.5 years.',
+          analogy: 'A precision 3D movie of our galaxy’s stars instead of a single still photograph.',
+        },
+        'astrometry': {
+          title: 'Astrometry',
+          icon: 'orbit',
+          body: 'Measuring the exact sky positions of stars over time. If a visible star traces a tiny ellipse, an unseen partner must be pulling on it.',
+          analogy: 'Spotting an invisible dance partner by watching the visible dancer’s footsteps.',
+        },
+        'neutron-star': {
+          title: 'Neutron star',
+          icon: 'gravity',
+          body: 'The collapsed core left after a massive star explodes as a supernova—roughly 1.4 to 2.2 solar masses crushed into a sphere only ~20–25 km wide.',
+          analogy: 'More mass than the Sun packed into the footprint of a single city.',
+        },
+        'white-dwarf': {
+          title: 'White dwarf',
+          icon: 'star',
+          body: 'The Earth-sized ember left behind when a Sun-like star runs out of fuel. A single white dwarf cannot exceed ~1.4 solar masses (the Chandrasekhar limit), though two orbiting together can.',
+          analogy: 'A retired star core the size of Earth, slowly cooling over billions of years.',
+        },
+        'doppler-shift': {
+          title: 'Doppler shift',
+          icon: 'wave',
+          body: 'Motion toward Earth squeezes light waves slightly bluer; motion away stretches them slightly redder. Measuring that shift gives the star’s speed along our line of sight.',
+          analogy: 'The exact optical version of an ambulance siren dropping in pitch as it passes you.',
+        },
+        'calcium-triplet': {
+          title: 'Calcium triplet',
+          icon: 'wave',
+          body: 'Three sharp dark absorption lines of ionized calcium in near-infrared light (849.8, 854.2, and 866.2 nm) recorded by Gaia’s spectrograph to measure star velocities.',
+          analogy: 'Three crisp tick marks stamped into a star’s light that slide left or right as the star moves.',
+        },
+        'ultraviolet': {
+          title: 'Ultraviolet (GALEX)',
+          icon: 'telescope',
+          body: 'Light bluer and more energetic than visible violet. Hot white dwarfs shine brightly in far-ultraviolet, so a non-detection rules out hot companions.',
+          analogy: 'Checking with a blacklight to see if a hot hidden ember is hiding next to a cooler star.',
+        },
+        'magnitude': {
+          title: 'Magnitude',
+          icon: 'star',
+          body: 'Astronomers’ upside-down logarithmic brightness scale: larger numbers mean fainter stars. Every +2.5 magnitudes is 10× fainter; +3.37 magnitudes is 22× fainter.',
+          analogy: 'Like golf scores—lower numbers are brighter, higher numbers are dimmer.',
+        },
+        'reddening': {
+          title: 'Dust reddening',
+          icon: 'cloud',
+          body: 'Tiny dust grains scatter blue light much more strongly than red light, making a star behind a dust cloud look both dimmer and noticeably redder.',
+          analogy: 'The same physics that turns the Sun deep orange-red through wildfire smoke.',
+        },
+        'dust-obscuration': {
+          title: 'Dust obscuration',
+          icon: 'cloud',
+          body: 'When a cloud of dust moves between us and a star, it absorbs visible starlight and re-emits that absorbed energy as warm infrared heat.',
+          analogy: 'A lampshade placed over a bulb: less visible glare escapes, while the shade itself warms up.',
+        },
+        'hypervelocity-star': {
+          title: 'Hypervelocity star',
+          icon: 'orbit',
+          body: 'A star accelerated past the Milky Way’s escape velocity so it will eventually leave the galaxy forever into intergalactic space.',
+          analogy: 'A rocket hitting escape speed instead of falling back into orbit.',
+        },
+        'escape-velocity': {
+          title: 'Escape velocity',
+          icon: 'gravity',
+          body: 'The minimum speed needed to break free of a galaxy’s gravitational pull without turning back—about 516–597 km/s at this star’s location.',
+          analogy: 'Throw a ball gently and it falls back; launch it past escape speed and it never returns.',
+        },
+        'airglow': {
+          title: 'Sky airglow',
+          icon: 'cloud',
+          body: 'Faint natural light emitted by atoms and molecules high in Earth’s atmosphere. Because it sits at zero velocity in the exact same telescope fiber, it serves as a built-in wavelength ruler.',
+          analogy: 'A stationary ruler photographed inside the exact same frame as a moving car.',
+        },
+        'roche-lobe': {
+          title: 'Roche lobe & ellipsoidal variation',
+          icon: 'gravity',
+          body: 'The teardrop-shaped gravitational boundary around a star in a close binary. If a star gets close to filling it, tidal gravity stretches it into a football, causing its brightness to rise and fall twice per orbit.',
+          analogy: 'Like ocean tides on Earth—except the entire star stretches toward its heavy partner.',
+        },
+        'debris-disk': {
+          title: 'Debris disk',
+          icon: 'orbit',
+          body: 'A belt of dust and rocky fragments orbiting a star—either leftovers from planet formation or fresh wreckage from colliding asteroids or planets.',
+          analogy: 'Like our Solar System’s asteroid and Kuiper belts, sometimes millions of times denser.',
+        },
+        'fractional-luminosity': {
+          title: 'Fractional luminosity (L_dust / L★)',
+          icon: 'star',
+          body: 'The fraction of a star’s total light intercepted by dust and re-radiated in infrared. Our Solar System’s dust is ~0.00001%; 12% is extraordinarily dense.',
+          analogy: 'The share of a lightbulb’s output caught by dust floating around it.',
+        },
+        'blackbody': {
+          title: 'Blackbody glow',
+          icon: 'wave',
+          body: 'The smooth thermal spectrum emitted by any warm object based purely on its temperature: ~4,300 K peaks in orange-red light, while 145 K peaks deep in mid-infrared around 20 µm.',
+          analogy: 'Hot iron glows white-orange; room-temperature objects glow purely in infrared.',
+        },
+        'lithium-test': {
+          title: 'Lithium & Hα age test',
+          icon: 'clock',
+          body: 'Very young cool stars still hold lithium in their atmospheres and show strong hydrogen (Hα) emission from active accretion. Losing lithium and showing Hα absorption points past infancy.',
+          analogy: 'A chemical clock that burns down during a cool star’s first few tens of millions of years.',
+        },
+        'vlass': {
+          title: 'VLASS (3 GHz radio)',
+          icon: 'telescope',
+          body: 'The Very Large Array Sky Survey in New Mexico. Distant dust-rich star-forming galaxies normally shine at radio wavelengths too; radio silence disfavors a typical background galaxy.',
+          analogy: 'Listening on radio frequencies to check whether a bright infrared glow is really a distant galaxy.',
+        },
+        'neowise': {
+          title: 'NEOWISE / WISE',
+          icon: 'telescope',
+          body: 'NASA’s infrared space telescope that scanned the entire sky repeatedly from 2010 to 2024 at 3.4 µm (W1) and 4.6 µm (W2), plus 12 and 22 µm during its cryogenic 2010 mission.',
+          analogy: 'A 14-year all-sky thermal-camera movie from space.',
+        },
+      };
+
+      function initSlopUI() {
+        const pop = document.getElementById('jargon-popover');
+        if (!pop) return;
+        const jpIcon = document.getElementById('jp-icon');
+        const jpTitle = document.getElementById('jp-title');
+        const jpBody = document.getElementById('jp-body');
+        const jpAnalogy = document.getElementById('jp-analogy');
+
+        const pageExtra = window.__SLOP_GLOSSARY__ || {};
+        const glossary = Object.assign({}, BASE_GLOSSARY, pageExtra);
+
+        let activeEl = null;
+        let hideTimer = null;
+
+        function placePopover(el) {
+          const r = el.getBoundingClientRect();
+          pop.classList.add('open');
+          pop.setAttribute('aria-hidden', 'false');
+          const pw = pop.offsetWidth;
+          const ph = pop.offsetHeight;
+          let left = r.left + r.width / 2 - pw / 2;
+          left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+          let top = r.bottom + 8;
+          if (top + ph > window.innerHeight - 12 && r.top - ph - 8 > 12) {
+            top = r.top - ph - 8;
+          }
+          pop.style.left = left + 'px';
+          pop.style.top = top + 'px';
+        }
+
+        function showFor(el) {
+          clearTimeout(hideTimer);
+          const key = el.dataset.term;
+          const item = glossary[key];
+          if (!item) return;
+          activeEl = el;
+          jpIcon.innerHTML = ICONS[item.icon] || ICONS.info;
+          jpTitle.textContent = item.title;
+          jpBody.textContent = item.body;
+          jpAnalogy.textContent = item.analogy || '';
+          placePopover(el);
+        }
+
+        function hideSoon() {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            pop.classList.remove('open');
+            pop.setAttribute('aria-hidden', 'true');
+            activeEl = null;
+          }, 120);
+        }
+
+        document.querySelectorAll('button.jargon').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('mouseenter', () => showFor(btn));
+          btn.addEventListener('focus', () => showFor(btn));
+          btn.addEventListener('mouseleave', hideSoon);
+          btn.addEventListener('blur', hideSoon);
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (activeEl === btn && pop.classList.contains('open')) {
+              pop.classList.remove('open');
+              activeEl = null;
+            } else {
+              showFor(btn);
+            }
+          });
+        });
+
+        pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        pop.addEventListener('mouseleave', hideSoon);
+
+        document.addEventListener('click', (e) => {
+          if (activeEl && !pop.contains(e.target) && e.target !== activeEl) {
+            pop.classList.remove('open');
+            activeEl = null;
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            pop.classList.remove('open');
+            activeEl = null;
+            const lb = document.getElementById('slop-lightbox');
+            if (lb && lb.classList.contains('open')) {
+              lb.classList.remove('open');
+              lb.setAttribute('aria-hidden', 'true');
+            }
+          }
+        });
+
+        // Copy buttons
+        document.querySelectorAll('[data-copy]').forEach((btn) => {
+          if (btn.dataset.copyBound) return;
+          btn.dataset.copyBound = '1';
+          btn.addEventListener('click', async () => {
+            const val = btn.getAttribute('data-copy') || '';
+            try {
+              await navigator.clipboard.writeText(val);
+              const orig = btn.textContent;
+              btn.textContent = 'copied';
+              setTimeout(() => (btn.textContent = orig), 1100);
+            } catch {}
+          });
+        });
+
+        // Image lightbox
+        const lb = document.getElementById('slop-lightbox');
+        const lbImg = document.getElementById('slop-lb-img');
+        const lbCap = document.getElementById('slop-lb-cap');
+        const lbClose = document.getElementById('slop-lb-close');
+        if (lb && lbImg && lbCap && lbClose) {
+          document.querySelectorAll('.slop-fig img').forEach((img) => {
+            if (img.dataset.lbBound) return;
+            img.dataset.lbBound = '1';
+            img.addEventListener('click', () => {
+              lbImg.src = img.currentSrc || img.src;
+              lbImg.alt = img.alt;
+              const fig = img.closest('figure');
+              const fc = fig ? fig.querySelector('figcaption') : null;
+              lbCap.textContent = fc ? fc.textContent : img.alt;
+              lb.classList.add('open');
+              lb.setAttribute('aria-hidden', 'false');
+            });
+          });
+          lbClose.onclick = () => {
+            lb.classList.remove('open');
+            lb.setAttribute('aria-hidden', 'true');
+          };
+          lb.onclick = (e) => {
+            if (e.target === lb) {
+              lb.classList.remove('open');
+              lb.setAttribute('aria-hidden', 'true');
+            }
+          };
+        }
+      }
+
+      document.addEventListener('astro:page-load', initSlopUI);
+      if (document.readyState !== 'loading') initSlopUI();
+    })();
+  </script>
+</Base>
