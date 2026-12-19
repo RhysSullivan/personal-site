@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ConfidenceMeter from '../../components/slop/ConfidenceMeter.astro';
+import { conjectures, description } from '../../data/conjectures';
 import { SPACE_FINDS } from '../../data/slop-space';
 ---
 
@@ -16,6 +17,15 @@ import { SPACE_FINDS } from '../../data/slop-space';
     </p>
 
     <ul class="space-y-7">
+      <li class="border-b border-[var(--border)] pb-7">
+        <a href="/slop/conjectures" class="group block">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1.5">
+            <h2 class="font-medium group-hover:text-[var(--accent)] transition-colors">Conjectures</h2>
+            <span class="text-xs font-mono text-[var(--text-muted)]">{conjectures.length} entries</span>
+          </div>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">{description}</p>
+        </a>
+      </li>
       {SPACE_FINDS.map((item) => (
         <li class="border-b border-[var(--border)] pb-7 last:border-b-0">
           <a href={`/slop/${item.slug}`} class="group block">
